@@ -1,6 +1,13 @@
 # A healthy server, a missing translation
 
-**Engineering case study plan** · Evidence pending · Unpublished
+**Engineering case study plan** · Partial local evidence · Unpublished
+
+The [translation integration test](../../tests/integration/translations.test.ts)
+now demonstrates the missing-pair failure from B1 and a successful corrected
+build in an isolated copy. This test has no publishing step. The
+[React preview](../../src/components/ReleaseCheck.tsx) shows synthetic examples
+only. Server responses, release identity, promotion and recovery still need
+the separate rehearsal below.
 
 English working title — *When the health check passes but the Turkish page fails*
 

@@ -1,13 +1,13 @@
 # Development plan
 
-Last reviewed 2026-12-21 · **03 complete · 04 project setup next**
+Last reviewed 2026-12-21 · **04 complete · 05 implementation next**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
 | 01 · Discovery | Complete | Review available evidence, rank projects, flag missing permissions and separate private notes from public history. |
 | 02 · Strategy and architecture | Framework accepted | The owner chose Astro with React. Bilingual routing, proposed delivery and the first engineering case are documented. |
 | 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
-| 04 · Foundation | Planned | Initialize the agreed framework, strict TypeScript, linting, formatting, content validation and CI. The local Git repository already exists. |
+| 04 · Foundation | Complete locally | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. Remote CI has not run. |
 | 05 · Implementation | Planned | Build bilingual routes, themes, navigation, semantic templates, SEO metadata, error states and printable résumé. |
 | 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
 | 07 · Verification | Planned | Test a production build, interactions, links, metadata, accessibility, responsive behavior and performance. |
@@ -39,6 +39,33 @@ The initial [three alternatives](docs/design/concepts.md) remain available
 for comparison with six wireframes and twelve captures in the private study.
 Production accessibility, content and browser tests remain in phase 07.
 
+## Phase 04 evidence
+
+- [Foundation record](docs/decisions/0004-foundation.md) and
+  [run instructions](README.md#run-locally) cover the toolchain and its limits.
+  Clean installation succeeded with npm 11.16.0 and 12.0.1 on Node 24.18.0
+  on Windows. The installed dependency audit reported zero findings after
+  the scoped override.
+- `npm run verify` passed locally. Formatting, ESLint and Astro checks passed,
+  along with six unit tests, one isolated integration test and eight Playwright
+  runs across desktop and mobile Chromium emulation. The production build
+  generated the root redirect, `/en/` and `/tr/`.
+- The integration test demonstrated a rejected build for an unpaired English
+  article and a successful build after the corresponding Turkish entry was added.
+  The real collection drafts remained unchanged.
+- A separate local check captured both themes and languages across the eight
+  widths below. No horizontal overflow or font loading errors appeared.
+  GitHub-hosted CI, Firefox, WebKit, real devices, production performance,
+  Nginx and recovery tests remain unverified.
+
+## Phase 05 entry point
+
+Build the approved home page and shared navigation. Move the engineering
+preview into its localized case routes when the copy is approved. Retain the
+translation gate and extend the metadata and reference checks as new routes
+are introduced. Add explicit color preference controls. Keep previews outside
+indexing until the canonical origin and publication are approved.
+
 ## Open decisions
 
 1. Verify the employment timeline, headline, project ownership and public
@@ -59,5 +86,5 @@ Production accessibility, content and browser tests remain in phase 07.
 | Docker, Nginx and Linux | Rehearse static serving, cache headers, deep links, logs and recovery in isolation. Preserve the existing ingress and other workloads. |
 | GitHub Actions and delivery | Check pull requests, build an identifiable artifact, approve deployment, check health and demonstrate rollback to the previous artifact. |
 
-Work through phase 03 covers research, design records and local prototypes.
-The Astro application, CI and release pipeline are still pending.
+The local application and verification workflow are ready. Publishing,
+production access, Docker packaging and release automation remain separate work.

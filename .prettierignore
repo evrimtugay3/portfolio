@@ -1,0 +1,13 @@
+node_modules/
+.local/
+.astro/
+dist/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+package-lock.json
+
+# Technical prose uses hand-wrapped paragraphs and compact tables.
+/*.md
+docs/

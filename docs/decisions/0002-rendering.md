@@ -1,6 +1,6 @@
 # 0002 · Static delivery with Astro and focused React components
 
-2026-12-21 · Astro and React accepted by the owner · Implementation pending
+2026-12-21 · Astro and React accepted by the owner · [Foundation implemented](0004-foundation.md)
 
 ## Decision and scope
 
@@ -8,8 +8,8 @@ Use Astro's static output, strict TypeScript, local Markdown collections and
 Tailwind CSS. Add React to the interactive part of one engineering case study.
 Keep article prose, navigation, language links and résumé access in HTML.
 The owner prioritized content, SEO and VPS operations with focused React practice.
-The owner chose Astro with React when moving into phase 03. No framework
-has been installed.
+The owner chose Astro with React when moving into phase 03. Phase 04
+introduced the first working static pages and React component.
 
 The key distinction is **when a page is rendered**. Both static options below
 can run behind the same web server. The third option deliberately changes the
@@ -52,8 +52,9 @@ No measured speed, memory or ranking advantage is claimed.
 ## Version evidence
 
 Documentation and the npm registry's stable tags were checked on 2026-12-21.
-These are research inputs. Resolve compatible patches, record the lockfile and
-verify a clean build in phase 04.
+These are historical research inputs. The [package manifest](../../package.json)
+and [lockfile](../../package-lock.json) record the compatible set selected in
+phase 04.
 
 | Component | Observed stable version | Reference |
 | --- | --- | --- |

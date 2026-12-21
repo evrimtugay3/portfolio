@@ -8,6 +8,21 @@
 *.pfx
 *.pem
 
+# Project dependencies, generated types and site output
+/node_modules/
+/.astro/
+/dist/
+/.vite/
+*.tsbuildinfo
+*.log
+
+# Test runs and reports
+/playwright-report/
+/test-results/
+/blob-report/
+/coverage/
+/.eslintcache
+
 # Local editor and operating system files
 Thumbs.db
 .DS_Store

@@ -1,6 +1,11 @@
 # Portfolio architecture and editorial strategy
 
-Astro and React accepted · B + C selected · Implementation pending
+Astro and React accepted · B + C selected · Phase 04 foundation implemented
+
+The [current foundation](decisions/0004-foundation.md) serves a bilingual
+technical preview. The sitemap and acceptance criteria below describe the
+planned portfolio. Detail routes, final metadata and public identity content
+are still pending.
 
 ## Audience and message
 

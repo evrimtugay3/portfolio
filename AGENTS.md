@@ -11,9 +11,11 @@ The owner chose Astro with React for focused interactivity in phase 03.
 Prioritize content, SEO and VPS operations. The owner selected the
 [B + C hybrid](docs/decisions/0003-visual-direction.md). Use B for the shared
 header, profile and illustrated cards, with C's numbered technical sections,
-flow diagrams and annotations in details. Phase 04 is next. Review [architecture](docs/architecture.md),
-[delivery](docs/delivery.md) and [the case study plan](docs/case-studies/portfolio.md)
-before phase 04.
+flow diagrams and annotations in details. Phase 04 is complete. Phase 05 will
+replace the localized technical preview with portfolio pages and move the
+exercise to its case study. Read [the foundation record](docs/decisions/0004-foundation.md),
+[architecture](docs/architecture.md), [delivery](docs/delivery.md) and
+[the case study plan](docs/case-studies/portfolio.md) first.
 Confirm major decisions with the owner. Work only in this repository. Do not
 change the original projects while researching them.
 
@@ -25,6 +27,26 @@ The initial alternatives remain in `.local/phase-3/DESIGN-BOARD.html`.
 These files are optional, intentionally excluded from Git and unavailable to
 an ordinary clone. Never force-add local research or use it as public site
 content without review.
+
+## Development workflow
+
+- Use the Node version in `.nvmrc`. Run `npm ci`, then `npm run dev`. Keep
+  direct versions and the npm lockfile together. Avoid global tool dependencies.
+- Run `npx playwright install chromium` for the locked browser version. Use
+  `npm run verify` before committing. It checks formatting, lint, Astro types,
+  unit tests, the translated-content build test, the static build and Playwright.
+  The standalone `test:e2e` script needs an existing build and a free port 4327.
+- Follow EditorConfig and Prettier. Use PascalCase for component files,
+  camelCase for TypeScript values and functions, and lowercase hyphenated URL
+  segments. Keep imports of types explicit and testable logic in `src/lib/`.
+  Node runs the TypeScript tests directly. Use explicit `.ts` extensions for
+  their relative imports. Keep TypeScript syntax erasable in those modules.
+- Prefer Astro templates for static UI. Load React only where browser state
+  is necessary. Keep an HTML explanation when scripts are disabled. Put copy
+  in typed data or Markdown, and keep both locales synchronized.
+- Keep `.astro/`, `dist/`, local reports, traces and `node_modules/` out of Git.
+  The only release candidate is a reviewed build output with approved server
+  files. The current preview has no release approval.
 
 ## Evidence and privacy
 
@@ -44,8 +66,8 @@ content without review.
   pages, minimal client scripts, typed content and stable language-independent IDs.
 - Keep product content separate from UI. Use semantic HTML, keyboard navigation,
   reduced motion and light, dark and system preferences.
-- Once tooling exists, document reproducible checks here. Record real results,
-  including any unrun suites. Do not report Lighthouse targets as measurements.
+- Record real results, including any unrun suites. Do not report Lighthouse
+  targets as measurements.
 - Ask for explicit approval before public repository visibility, publication,
   production changes or DNS edits. Inspect the actual hosting setup first.
 - Update the plan and add a decision record for significant choices.
