@@ -1,6 +1,6 @@
 # Development plan
 
-Last reviewed 2026-12-21 · **04 complete · 05 implementation next**
+Last reviewed 2026-12-21 · **05 complete locally · 06 content review next**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Last reviewed 2026-12-21 · **04 complete · 05 implementation next**
 | 02 · Strategy and architecture | Framework accepted | The owner chose Astro with React. Bilingual routing, proposed delivery and the first engineering case are documented. |
 | 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
 | 04 · Foundation | Complete locally | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. Remote CI has not run. |
-| 05 · Implementation | Planned | Build bilingual routes, themes, navigation, semantic templates, SEO metadata, error states and printable résumé. |
+| 05 · Implementation | Complete locally | Bilingual routes, themes, navigation, article templates, SEO metadata, a bilingual 404 and printable résumés are available for review. |
 | 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
 | 07 · Verification | Planned | Test a production build, interactions, links, metadata, accessibility, responsive behavior and performance. |
 | 08 · Deployment | Planned | Inspect infrastructure, rehearse delivery and rollback outside production, then obtain approval for each live change. |
@@ -58,13 +58,38 @@ Production accessibility, content and browser tests remain in phase 07.
   GitHub-hosted CI, Firefox, WebKit, real devices, production performance,
   Nginx and recovery tests remain unverified.
 
-## Phase 05 entry point
+## Phase 05 evidence
 
-Build the approved home page and shared navigation. Move the engineering
-preview into its localized case routes when the copy is approved. Retain the
-translation gate and extend the metadata and reference checks as new routes
-are introduced. Add explicit color preference controls. Keep previews outside
-indexing until the canonical origin and publication are approved.
+- [Implementation record](docs/decisions/0005-portfolio.md) covers the shared
+  layout, translated article routes, React simulation and generated assets.
+  Astro built 11 pages per language, a root redirect and a bilingual 404.
+  The two current projects fit on one list. Filtering can wait for a larger
+  catalog.
+- `npm run verify` passed locally on Windows. Nine unit tests, one isolated
+  build test and 18 Playwright runs passed. Chromium used desktop and Pixel 7
+  settings. The suite covers navigation, themes, translated detail pages,
+  keyboard controls, PDF downloads, error recovery, internal destinations,
+  metadata and the case with and without JavaScript.
+- A separate Chromium check at the eight widths below covered both palettes
+  on the 22 localized pages and the error page. All 368 combinations fit the
+  viewport. The check found 82 distinct internal destinations including
+  fragments and detected no broken targets. Both PDF renders fit on one A4
+  page each. Their link annotations point to GitHub and LinkedIn.
+- A temporary build with a reserved example origin yielded 22 sitemap URLs
+  with matching canonical and reciprocal language links. A synthetic email
+  and a simulated clipboard exercised success and denial. The default build
+  was restored without a public email or origin. Indexing remains disabled.
+- Remote CI, Firefox, WebKit, physical devices, a full accessibility review,
+  Lighthouse measurements and the Nginx rehearsal remain open.
+
+## Phase 06 entry point
+
+Review the English and Turkish project narratives against evidence, clarify
+the owner's role and permissions, and choose appropriate diagrams and
+screenshots. Check the profile, résumé, contact details and brand assets
+with the owner. Keep unsupported metrics, private source links and employer
+information out of the release. Refresh the downloads and social previews
+after editorial changes.
 
 ## Open decisions
 

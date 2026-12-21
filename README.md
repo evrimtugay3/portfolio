@@ -3,12 +3,14 @@
 An English and Turkish portfolio for a full-stack .NET developer working on
 enterprise integrations, reliable payment flows and legacy modernization.
 
-**Phase 04 · Working foundation.** The first executable example explores
-whether a healthy static service can still ship a broken translation.
-Astro builds two localized documents. A small React island lets a reader
-compare a correct article, a missing file and a page served in the wrong
-language. The responses are synthetic. The full portfolio and deployment
-remain future work.
+![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
+
+**Phase 05 · Local preview.** Astro generates 11 pages in each language
+from typed profile data and Markdown. Two project walkthroughs explore
+offline synchronization and PDF generation under load. The engineering
+case asks what a successful health check can miss. A React island lets a
+reader compare three synthetic responses. A separate build test demonstrates
+an actual missing translation and its repair.
 
 ## Run locally
 
@@ -20,9 +22,16 @@ npm run dev
 ```
 
 Open [English](http://localhost:4321/en/) or [Türkçe](http://localhost:4321/tr/).
-The root redirects to English. Both pages follow the system color scheme.
-Switch scenarios and watch the Turkish response while the health endpoint
-continues to return 200. Disable JavaScript to see all three outcomes together.
+The root redirects to English. Use the header to change language or override
+the system color scheme. Try these paths in the running site.
+
+- [Project detail](http://localhost:4321/en/projects/questpdf-service/) · Switch
+  to Turkish and check that the same project opens under its local slug.
+- [Release rehearsal](http://localhost:4321/en/case-studies/portfolio-release/) ·
+  Compare the Turkish response to the health endpoint. Disable JavaScript
+  to read all three scenarios together.
+- [Résumé](http://localhost:4321/en/resume/) · View, download or print a
+  single-page résumé. Both languages share the same source as the profile.
 
 ## Verify a change
 
@@ -38,10 +47,11 @@ npm run verify
 | `npm run format` | Format application code, configuration, workflows and Markdown entries. |
 | `npm run lint` | Run ESLint, including Astro templates and React Hooks. |
 | `npm run typecheck` | Check strict TypeScript and Astro templates. |
-| `npm test` | Exercise translation pairing, duplicate routes and response checks in Node. |
+| `npm test` | Exercise translation pairing, duplicate routes, URL generation and simulated responses in Node. |
 | `npm run test:content` | Build an isolated copy with a missing translation, then repair it and rebuild. |
 | `npm run check` | Check formatting without writing, lint, type-check and run unit and integration tests. |
 | `npm run build` | Write static HTML and assets under `dist/`. |
+| `npm run assets` | Regenerate the checked-in résumé PDFs and social images with Chromium. Rebuild afterward. |
 | `npm run preview` | Serve the latest build locally. |
 | `npm run test:e2e` | Start a separate preview on port 4327 and test the existing build in Chromium. |
 | `npm run verify` | Run checks, build and run browser tests in order. |
@@ -55,10 +65,11 @@ on pull requests and pushes to `main`. It does not publish the site.
 | --- | --- |
 | [src/pages](src/pages) | The root redirect and static route generation for both locales. |
 | [src/layouts](src/layouts) | Document language, metadata, fonts and shared language navigation. |
-| [src/components](src/components) | The static delivery illustration and interactive React control. |
-| [src/content](src/content) | Localized Markdown drafts checked by [the collection schemas](src/content.config.ts). |
+| [src/components](src/components) | Shared navigation, illustrations, cards, metadata and the interactive React exercise. |
+| [src/content](src/content) | Localized project and case study Markdown checked by [the collection schemas](src/content.config.ts). |
 | [src/data](src/data) | Typed, localized UI copy. |
-| [src/lib](src/lib) | Pure content indexing and simulated response logic, independent of browser rendering. |
+| [src/lib](src/lib) | Collection loading, content indexing, routes, metadata URLs and simulation logic. |
+| [public](public) | Favicon, social images and bilingual PDF exports copied into every build. |
 | [src/styles](src/styles) | Tailwind theme, typography, color preferences and keyboard focus. |
 | [tests](tests) | Node unit tests, the isolated build exercise and Playwright journeys. |
 | [docs](docs) | Architecture decisions, case study protocol and delivery constraints. |
@@ -70,8 +81,26 @@ Start with a draft pair in `src/content/projects/{en,tr}/` or
 across translations. Choose a local slug for each language and match the
 frontmatter locale to the directory. Mark both entries published only after
 review. The build rejects missing translations, duplicate published records
-and colliding paths. The phase 04 preview validates these entries without
-generating public detail pages. The two sample pairs are drafts.
+and colliding paths. Published pairs enter the local build. The sample
+catalog remains a draft. Public release requires a separate review.
+
+Refresh the [generated assets](docs/decisions/0005-portfolio.md) after
+changing the profile, selected work, typography, print styles or hero.
+Run `npm run assets`, review the two PDFs and both PNG files, then run
+`npm run verify` to rebuild and test the result.
+
+### Optional build settings
+
+Both settings default to empty. Pass them in the build process environment.
+
+| Variable | When supplied |
+| --- | --- |
+| `SITE_ORIGIN` | A bare HTTPS origin enables canonical links, language alternates and sitemap entries. Use `https://portfolio.example` in an isolated test. |
+| `PORTFOLIO_PUBLIC_EMAIL` | Adds a public email address, mail link and optional clipboard control on both contact pages. Use only an address approved for publication. |
+
+The preview requests no indexing even when an origin is configured.
+The build includes all files in `public/`. Keep unreviewed personal
+documents and operational data outside that directory.
 
 ## What the first release should demonstrate
 
@@ -85,6 +114,7 @@ generating public detail pages. The two sample pairs are drafts.
 
 ## Project records
 
+- [Portfolio implementation](docs/decisions/0005-portfolio.md) covers localized routes, browser behavior and asset generation.
 - [Foundation decisions](docs/decisions/0004-foundation.md) explain the browser boundary, tooling choices and content test.
 - [Architecture and editorial strategy](docs/architecture.md) maps the two reader journeys to bilingual content.
 - [Framework comparison](docs/decisions/0002-rendering.md) evaluates Astro, Next.js export and Next.js with Node.

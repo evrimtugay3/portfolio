@@ -9,9 +9,10 @@ build in an isolated copy. This test has no publishing step. The
 only. Server responses, release identity, promotion and recovery still need
 the separate rehearsal below.
 
-English working title — *When the health check passes but the Turkish page fails*
+Local articles for review
 
-Turkish working title — *Sağlık kontrolü geçerken Türkçe sayfa neden açılmadı?*
+- [What can a health check miss?](../../src/content/case-studies/en/portfolio-release.md)
+- [Sağlık kontrolü neyi gözden kaçırabilir?](../../src/content/case-studies/tr/portfolio-release.md)
 
 ## The engineering question
 
@@ -64,10 +65,16 @@ a recovery decision. Never bypass real release checks to manufacture a result.
 
 ## Focused React exercise
 
-Implement an optional, below-fold **release rehearsal** with synthetic inputs.
-Keep the explanatory table available as HTML. A visitor chooses the missing
-file or the wrong-language scenario, advances the checks and can reset the
-exercise. Clearly label the simulation. It must issue no deployment requests.
+The localized article contains a **release rehearsal** with synthetic inputs.
+The visitor selects a complete pair, a missing file or a wrong-language page.
+React stores the selection and [the simulation](../../src/lib/rehearsal.ts)
+derives the three responses and recommendation. The exercise sends no
+deployment requests. HTML presents all three outcomes when scripts are disabled.
+
+### Proposed extension after a server rehearsal
+
+Use the observed release steps to model promotion, recovery and reset.
+Keep the demonstration independent of any live deployment system.
 
 Use discriminated unions for events and states and a pure reducer for valid
 transitions. Preserve the active release separately from the candidate. Derive

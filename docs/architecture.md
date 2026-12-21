@@ -1,124 +1,89 @@
 # Portfolio architecture and editorial strategy
 
-Astro and React accepted · B + C selected · Phase 04 foundation implemented
+Phase 05 · Local implementation · Publication pending
 
-The [current foundation](decisions/0004-foundation.md) serves a bilingual
-technical preview. The sitemap and acceptance criteria below describe the
-planned portfolio. Detail routes, final metadata and public identity content
-are still pending.
-
-## Audience and message
-
-Lead with **Full-Stack .NET Developer · Backend Systems & API Integration**.
-A recruiter should be able to identify the role, experience, location and next
-step in ten seconds. Use a verified start date or approved experience wording.
-Treat seniority as a target until the current title is confirmed.
-
-An engineering manager should be able to inspect how a decision protected a
-business rule, which part the author owned, how it was checked and which risk
-remains. Start with one product story, one bounded backend example and the
-portfolio's own release case. Publish additional professional cases only after
-review of role, confidentiality and evidence. Keep the candidate list private.
+The [selected design](decisions/0003-visual-direction.md) gives a recruiter
+a short path from the role to selected work and a résumé. An engineer can
+follow an integration problem to a design choice, its limits and a proposed
+test. The [implementation decision](decisions/0005-portfolio.md) explains
+which parts run in the browser and which run at build time.
 
 ## Reader journeys and routes
 
-English is the default. Replace `{locale}` with `en` or `tr`. Use directory
-URLs consistently. The final host and the fate of any existing homepage are
-separate decisions. Serve a redirect from the portfolio's own root to `/en/`
-only on a host allocated to this project.
+Astro generates directory URLs with trailing slashes. The local root redirects
+to `/en/`. Both `/en/` and `/tr/` offer the same sections.
 
-| Route | First question answered | Primary next step |
-| --- | --- | --- |
-| `/{locale}/` | Who is this developer and what problems do they solve? | View selected work or résumé |
-| `/{locale}/projects/` | What can I inspect? | Open a project detail |
-| `/{locale}/projects/{slug}/` | What did the author contribute and how does it work? | Inspect an approved source, demo or related case |
-| `/{locale}/case-studies/` | What judgments went into these systems? | Choose a failure scenario |
-| `/{locale}/case-studies/{slug}/` | What failed, what was chosen and what evidence supports it? | Follow the decision, the test and the result |
-| `/{locale}/experience/` | Where were these skills applied? | Follow a skill to a relevant example |
-| `/{locale}/about/` | How does the author work and learn? | Contact |
-| `/{locale}/resume/` | Can I read, print or download the approved résumé? | Print or download |
-| `/{locale}/contact/` | How can I reach the developer? | Open an approved professional channel |
+- **Home** shows the profile, the first two projects, the first case study
+  and selected work experience. The project and case indexes list the full
+  selection for the current language.
+- **Work** uses `/{locale}/projects/{slug}/` and
+  `/{locale}/case-studies/{slug}/`. Each detail links back to its own index
+  and can suggest an entry from the other collection.
+- **Experience and skills** connect technology groups to a contribution on
+  `/{locale}/experience/` or to a collection. The skills directory is
+  `/{locale}/skills/`.
+- **Profile** pages use `/{locale}/about/`, `/{locale}/resume/` and
+  `/{locale}/contact/`. The résumé offers print and PDF actions. Contact
+  links open the owner's professional profiles. An explicitly supplied
+  `PORTFOLIO_PUBLIC_EMAIL` adds a mail link and a clipboard action when
+  the browser supports it. The address becomes part of the built HTML.
+- **Missing routes** have a shared bilingual `404.html` with links to both
+  home pages. The eventual host must return HTTP 404 for unknown paths.
 
-Fold skills into project and experience pages. With a short selection, omit
-filtering, empty notes pages and unpublished actions. Add a notes collection
-when the first article exists. Use normal links for navigation and language
-changes. A contact form, login, analytics and a database have no initial role.
+## How a localized page is built
 
-## Build and runtime boundaries
-
-```mermaid
-flowchart LR
-  C["Approved EN and TR Markdown"] --> V["Validate schema, pairs and links"]
-  V --> I["Build route index by stable ID"]
-  I --> H["Astro layouts and metadata"]
-  I --> M["Sitemap and alternate URLs"]
-  H --> D["Static files"]
-  M --> D
-  R["Typed React scenario"] --> D
-  D --> W["HTML, CSS and responsive images"]
-  D --> J["Load scenario when visible"]
-```
-
-The [rendering decision](decisions/0002-rendering.md) keeps facts in
-content files and browser state inside a single scenario. A future implementation
-can use these responsibilities without introducing a separate service layer.
-
-| Planned location | Responsibility |
-| --- | --- |
-| `src/content.config.ts` | Register Markdown collections and concrete field schemas. |
-| `src/content/{projects,case-studies}/{locale}/` | One reviewed entry per language, including localized alt text and approved references. |
-| `src/data/` | Public profile, locale labels, experience and central public origin configuration. |
-| `src/lib/` | Pure route lookup, pair validation, metadata and scenario transitions. |
-| `src/pages/` and `src/layouts/` | Enumerate routes, render accessible HTML, emit the common head and 404 fallback. |
-| `src/components/` and `src/styles/` | Astro UI, an isolated React experience, Tailwind tokens, typography, print and motion rules. |
-| `tests/` | Schema fixtures, transition tests and Playwright journeys against the built server. |
+1. [Content collections](../src/content.config.ts) load Markdown from
+   `src/content/{projects,case-studies}/{locale}/`. The schema validates
+   each entry and checks the language against the directory.
+2. [The content index](../src/lib/content.ts) pairs entries by collection and
+   stable ID. [The article loader](../src/lib/articles.ts) orders the resulting
+   routes by `order` and then path. Lists, detail pages, the résumé and the
+   sitemap use this index.
+3. [Route helpers](../src/lib/routes.ts) supply shared section paths.
+   [SiteLayout](../src/layouts/SiteLayout.astro) passes the paired article
+   path to the language switcher and page metadata. Typed copy under
+   `src/data/` supplies profile facts, navigation labels and scenario text.
+4. Astro emits static HTML and responsive WebP versions of the monogram.
+   [Global styles](../src/styles/global.css) define the palette, focus and
+   motion rules. The system theme applies by default. A small script restores
+   a saved light or dark preference when storage is available.
 
 ## Adding a bilingual case
 
-Use plain Markdown initially. Mount the approved interactive experience from a
-typed layout by stable ID. Do not evaluate arbitrary content as executable code.
-Only publication-safe drafts may enter Git. Private research stays outside the
-content roots and every deployment package.
+Create one Markdown file per locale under `src/content/case-studies/`.
+Use the same `caseId` for both. Projects use `projectId`. Set `locale`,
+`slug`, `status`, `title` and `summary` in each file. Use lowercase ASCII
+letters, digits and single hyphens in identifiers and slugs. Preserve Turkish
+spelling in the prose. Optional fields are `category`, `tech` and `order`.
 
-| Field | Rule |
-| --- | --- |
-| `caseId` or `projectId` | Immutable language-independent key. Do not infer identity from a localized title. |
-| `locale`, `slug` | One record per key and locale. Use lowercase ASCII path segments with dashes. Preserve Turkish characters in prose. |
-| `title`, `summary`, `role`, `body` | Natural writing for that audience. Separate personal responsibility from team output. |
-| `status`, `publishedOn`, `updatedOn` | Only reviewed, published pairs enter production. Dates reflect real events. |
-| `skills`, `relatedIds`, `links`, `media` | Validate targets, local asset paths, alt text and explicit public links. Hide absent actions. |
+A `draft` can stand alone. Setting `status` to `published` makes a record
+eligible for the local build. A missing published counterpart, a duplicate
+translation or a repeated public path stops route generation. Public release
+requires separate approval. Keep private material out of every tracked file,
+including drafts.
 
-For the first case, use `portfolio-release` as the key. Its proposed pair is
-`/en/case-studies/portfolio-release/` and
-`/tr/case-studies/portfoy-yayini/`. Language links use the index, so replacing
-the language prefix is insufficient. A contributor adds the pair, runs validation
-and reviews both pages. Lists, navigation targets and sitemap entries follow
-from the index. A new article should require no edits to a layout.
+The key `portfolio-release` connects `/en/case-studies/portfolio-release/`
+to `/tr/case-studies/portfoy-yayini/`. That case also includes a diagram
+and a [React exercise](../src/components/ReleaseCheck.tsx). The controls
+hydrate when visible. With scripting disabled, HTML presents all three
+synthetic outcomes. The [server rehearsal](case-studies/portfolio.md)
+remains a separate experiment.
 
-Fail release validation for duplicate paths, an orphan published translation,
-a missing related ID, a private link or missing media. Exclude drafts from
-routes, indexes, social metadata and sitemaps. Never silently substitute English
-for a missing Turkish article.
+## Metadata and release boundary
 
-## SEO and interaction acceptance
+[Metadata](../src/components/Metadata.astro) uses the same localized profile
+as the pages. It emits Open Graph and Twitter cards, plus Person data or
+an Article with the person as author on case details. The error page omits
+social and structured data.
 
-- Render the correct document language, meaningful heading order, a unique title
-  and description, a self-canonical URL, reciprocal `en` and `tr` alternates and
-  an `x-default` pointing to the English equivalent. Follow
-  [Google's localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
-- Use absolute URLs from the approved origin. Build the sitemap and robots policy
-  for that origin. Keep previews outside indexing. Add Person data only for
-  verified public facts and Article data only where the page warrants it.
-- Provide localized Open Graph and social previews. Size images explicitly.
-  Prefer build-time responsive derivatives. Avoid lazy-loading the primary image.
-  Limit font weights and include Turkish glyphs.
-- HTML carries the argument and the static example. Load the below-fold React
-  scenario using [client:visible](https://docs.astro.build/en/reference/directives-reference/).
-  With scripts disabled, readers must still reach either article and the résumé.
-- Honor system color preference by default. Add explicit light, dark and system
-  choices with a small, failure-tolerant preference script. Keep keyboard focus
-  visible, respect reduced motion and preserve a legible print layout.
+Set `SITE_ORIGIN` to a bare HTTPS origin when reviewing absolute URLs.
+Then the build emits self-canonical links, reciprocal `en` and `tr` links,
+an English `x-default` and a sitemap of localized sections and detail pages.
+Without an origin the sitemap contains no URLs and the head omits canonical
+and alternate links.
 
-The [selected design](decisions/0003-visual-direction.md) keeps the profile
-and main actions easy to scan. Project details and the engineering case
-add numbered sections, annotated figures and explicit evidence boundaries.
+The preview keeps `noindex,nofollow` and a site-wide crawler disallow rule
+in both configurations. Keep previews private. [Google explains](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+that a blocked crawler cannot read a page's indexing directive. Before
+publication, review the content, generated assets, hostname, crawler rules
+and [serving configuration](delivery.md) together.

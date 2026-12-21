@@ -11,9 +11,9 @@ The owner chose Astro with React for focused interactivity in phase 03.
 Prioritize content, SEO and VPS operations. The owner selected the
 [B + C hybrid](docs/decisions/0003-visual-direction.md). Use B for the shared
 header, profile and illustrated cards, with C's numbered technical sections,
-flow diagrams and annotations in details. Phase 04 is complete. Phase 05 will
-replace the localized technical preview with portfolio pages and move the
-exercise to its case study. Read [the foundation record](docs/decisions/0004-foundation.md),
+flow diagrams and annotations in details. Phase 05 is complete locally. Phase
+06 covers bilingual copy, evidence, diagrams, permissions and résumé review.
+Read [the portfolio record](docs/decisions/0005-portfolio.md),
 [architecture](docs/architecture.md), [delivery](docs/delivery.md) and
 [the case study plan](docs/case-studies/portfolio.md) first.
 Confirm major decisions with the owner. Work only in this repository. Do not
@@ -44,6 +44,10 @@ content without review.
 - Prefer Astro templates for static UI. Load React only where browser state
   is necessary. Keep an HTML explanation when scripts are disabled. Put copy
   in typed data or Markdown, and keep both locales synchronized.
+- After profile, featured work, hero or print changes, run `npm run assets`
+  and review both PDFs and both social images before `npm run verify`.
+  Leave the public email and site origin unset until confirmed. Synthetic
+  values can be used for isolated checks.
 - Keep `.astro/`, `dist/`, local reports, traces and `node_modules/` out of Git.
   The only release candidate is a reviewed build output with approved server
   files. The current preview has no release approval.
