@@ -1,5 +1,8 @@
 ---
 import ProfileIntro from '../../components/ProfileIntro.astro'
+import Icon from '../../components/Icon.astro'
+import { getArticles } from '../../lib/articles'
+import { studyLabels } from '../../data/studies'
 import { contributions, profile } from '../../data/profile'
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import type { Locale } from '../../lib/content'
@@ -11,6 +14,11 @@ interface Props {
 }
 const { locale } = Astro.props
 const { title, lead } = profile[locale].experience
+const cases = new Map<string, { path: string; title: string }>()
+for (const { entry, path } of await getArticles()) {
+  if (entry.collection === 'case-studies' && entry.data.locale === locale)
+    cases.set(entry.data.caseId, { path, title: entry.data.title })
+}
 ---
 
 <SiteLayout locale={locale} section="experience" title={title} description={lead}>
@@ -22,27 +30,44 @@ const { title, lead } = profile[locale].experience
     </div>
     <p class="font-mono text-sm text-technical">{profile[locale].period}</p>
   </div>
-  {contributions.map((item, index) => (
-    <section
-      id={item.id}
-      class="grid scroll-mt-24 gap-5 border-t border-rule py-8 md:py-10 lg:grid-cols-[40%_1fr] lg:gap-[10%]"
-    >
-      <h2 class="flex items-baseline gap-4 font-display text-2xl leading-tight font-extrabold tracking-[-0.045em] sm:text-3xl">
-        <span
-          aria-hidden="true"
-          class="font-mono text-sm font-normal tracking-normal text-technical"
-        >
-          [{String(index + 1).padStart(2, '0')}]
-        </span>
-        {item[locale].title}
-      </h2>
-      <div class="space-y-3 text-lg leading-relaxed text-pretty">
-        <p>{item[locale].summary}</p>
-        <p class="text-muted">{item[locale].detail}</p>
-        <p class="pt-1 font-mono text-sm leading-loose text-technical">{item.tools.join(' · ')}</p>
-      </div>
-    </section>
-  ))}
+  {contributions.map((item, index) => {
+    const study = item.caseId && cases.get(item.caseId)
+    return (
+      <section
+        id={item.id}
+        class="grid scroll-mt-24 gap-5 border-t border-rule py-8 md:py-10 lg:grid-cols-[40%_1fr] lg:gap-[10%]"
+      >
+        <h2 class="flex items-baseline gap-4 font-display text-2xl leading-tight font-extrabold tracking-[-0.045em] sm:text-3xl">
+          <span
+            aria-hidden="true"
+            class="font-mono text-sm font-normal tracking-normal text-technical"
+          >
+            [{String(index + 1).padStart(2, '0')}]
+          </span>
+          {item[locale].title}
+        </h2>
+        <div class="space-y-3 text-lg leading-relaxed text-pretty">
+          <p>{item[locale].summary}</p>
+          <p class="text-muted">{item[locale].detail}</p>
+          <p class="pt-1 font-mono text-sm leading-loose text-technical">
+            {item.tools.join(' · ')}
+          </p>
+          {study && (
+            <a
+              href={study.path}
+              class="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-accent hover:underline"
+            >
+              <span>
+                <span class="sr-only">{studyLabels[locale].article} </span>
+                {study.title}
+              </span>
+              <Icon name="arrow-right" class="size-4 shrink-0" />
+            </a>
+          )}
+        </div>
+      </section>
+    )
+  })}
   <div class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule py-9">
     <h2 class="font-display text-2xl font-bold tracking-tight">{profile[locale].educationLabel}</h2>
     <p class="text-lg text-muted">{profile[locale].education}</p>

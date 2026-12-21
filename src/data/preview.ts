@@ -17,7 +17,7 @@ interface PreviewText {
 export const preview = {
   en: {
     title: ['A healthy server.', 'A missing page.'],
-    label: 'Engineering preview',
+    label: 'Portfolio project · Release engineering',
     lead: 'A server can pass a health check while the Turkish version of an article is missing. How could we catch that before release?',
     action: 'Try the simulation',
     explanation:
@@ -40,7 +40,7 @@ export const preview = {
   },
   tr: {
     title: ['Sunucu çalışıyor.', 'Sayfa kayıp.'],
-    label: 'Teknik önizleme',
+    label: 'Portföy projesi · Yayın süreci',
     lead: 'Sağlık kontrolü başarılı olsa bile bir yazının Türkçe sürümü eksik kalabilir. Bunu yayından önce nasıl yakalarız?',
     action: 'Simülasyonu dene',
     explanation:

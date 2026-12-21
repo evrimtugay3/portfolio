@@ -1,0 +1,110 @@
+---
+import type { CaseId } from '../data/studies'
+interface Props {
+  id: CaseId
+}
+const { id } = Astro.props
+---
+
+<svg
+  class="art"
+  viewBox="0 0 320 192"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.5"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <g class="rings" stroke-width="1">
+    <circle cx="160" cy="96" r="74" />
+    <circle cx="160" cy="96" r="93" />
+    <path d="M26 96h268M160 4v184" stroke-dasharray="3 6" />
+  </g>
+  <circle cx="79" cy="50" r="3" fill="currentColor" stroke="none" />
+  <circle cx="241" cy="142" r="3" class="dot" stroke="none" />
+  {id === 'payment-timeouts' && (
+    <>
+      <g transform="rotate(-11 147 95)">
+        <rect x="71" y="43" width="155" height="98" rx="14" class="deep" />
+        <rect x="71" y="38" width="155" height="98" rx="14" class="blue" />
+        <path d="M72 60h153v14H72Z" fill="#122778" stroke="none" />
+        <rect x="91" y="89" width="25" height="18" rx="5" fill="#ffe096" stroke="none" />
+        <path d="M91 118h41m10 0h17" stroke="#f0f4ff" stroke-width="4" />
+      </g>
+      <circle cx="213" cy="120" r="40" class="deep" />
+      <circle cx="213" cy="116" r="40" class="mint" />
+      <path d="M213 92v24l16 8" stroke="#00463f" stroke-width="5" />
+      <path d="M185 116h3m25 25v3m25-28h3" stroke="#00463f" />
+    </>
+  )}
+  {id === 'api-permissions' && (
+    <>
+      <path d="M93 54h35q14 0 14 14v56q0 14-14 14H93m49-42h79" stroke-width="4" />
+      {[54, 138].map((y) => (
+        <g transform={'translate(96 ' + y + ')'}>
+          <rect x="-40" y="-25" width="70" height="50" rx="9" class="deep" />
+          <rect x="-40" y="-30" width="70" height="50" rx="9" class="blue" />
+          <path d="M-22-13h34m-34 16h20" stroke="white" stroke-width="4" />
+        </g>
+      ))}
+      <path class="mint" d="M223 38q15 14 43 17v37q0 40-43 62-43-22-43-62V55q28-3 43-17Z" />
+      <path d="m204 93 13 14 25-30" stroke="#00463f" stroke-width="6" />
+    </>
+  )}
+  {id === 'job-ownership' && (
+    <>
+      <rect x="71" y="44" width="157" height="114" rx="16" class="deep" />
+      <rect x="71" y="38" width="157" height="114" rx="16" class="blue" />
+      <path d="M72 70h155M109 27v21m78-21v21" stroke="#d5e2ff" stroke-width="6" />
+      {[93, 118].map((y) =>
+        [100, 129, 158].map((x) => (
+          <rect x={x} y={y} width="12" height="12" rx="3" stroke="none" fill="#d5e2ff" />
+        )),
+      )}
+      <g transform="translate(222 116)">
+        <circle r="44" class="mint" />
+        <path
+          d="M-19-24h38m-38 48h38M-14-24v8c0 17 28 15 28 32v8m0-48v8c0 17-28 15-28 32v8"
+          stroke="#00463f"
+          stroke-width="4"
+        />
+      </g>
+    </>
+  )}
+  {id === 'file-intake' && (
+    <>
+      <path class="deep" d="M99 30h82l32 32v102H99Z" />
+      <path class="blue" d="M94 24h82l32 32v102H94Z" />
+      <path d="M176 24v32h32" stroke="#afccff" fill="#afccff" />
+      <path d="M116 77h60m-60 19h44m-44 19h28" stroke="white" stroke-width="5" />
+      <path d="m222 136 25 23" stroke="#04564b" stroke-width="12" />
+      <circle cx="200" cy="114" r="33" class="mint" />
+      <path d="m189 103 22 22m0-22-22 22" stroke="#00463f" stroke-width="5" />
+    </>
+  )}
+</svg>
+<style>
+  .art {
+    width: 100%;
+    color: var(--color-accent);
+  }
+  .rings {
+    opacity: 0.22;
+  }
+  .blue {
+    fill: light-dark(#325ae8, #416bee);
+    stroke: light-dark(#2143b6, #85a3ff);
+  }
+  .deep {
+    fill: #132b85;
+    stroke: #132b85;
+  }
+  .mint {
+    fill: light-dark(#77ead4, #65e7ca);
+    stroke: light-dark(#008b77, #baffee);
+  }
+  .dot {
+    fill: var(--color-technical);
+  }
+</style>

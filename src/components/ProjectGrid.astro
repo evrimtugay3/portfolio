@@ -8,7 +8,9 @@ interface Props {
 const { articles } = Astro.props
 ---
 
-<div class="grid gap-x-7 gap-y-9 md:grid-cols-2">
+<div
+  class:list={['grid gap-x-7 gap-y-9 md:grid-cols-2', { 'lg:grid-cols-3': articles.length === 3 }]}
+>
   {articles.map(
     ({ entry, path }) =>
       entry.collection === 'projects' && (

@@ -8,7 +8,6 @@ interface HomeCopy {
   experience: string
   highlights: { id: string; title: string; summary: string }[]
   roleLink: string
-  caseLink: string
   about: string
   bio: string
   projectLead: string
@@ -26,8 +25,7 @@ export const home = {
       {
         id: 'payments',
         title: 'Payment integrations',
-        summary:
-          'Handling timeouts and preventing duplicate transactions across REST and SOAP services.',
+        summary: 'Tracking uncertain payment outcomes and reducing the risk of duplicate charges.',
       },
       {
         id: 'documents',
@@ -42,13 +40,12 @@ export const home = {
       },
     ],
     roleLink: 'Experience',
-    caseLink: 'Explore the scenario',
     about: 'About me',
     bio: 'I work across .NET services and web interfaces in Ankara. I’m especially interested in what people see when a payment is delayed or an API stops responding.',
     projectLead:
-      'A Mandarin study tool and a document service. Each project explores a different question about what happens when a system reaches its limits.',
+      'A phone goes offline as a notebook syncs. A PDF service reaches capacity. A shared record disappears. Each project explores what happens next.',
     caseLead:
-      'Engineering decisions, the alternatives I considered and what I could verify. Start with the release checks for this portfolio.',
+      'Four engineering problems from my work on .NET services, illustrated with fictional examples. The final case takes you through the release checks I built for this portfolio.',
   },
   tr: {
     intro:
@@ -76,12 +73,11 @@ export const home = {
       },
     ],
     roleLink: 'Deneyim',
-    caseLink: 'Senaryoyu incele',
     about: 'Hakkımda',
     bio: 'Ankara’da .NET servisleri ve web arayüzleri geliştiriyorum. Bir ödeme geciktiğinde veya bir API yanıt vermediğinde kullanıcının ne gördüğüyle özellikle ilgileniyorum.',
     projectLead:
-      'Bir Mandarin öğrenme uygulaması ve bir belge servisi. İki projede de sistemin sınırlarına ulaşıldığında ne olduğunu inceliyorum.',
+      'Defter eşitlenirken telefonun bağlantısı kopuyor. Belge servisi kapasitesine ulaşıyor. Ortak bir kayıt siliniyor. Üç kişisel projemde bundan sonra ne olduğunu anlatıyorum.',
     caseLead:
-      'Aldığım teknik kararları, değerlendirdiğim alternatifleri ve doğrulayabildiğim sonuçları anlatıyorum. İlk örnek bu portföyün yayın kontrolleri.',
+      '.NET servisleri üzerinde çalışırken karşılaştığım dört mühendislik sorununu kurgusal örneklerle anlatıyorum. Son vakada bu portföy için geliştirdiğim yayın kontrollerini deneyebilirsiniz.',
   },
 } satisfies Record<Locale, HomeCopy>

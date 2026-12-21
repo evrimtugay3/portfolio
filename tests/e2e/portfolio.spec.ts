@@ -53,7 +53,8 @@ test.describe('static HTML', () => {
   test.use({ javaScriptEnabled: false })
   test('the Turkish example remains readable with JavaScript disabled', async ({ page }) => {
     await page.goto('/tr/')
-    await page.locator('a.study').click()
+    await page.locator('main a[href="/tr/case-studies/"]').click()
+    await page.locator(`a.study[href="${translatedStudy}"]`).click()
     await expect(page).toHaveURL(translatedStudy)
     await expect(page.getByRole('heading', { name: 'Yayın provası' })).toBeVisible()
     await expect(page.locator('#simulation article')).toHaveCount(3)

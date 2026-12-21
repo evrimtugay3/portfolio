@@ -86,12 +86,14 @@ const selected = (await getArticles())
         <p class="font-mono text-sm text-technical print:text-[10pt]">{text.period}</p>
       </div>
       <ul class="space-y-4 print:space-y-2.5">
-        {contributions.map((item) => (
-          <li>
-            <h4 class="mb-1 font-bold print:mb-0">{item[locale].title}</h4>
-            <p class="text-pretty text-muted">{item[locale].summary}</p>
-          </li>
-        ))}
+        {contributions
+          .filter((item) => item.resume)
+          .map((item) => (
+            <li>
+              <h4 class="mb-1 font-bold print:mb-0">{item[locale].title}</h4>
+              <p class="text-pretty text-muted">{item[locale].summary}</p>
+            </li>
+          ))}
       </ul>
     </section>
     <section>

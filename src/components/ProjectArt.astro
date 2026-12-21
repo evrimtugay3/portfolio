@@ -8,9 +8,10 @@ interface Props {
 const { projectId, locale } = Astro.props
 const isStudy = projectId === 'inkstone'
 const isDocument = projectId === 'questpdf'
+const isArchive = projectId === 'campaign-archive'
 ---
 
-<div class:list={['art', { paper: isDocument }]} aria-hidden="true">
+<div class:list={['art', { paper: isDocument, archive: isArchive }]} aria-hidden="true">
   {isStudy ? (
     <>
       <span>{locale === 'en' ? 'Study' : 'Çalışma'}</span>
@@ -43,6 +44,19 @@ const isDocument = projectId === 'questpdf'
         <i></i>
       </div>
     </>
+  ) : isArchive ? (
+    <>
+      <span>{locale === 'en' ? 'Notes' : 'Günlük'}</span>
+      <div class="tile leaf"></div>
+      <div class="tile journal">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="50" cy="50" r="34" />
+          <circle cx="50" cy="50" r="29" stroke-dasharray="2 4" />
+          <path d="m50 6 8 36 36 8-36 8-8 36-8-36-36-8 36-8Z" fill="#ffe6aa" />
+          <circle cx="50" cy="50" r="9" fill="#572b7d" />
+        </svg>
+      </div>
+    </>
   ) : (
     <span>ETM</span>
   )}
@@ -71,6 +85,36 @@ const isDocument = projectId === 'questpdf'
   }
   .paper > span {
     color: light-dark(#00886b18, #32baa323);
+  }
+  .archive {
+    background: light-dark(#f0e6ff, #30214b);
+  }
+  .archive > span {
+    color: light-dark(#6731ae18, #c273f126);
+  }
+  .tile.leaf {
+    background: repeating-linear-gradient(white 0 9%, #c3b3d5 9% 9.5%);
+    transform: rotate(11deg) translate(18%, 0);
+  }
+  .tile.journal {
+    background: linear-gradient(90deg, #392160 7%, #8c63bf 8%, #57298e 12%, #814fbb 98%);
+    transform: rotate(-9deg) translate(-8%, 0);
+    display: grid;
+    place-items: center;
+  }
+  .journal svg {
+    width: 75%;
+    color: #ffe6aa;
+  }
+  .journal:after {
+    content: '';
+    position: absolute;
+    right: 12%;
+    bottom: -6%;
+    width: 10%;
+    height: 23%;
+    background: #f6bc69;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
   }
   .tile {
     position: absolute;

@@ -1,0 +1,97 @@
+---
+import { scenarioFor, studyLabels, type CaseId } from '../data/studies'
+import type { Locale } from '../lib/content'
+interface Props {
+  id: CaseId
+  locale: Locale
+}
+const { id, locale } = Astro.props
+const scenario = scenarioFor(id, locale)
+const labels = studyLabels[locale]
+---
+
+<section
+  id="example"
+  aria-labelledby="example-title"
+  class="mb-12 scroll-mt-6 rounded-3xl bg-surface p-5 sm:p-9"
+>
+  <h2
+    id="example-title"
+    class="font-display text-2xl font-extrabold tracking-[-0.045em] sm:text-3xl"
+  >
+    {labels.example}
+  </h2>
+  <p id="example-scope" class="mt-2 text-muted">
+    {labels.scope}
+  </p>
+  <table
+    aria-labelledby="example-title"
+    aria-describedby="example-scope"
+    class="mt-5 mb-6 w-full table-fixed border-collapse text-left"
+    role="table"
+  >
+    <thead role="rowgroup">
+      <tr role="row">
+        {scenario.labels.map((label) => (
+          <th
+            role="columnheader"
+            scope="col"
+            class="py-4 pr-3 font-mono text-sm font-normal text-technical"
+          >
+            {label}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {scenario.rows.map((row) => (
+        <tr role="row" class="border-y border-rule">
+          {row.map((value, i) => (
+            <td role="cell" class="py-4 pr-4 align-top text-base first:font-semibold">
+              <span class="md:hidden" aria-hidden="true">
+                {scenario.labels[i]}
+              </span>
+              {value}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="max-w-[78ch] text-base text-pretty text-muted">{scenario.takeaway}</p>
+</section>
+<style>
+  @media (max-width: 767px) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    tr {
+      padding-block: 10px;
+    }
+    tr + tr {
+      border-top: 0;
+    }
+    td {
+      display: grid;
+      grid-template-columns: 37% 1fr;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+    td span {
+      font: 400 12px/1.55 var(--font-mono);
+      color: var(--color-technical);
+    }
+  }
+</style>

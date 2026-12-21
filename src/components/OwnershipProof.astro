@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../lib/content'
+import statement from '../examples/save-availability.sql?raw'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const text =
+  locale === 'en'
+    ? {
+        title: 'Reproducing the late write',
+        scope:
+          'I reproduced the handover in a separate, in-memory SQLite example. A fixed clock lets the test pause A without sleeping.',
+        control: 'Without the condition',
+        before: 'A overwrote the new result. The booked slot appeared open again.',
+        guard: 'With the condition',
+        after: 'B saved the booking. A’s late update changed zero rows. The slot stayed closed.',
+        show: 'Inspect the statement used in the test',
+        limit:
+          'The test checks the write condition in one process. PostgreSQL locking, lease acquisition and sending reminders are outside this example.',
+      }
+    : {
+        title: 'Geciken kaydı yeniden üretmek',
+        scope:
+          'Görev devrini bu portföy için hazırladığım ayrı bir SQLite örneğinde sınadım. Veritabanı bellekte çalışıyor. Zamanı test belirlediği için A sürecini gerçekten bekletmek gerekmiyor.',
+        control: 'Koşul olmadan',
+        before: 'A güncel listenin üzerine yazdı. Dolu saat yeniden boş göründü.',
+        guard: 'Koşul eklendiğinde',
+        after:
+          'B güncel durumu kaydetti. A’nın geciken isteği hiçbir satırı değiştirmedi. Randevu saati dolu kaldı.',
+        show: 'Testte kullanılan SQL sorgusunu incele',
+        limit:
+          'Bu deney tek süreçte yalnızca yazma koşulunu sınar. PostgreSQL kilitleri, görevin nasıl devralındığı ve hatırlatma gönderimi kapsam dışında.',
+      }
+---
+
+<section aria-labelledby="proof" class="mb-12">
+  <h2 id="proof" class="font-display text-2xl font-extrabold tracking-[-0.045em] sm:text-3xl">
+    {text.title}
+  </h2>
+  <p class="mt-4 max-w-[72ch] leading-relaxed text-muted sm:text-lg">{text.scope}</p>
+  <dl class="my-7 grid gap-6 sm:grid-cols-2">
+    {[
+      [text.control, text.before],
+      [text.guard, text.after],
+    ].map(([title, body]) => (
+      <div class="border-l-[3px] border-technical pl-5 first:border-warning">
+        <dt class="font-bold">{title}</dt>
+        <dd class="mt-1 text-muted">{body}</dd>
+      </div>
+    ))}
+  </dl>
+  <details class="rounded-2xl border border-rule px-5">
+    <summary class="cursor-pointer py-4 font-semibold text-accent">{text.show}</summary>
+    <pre class="mb-4 rounded-lg bg-surface p-4 font-mono text-sm wrap-anywhere whitespace-pre-wrap"><code>{statement.trim()}</code></pre>
+    <p class="mb-5 font-mono text-sm wrap-anywhere text-technical">
+      node --test tests/unit/ownership.test.ts
+    </p>
+  </details>
+  <p class="mt-4 max-w-[78ch] text-sm leading-relaxed text-muted">{text.limit}</p>
+</section>

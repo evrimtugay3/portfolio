@@ -1,5 +1,7 @@
 import type { Locale } from '../lib/content'
 
+import type { CaseId } from './studies'
+
 export const profileName = 'Evrim Tugay Mutlu'
 export const profileLinks = {
   github: 'https://github.com/evrimtugay3',
@@ -17,7 +19,7 @@ const english = {
   location: 'Ankara, Türkiye',
   experienceLabel: 'Professional experience',
   locationLabel: 'Location',
-  period: 'December 2020 - present',
+  period: 'Since December 2020',
   years: '6+ years',
   projects: 'Selected work',
   cases: 'Engineering case studies',
@@ -29,16 +31,16 @@ const english = {
     'Full-stack developer with 6+ years of experience building .NET applications for enterprise and public services. My focus is backend integration, payment processing and modernizing legacy APIs.',
   about: {
     title: 'About me',
-    lead: 'I’m Evrim, a full-stack .NET developer based in Ankara. I work on the services behind payments, files and public applications, and the screens people use to manage them.',
+    lead: 'I’m Evrim, a full-stack .NET developer in Ankara. I work on the services behind payments and document processing, and on the screens people use to apply for public services.',
     workTitle: 'Working across the stack',
     work: 'A payment request times out. Has the payment gone through? The answer matters both to the service deciding whether to retry and to the person looking at the screen. These are the questions I like to work through, from the API contract to the wording of a message.',
     projectsTitle: 'After hours',
     projects:
-      'My personal projects give me room to explore React, TypeScript and offline workflows. Away from the keyboard, I run tabletop role-playing games and build fantasy worlds for my players.',
+      'I run tabletop role-playing games. The map belongs to everyone, but players keep their own clues. What happens to those clues when a place disappears from the map? My campaign archive explores that question. I also use React and TypeScript to build tools for studying offline.',
   },
   experience: {
     title: 'Experience',
-    lead: 'I’ve worked on enterprise software and public services since December 2020. These are selected contributions across different systems and teams.',
+    lead: 'I started in software development in December 2020. Across different teams, my work has ranged from payment integrations to the business rules behind public services.',
   },
   skills: {
     title: 'Skills',
@@ -62,7 +64,7 @@ const turkish: typeof english = {
   location: 'Ankara, Türkiye',
   experienceLabel: 'Mesleki deneyim',
   locationLabel: 'Konum',
-  period: 'Aralık 2020 - günümüz',
+  period: 'Aralık 2020’den beri',
   years: '6+ yıl',
   projects: 'Seçili projeler',
   cases: 'Mühendislik vakaları',
@@ -74,16 +76,16 @@ const turkish: typeof english = {
     'Kurumsal uygulamalar ve kamu hizmetleri için 6 yılı aşkın süredir .NET ile yazılım geliştiriyorum. Ağırlıklı olarak sistem entegrasyonları, ödeme işlemleri ve eski API’lerin modernizasyonu üzerine çalışıyorum.',
   about: {
     title: 'Hakkımda',
-    lead: 'Ben Evrim. Ankara’da full-stack .NET geliştiricisi olarak çalışıyorum. Ödeme ve dosya yönetimi gibi işlerde hem arka plandaki servisleri hem de kullanıcıların işlem yaptığı ekranları geliştiriyorum.',
+    lead: 'Ben Evrim. Ankara’da full-stack .NET geliştiricisi olarak çalışıyorum. Ödeme ve belge işlemlerini yürüten servisler ile vatandaşların başvuru yaptığı ekranlar geliştiriyorum.',
     workTitle: 'Servisten ekrana',
-    work: 'Ödeme isteği zaman aşımına uğradı. Peki, para çekildi mi? Yanıt, hem isteği tekrarlayıp tekrarlamayacağına karar veren servis hem de ekran başındaki kişi için önemli. API sözleşmesinden kullanıcıya gösterilen mesaja kadar bu tür soruların peşinden gitmeyi seviyorum.',
+    work: 'Ödeme isteği zaman aşımına uğradı. Peki, para çekildi mi? Yanıtı bilmeden isteği tekrarlamak riskli. Böyle durumlarda hem servisin hangi bilgiyi döndürebileceğini hem de kullanıcının ekranda ne görmesi gerektiğini birlikte düşünmeyi seviyorum.',
     projectsTitle: 'İş dışında',
     projects:
-      'Kişisel projelerimde React ve TypeScript ile çevrimdışı çalışabilen uygulamalar geliştiriyorum. Bilgisayar başında olmadığım zamanlarda masaüstü rol yapma oyunları yönetiyor, oyuncularım için fantastik dünyalar tasarlıyorum.',
+      'Masaüstü rol yapma oyunları yönetiyorum. Harita ortak, ipuçları ise her oyuncunun kendisine ait. Haritadan bir yer silinince özel notlara ne olacağı, oyun arşivimde çözmem gereken bir yazılım problemine dönüşüyor. Ayrıca React ve TypeScript ile çevrimdışı çalışabilen öğrenme araçları geliştiriyorum.',
   },
   experience: {
     title: 'Deneyim',
-    lead: 'Aralık 2020’den beri kurumsal yazılımlar ve kamu uygulamaları geliştiriyorum. Bu bölümde farklı ekip ve sistemlerde üstlendiğim çalışmalardan örnekler bulabilirsiniz.',
+    lead: 'Profesyonel yazılım geliştirmeye Aralık 2020’de başladım. Farklı ekiplerde ödeme entegrasyonlarından kamu uygulamalarındaki iş kurallarına kadar pek çok konuda çalıştım.',
   },
   skills: {
     title: 'Yetkinlikler',
@@ -107,42 +109,48 @@ type Contribution = { title: string; summary: string; detail: string }
 export const contributions = [
   {
     id: 'payments',
+    caseId: 'payment-timeouts',
+    resume: true,
     tools: ['ASP.NET Core', 'PostgreSQL', 'REST', 'SOAP'],
     en: {
       title: 'Payment integration',
       summary:
-        'Built a .NET service for payment, inquiry and cancellation operations. Used idempotency and transaction tracking to manage duplicate requests after timeouts.',
+        'Built a .NET service for payments, inquiries and cancellations. Worked on idempotency and transaction tracking to reduce the risk of duplicate charges.',
       detail:
-        'When a provider times out, a retry can repeat a payment. I worked on tracking each operation and making repeat requests idempotent.',
+        'The service connected REST and SOAP systems. When a provider took too long to reply, the calling application still needed a way to check the original operation.',
     },
     tr: {
       title: 'Ödeme entegrasyonu',
       summary:
-        'Ödeme, sorgulama ve iptal işlemleri için bir .NET servisi geliştirdim. Zaman aşımından sonra yinelenen istekleri işlem takibi ve idempotans ile yönettim.',
+        'Ödeme, sorgulama ve iptal işlemleri için bir .NET servisi geliştirdim. Mükerrer tahsilat riskini azaltmak için işlem takibi ve idempotans üzerinde çalıştım.',
       detail:
-        'Ödeme sağlayıcısından zamanında yanıt gelmediğinde tekrar denemek mükerrer işleme yol açabilir. Her işlemi izleme ve aynı isteğin ikinci kez ödeme oluşturmamasını sağlama üzerine çalıştım.',
+        'Servis, REST ve SOAP üzerinden çalışan sistemleri birbirine bağlıyordu. Sağlayıcıdan zamanında yanıt gelmediğinde çağrıyı yapan uygulamanın ilk işlemi sorgulayabilmesi gerekiyordu.',
     },
   },
   {
     id: 'documents',
+    caseId: 'file-intake',
+    resume: true,
     tools: ['C#', 'MinIO', 'PostgreSQL', 'Docker'],
     en: {
       title: 'File and document services',
       summary:
         'Built a shared file service with application-level permissions, content validation and resumable migration jobs.',
       detail:
-        'I checked file signatures alongside extensions and MIME types. I also worked on electronic signature workflows, including certificate validation and trusted timestamps.',
+        'I integrated S3-compatible object storage and checked file signatures alongside extensions and MIME types. Migration jobs could resume after an interruption.',
     },
     tr: {
       title: 'Dosya ve belge servisleri',
       summary:
         'Uygulama bazında yetki denetimi, içerik doğrulama ve kaldığı yerden devam edebilen veri aktarımı sunan ortak bir dosya servisi geliştirdim.',
       detail:
-        'Dosya uzantısını ve MIME türünü dosyanın başındaki baytlarla karşılaştırdım. Elektronik imza süreçlerinde sertifika doğrulama ve güvenilir zaman damgası üzerine de çalıştım.',
+        'S3 uyumlu nesne depolamayı servise entegre ettim. Dosya uzantısını ve bildirilen MIME türünü, dosyanın başındaki baytların işaret ettiği biçimle karşılaştırdım.',
     },
   },
   {
     id: 'modernization',
+    caseId: 'api-permissions',
+    resume: true,
     tools: ['.NET', 'REST', 'SQL', 'API Gateway'],
     en: {
       title: 'API modernization',
@@ -161,23 +169,90 @@ export const contributions = [
   },
   {
     id: 'applications',
+    caseId: null,
+    resume: true,
     tools: ['Razor', 'DevExtreme', 'Entity Framework Core', 'Oracle'],
     en: {
       title: 'Public service applications',
       summary:
         'Developed web interfaces and backend business rules for registration, licensing and document workflows.',
       detail:
-        'I also contributed to an appointment system for citizens and staff, including work on coordinating scheduled jobs across service instances.',
+        'I worked across .NET Framework applications and newer ASP.NET Core services, connecting form submissions to business rules and integrations with other systems.',
     },
     tr: {
       title: 'Kamu uygulamaları',
       summary:
         'Sicil, ruhsatlandırma ve belge işlemleri için web arayüzleri geliştirdim ve sunucu tarafında iş kurallarını uyguladım.',
       detail:
-        'Vatandaşların ve personelin kullandığı randevu sisteminin geliştirilmesine de katkıda bulundum. Zamanlanmış görevlerin birden fazla servis örneği arasında koordinasyonu üzerine çalıştım.',
+        'Eski .NET Framework uygulamaları ve ASP.NET Core servisleri üzerinde çalıştım. Formlardan gelen bilgileri iş kurallarına göre işleyen ve diğer sistemlere aktaran akışlara katkıda bulundum.',
     },
   },
-] as const satisfies readonly ({ id: string; tools: string[] } & Record<Locale, Contribution>)[]
+  {
+    id: 'scheduling',
+    caseId: 'job-ownership',
+    resume: true,
+    tools: ['ASP.NET Core', 'Coravel', 'PostgreSQL', 'xUnit'],
+    en: {
+      title: 'Appointment scheduling',
+      summary:
+        'Worked on coordinating scheduled jobs across service instances using Coravel and PostgreSQL leases.',
+      detail:
+        'I contributed to the modernization of an appointment system for citizens and staff. One challenge was deciding which worker could run a scheduled task.',
+    },
+    tr: {
+      title: 'Randevu yönetimi',
+      summary:
+        'Coravel ve PostgreSQL ile zamanlanmış görevlerin birden fazla servis örneği arasında koordinasyonu üzerine çalıştım.',
+      detail:
+        'Vatandaşların ve personelin kullandığı randevu sisteminin yenilenmesine katkıda bulundum. Bir görevi hangi sürecin üstleneceğini belirlemek bu çalışmanın bir parçasıydı.',
+    },
+  },
+  {
+    id: 'signatures',
+    caseId: null,
+    resume: false,
+    tools: ['CAdES', 'PDF'],
+    en: {
+      title: 'Electronic signatures',
+      summary:
+        'I contributed to document workflows that connect electronic signatures with payment and administrative steps.',
+      detail:
+        'My work included certificate validation, trusted timestamps and integrity checks for signed documents.',
+    },
+    tr: {
+      title: 'Elektronik imza',
+      summary:
+        'Elektronik imza, ödeme ve idari işlemlerin bir arada yürütüldüğü belge süreçlerine katkıda bulundum.',
+      detail:
+        'İmzalı belgelerde sertifika doğrulama, güvenilir zaman damgası ve belge bütünlüğünün kontrolü üzerine çalıştım.',
+    },
+  },
+  {
+    id: 'reporting',
+    caseId: null,
+    resume: false,
+    tools: ['.NET', 'Spire.Doc', 'Spire.PDF', 'SkiaSharp', 'Docker', 'Linux'],
+    en: {
+      title: 'Report and document generation',
+      summary:
+        'I developed shared reporting services that process Word documents, produce PDFs and render QR codes and barcodes.',
+      detail:
+        'I worked on Linux-based document processing and sensitive data masking. My personal QuestPDF project explores a separate approach to PDF generation.',
+    },
+    tr: {
+      title: 'Raporlama ve belge üretimi',
+      summary:
+        'Word belgelerini işleyen, PDF çıktıları hazırlayan, karekod ve barkod üreten ortak raporlama servisleri geliştirdim.',
+      detail:
+        'Linux üzerinde belge işleme ve hassas verilerin maskelenmesi üzerine çalıştım. Kişisel QuestPDF projemde ise PDF üretimi için farklı bir yaklaşımı inceliyorum.',
+    },
+  },
+] as const satisfies readonly ({
+  id: string
+  caseId: CaseId | null
+  resume: boolean
+  tools: string[]
+} & Record<Locale, Contribution>)[]
 
 export const skillGroupsFor = (locale: Locale) =>
   [
@@ -212,7 +287,7 @@ export const skillGroupsFor = (locale: Locale) =>
           : ['JWT', 'SSO', 'Dosya doğrulama', 'xUnit', 'Entegrasyon testleri'],
       en: 'Security and testing',
       tr: 'Güvenlik ve test',
-      example: 'documents',
+      example: 'scheduling',
     },
     {
       tools: ['Docker', 'Linux', 'Playwright', 'GitHub Actions'],

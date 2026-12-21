@@ -12,28 +12,28 @@ tech: ['C#', ASP.NET Core, QuestPDF, Docker]
 
 ## What happens when every renderer is busy?
 
-Each request builds a complete document in memory. A single long report can
-fit comfortably, yet several similar reports arriving together can put the
-service under memory pressure.
+Imagine a reporting screen where several people request a PDF at the end of a shift. Each report contains a short introduction and a long table. QuestPDF Service builds the entire document in memory during the request. When all rendering slots are in use, the API asks the calling application to try again later.
 
 1. Read the JSON request
-2. Validate the document
-3. Render the PDF
+2. Validate text and tables
+3. Render the PDF in memory
 
-## Limiting work before rendering
+## Who can request a report?
 
-The API checks text and table limits before QuestPDF starts laying out pages.
-It also limits how many documents can render at once. When all slots are in
-use, the caller receives a response asking it to retry later.
+This standalone project gives application developers a common way to print structured documents. The ASP.NET Core API authenticates the application making the request. That application remains responsible for deciding which reports the person at the screen can access.
 
-## Where the trade-off lands
+## A shared layout
 
-An application can send the document and receive the PDF in the same request.
-There is no background queue to manage. The caller takes responsibility for
-retries, including deciding when a report is no longer worth waiting for.
+The caller supplies text blocks, tables and section options as JSON. The service checks content limits before QuestPDF lays out the pages. Bundling fonts with the application reduces reliance on the fonts installed on each host. A new layout option requires a change to the shared service.
 
-## Next test
+## Who retries the request?
 
-The output size check runs after the PDF has been generated. A useful load
-test would request long tables from several clients at once and measure peak
-memory during rendering, including documents rejected by the final size check.
+A successful request returns the PDF directly. This keeps the service free of a background queue and a document archive. The calling application decides how long to wait between attempts and when to let the user try again.
+
+## What the checks establish
+
+The reviewed GitHub Actions run passed for the recorded revision. The smoke tests check response type, the PDF header, invalid input and client access. Page breaks and Turkish characters still need a visual check with a sample report.
+
+## Measuring peak memory
+
+The service checks output size after rendering. Even a rejected document can consume memory while its pages are being built. A planned load test would request long tables concurrently and measure peak memory, including requests that exceed the output limit.

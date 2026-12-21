@@ -4,6 +4,10 @@ import { render } from 'astro:content'
 import Icon from '../../../components/Icon.astro'
 import ProjectArt from '../../../components/ProjectArt.astro'
 import ReleaseStudy from '../../../components/ReleaseStudy.astro'
+import CaseDiagram from '../../../components/CaseDiagram.astro'
+import CaseExample from '../../../components/CaseExample.astro'
+import OwnershipProof from '../../../components/OwnershipProof.astro'
+import { isProfessionalCase, projectReading, studyLabels } from '../../../data/studies'
 import { navigation } from '../../../data/navigation'
 import SiteLayout from '../../../layouts/SiteLayout.astro'
 import { getArticles } from '../../../lib/articles'
@@ -13,14 +17,26 @@ export async function getStaticPaths() {
   const articles = await getArticles()
   return articles.map((article) => {
     const { collection, data } = article.entry
-    const related = articles.find(
-      ({ entry }) => entry.data.locale === data.locale && entry.collection !== collection,
+    const studies = articles.filter(
+      ({ entry }) => entry.collection === 'case-studies' && entry.data.locale === data.locale,
     )
+    const current = studies.indexOf(article)
+    // Personal projects lead to a related engineering question. Cases form a reading sequence.
+    const suggestion = collection === 'projects' ? projectReading[data.projectId] : undefined
+    const related =
+      collection === 'projects'
+        ? studies.find(
+            ({ entry }) => entry.collection === 'case-studies' && entry.data.caseId === suggestion,
+          )
+        : (studies[current + 1] ?? studies[0])
     return {
       params: { locale: data.locale, collection, slug: data.slug },
       props: {
         article,
-        next: related && { title: related.entry.data.title, path: related.path },
+        next:
+          related && related !== article
+            ? { title: related.entry.data.title, path: related.path }
+            : undefined,
       },
     }
   })
@@ -32,6 +48,11 @@ const { article, next } = Astro.props
 const { entry, alternatePath } = article
 const { locale, title, summary, category, tech } = entry.data
 const isRelease = entry.collection === 'case-studies' && entry.data.caseId === 'portfolio-release'
+const professionalId =
+  entry.collection === 'case-studies' && isProfessionalCase(entry.data.caseId)
+    ? entry.data.caseId
+    : undefined
+const labels = studyLabels[locale]
 const { Content } = await render(entry)
 const listLabel = navigation[locale][entry.collection]
 const listPath = pagePath(locale, entry.collection)
@@ -54,9 +75,19 @@ const listPath = pagePath(locale, entry.collection)
     <header class="grid items-center gap-7 pt-5 pb-10 md:grid-cols-2 md:gap-[5%] md:pt-9 md:pb-16">
       <div class="min-w-0">
         {category && (
-          <p class="font-mono text-xs tracking-widest text-technical uppercase">{category}</p>
+          <p class="font-mono text-xs leading-relaxed tracking-widest text-technical uppercase">
+            {professionalId && labels.fromWork + ' · '}
+            {category}
+          </p>
         )}
-        <h1 class="mt-4 font-display text-[clamp(2.2rem,10vw,4rem)] leading-[1.09] font-extrabold tracking-[-0.064em] text-balance wrap-anywhere md:text-[clamp(2.6rem,5.4vw,4.9rem)]">
+        <h1
+          class:list={[
+            'mt-4 font-display text-[clamp(2.2rem,10vw,4rem)] leading-[1.09] font-extrabold tracking-[-0.064em] text-balance wrap-anywhere',
+            professionalId
+              ? 'md:text-[clamp(2.35rem,4.2vw,4rem)]'
+              : 'md:text-[clamp(2.6rem,5.4vw,4.9rem)]',
+          ]}
+        >
           {title}
         </h1>
         <p class="mt-5 max-w-[44ch] leading-relaxed text-pretty text-muted sm:text-lg lg:text-xl">
@@ -72,17 +103,28 @@ const listPath = pagePath(locale, entry.collection)
             ))}
           </ul>
         ) : null}
+        {professionalId && (
+          <a
+            class="mt-5 inline-flex items-center gap-2 rounded-full bg-action px-5 py-3 font-semibold text-white hover:bg-ink hover:text-canvas"
+            href="#example"
+          >
+            {labels.detail} <Icon name="arrow-down" class="size-4" />
+          </a>
+        )}
       </div>
       {entry.collection === 'projects' && (
         <div class="aspect-[1.6] overflow-hidden rounded-2xl lg:rounded-3xl">
           <ProjectArt projectId={entry.data.projectId} locale={locale} />
         </div>
       )}
+      {professionalId && <CaseDiagram id={professionalId} locale={locale} />}
     </header>
   )}
   <div class:list={['article-copy', { 'after-rehearsal': isRelease }]}>
     <Content />
   </div>
+  {professionalId && <CaseExample id={professionalId} locale={locale} />}
+  {professionalId === 'job-ownership' && <OwnershipProof locale={locale} />}
   <div class="flex items-center justify-between gap-5 border-t border-rule py-6 text-sm font-semibold sm:text-base">
     <a class="back shrink-0" href={listPath}>
       <Icon name="arrow-left" class="size-4" />
@@ -93,7 +135,10 @@ const listPath = pagePath(locale, entry.collection)
         class="flex min-h-11 items-center gap-2 text-right text-balance text-accent hover:text-ink"
         href={next.path}
       >
-        {next.title}
+        <span>
+          <span class="block text-xs text-muted">{labels.related}</span>
+          {next.title}
+        </span>
         <Icon name="arrow-right" class="size-5 shrink-0" />
       </a>
     )}

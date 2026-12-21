@@ -4,6 +4,7 @@ import ProjectGrid from '../../components/ProjectGrid.astro'
 import StudyLink from '../../components/StudyLink.astro'
 import Icon from '../../components/Icon.astro'
 import { home } from '../../data/home'
+import { studyLabels } from '../../data/studies'
 import { profile } from '../../data/profile'
 import { navigation } from '../../data/navigation'
 import SiteLayout from '../../layouts/SiteLayout.astro'
@@ -41,7 +42,21 @@ const study = articles.find(({ entry }) => entry.collection === 'case-studies')
       <ProjectGrid articles={projects} />
     </section>
   )}
-  {study && <StudyLink article={study} featured />}
+  {study && (
+    <section aria-labelledby="cases" class="mb-12">
+      <div class="section-line">
+        <h2 id="cases">
+          <span>[02]</span>
+          {t['case-studies']}
+        </h2>
+        <a href={pagePath(locale, 'case-studies')}>
+          {studyLabels[locale].more}
+          <Icon name="arrow-up-right" class="size-4" />
+        </a>
+      </div>
+      <StudyLink article={study} />
+    </section>
+  )}
   <section class="mt-10 border-t border-rule pt-9 sm:mt-14">
     <div class="section-line">
       <h2>

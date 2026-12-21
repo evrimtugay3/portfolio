@@ -3,10 +3,10 @@ caseId: portfolio-release
 locale: tr
 slug: portfoy-yayini
 status: published
-order: 3
+order: 5
 title: Sağlık kontrolü neyi gözden kaçırabilir?
 category: Yayın süreci
-summary: Portföyün derleme sırasında eksik çevirileri nasıl yakaladığı ve sunucuda hangi kontrollerin henüz denenmediği.
+summary: Bu portföyde İngilizce ve Türkçe sayfaları birlikte sınadım. Bir dosya eksik olduğunda veya sunucu yanlış dilde yanıt verdiğinde ne olduğunu deneyebilirsiniz.
 tech: [Astro, TypeScript, React, Playwright]
 ---
 
@@ -24,6 +24,14 @@ Entegrasyon testi, sitenin geçici bir kopyasına yayın için işaretlenmiş
 örnek bir İngilizce yazı ekledi. Astro derlemesi Türkçe çevirinin eksik
 olduğunu bildirerek durdu. Aynı kimlikle Türkçe dosya eklenince ikinci
 derleme başarılı oldu. Test asıl içerik dosyalarını değiştirmedi.
+
+## Sayfa hâlâ yanlış dilde olabilir
+
+Derleme testi, iki örnek sayfanın kendi adreslerini ve birbirlerine verdikleri
+çeviri bağlantılarını denetliyor. Playwright, oluşturulan
+sayfaları açıp dil etiketini adresle karşılaştırıyor. Yine de Türkçe olarak
+işaretlenmiş bir sayfada İngilizce bir paragraf kalabilir. Bunu fark etmek
+için metni ayrıca okumak gerekiyor.
 
 ## Bu kararın bedeli
 

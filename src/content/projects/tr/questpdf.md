@@ -12,31 +12,28 @@ tech: ['C#', ASP.NET Core, QuestPDF, Docker]
 
 ## Üretim kapasitesi dolduğunda ne olur?
 
-Servis her istekte belgenin tamamını bellekte oluşturur. Uzun bir rapor tek
-başına sorun çıkarmasa da benzer raporlar aynı anda istendiğinde bellek
-tüketimi hızla artabilir.
+Vardiya sonunda birkaç kişinin aynı anda rapor ekranından PDF istediğini düşünün. Her raporda kısa bir giriş metni ve uzun bir tablo var. QuestPDF Service her istekte belgenin tamamını bellekte oluşturuyor. Aynı anda üretilebilecek belge sayısı üst sınıra ulaştığında API, çağrıyı yapan uygulamadan daha sonra yeniden denemesini istiyor.
 
 1. JSON isteğini oku
-2. Belgeyi doğrula
-3. PDF oluştur
+2. Metni ve tabloları doğrula
+3. PDF’yi bellekte oluştur
 
-## Üretim öncesi kontroller
+## Raporu kim isteyebilir?
 
-API, QuestPDF sayfa düzenini oluşturmaya başlamadan önce metin ve tablo
-sınırlarını denetler. Aynı anda üretilebilecek belge sayısını da sınırlar.
-Kapasite dolduğunda çağrıyı yapan uygulamadan daha sonra yeniden denemesini
-ister.
+Bu bağımsız proje, farklı uygulamalarda çalışan geliştiricilere yapılandırılmış belgeleri yazdırmak için ortak bir yol sunuyor. ASP.NET Core API’si isteği gönderen uygulamanın kimliğini doğruluyor. Ekran başındaki kişinin hangi raporlara erişebileceğine o uygulama karar veriyor.
 
-## Yeniden deneme sorumluluğu
+## Ortak sayfa düzeni
 
-Uygulama belge içeriğini gönderir ve aynı isteğin yanıtında PDF dosyasını
-alır. Serviste ayrıca bir iş kuyruğu yönetmek gerekmez. Bunun karşılığında
-isteğin ne zaman tekrarlanacağına ve ne zaman vazgeçileceğine çağrıyı yapan
-uygulama karar verir.
+Uygulama metin bloklarını, tabloları ve bölüm seçeneklerini JSON biçiminde gönderiyor. Servis, QuestPDF sayfa düzenini oluşturmaya başlamadan önce içerik sınırlarını denetliyor. Yazı tiplerinin uygulamayla birlikte paketlenmesi, sunucuda kurulu yazı tiplerine bağımlılığı azaltıyor. Yeni bir sayfa düzeni seçeneği eklemek için ortak serviste değişiklik yapmak gerekiyor.
 
-## Sıradaki test
+## İsteği kim tekrarlıyor?
 
-Çıktı boyutu ancak PDF oluştuktan sonra denetlenir. Planlanan yük testinde
-birden fazla istemci aynı anda uzun tablolar içeren raporlar isteyecek.
-Son boyut kontrolünde reddedilen belgeler de dâhil olmak üzere üretim
-sırasındaki en yüksek bellek kullanımı ölçülecek.
+İşlem başarılı olduğunda uygulama aynı isteğin yanıtında PDF dosyasını alıyor. Böylece serviste bir arka plan kuyruğu veya belge arşivi yönetmek gerekmiyor. İsteği gönderen uygulama, denemeler arasındaki bekleme süresini belirliyor. Otomatik denemeleri ne zaman durdurup kullanıcıya yeniden deneme seçeneği sunacağına da kendisi karar veriyor.
+
+## Hangi kontroller yapıldı?
+
+İncelenen sürümün GitHub Actions iş akışı başarıyla tamamlandı. Temel işlev testleri yanıt türünü, PDF dosyasının ilk baytlarını, geçersiz girdileri ve istemci yetkisini denetliyor. Sayfa geçişleri ile Türkçe karakterlerin görünümü için örnek bir rapor üzerinde görsel kontrol gerekiyor.
+
+## En yüksek bellek kullanımı
+
+Servis çıktı boyutunu PDF oluştuktan sonra kontrol ediyor. Son aşamada reddedilen belgeler de sayfalar hazırlanırken bellek tüketebiliyor. Planlanan yük testinde birden fazla istemci aynı anda uzun tablolar içeren raporlar isteyecek. Boyut sınırını aşan istekler de deneye katılarak en yüksek bellek kullanımı ölçülecek.

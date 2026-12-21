@@ -1,33 +1,37 @@
 ---
 import type { Article } from '../lib/articles'
-import { home } from '../data/home'
-import { profile } from '../data/profile'
+import { isProfessionalCase, studyLabels } from '../data/studies'
+import StudyArt from './StudyArt.astro'
 import Icon from './Icon.astro'
 import DeliveryFigure from './DeliveryFigure.astro'
 interface Props {
   article: Article
-  featured?: boolean
 }
-const { article, featured = false } = Astro.props
+const { article } = Astro.props
 const { entry, path } = article
 const { locale, title, summary, category } = entry.data
+const id = entry.collection === 'case-studies' ? entry.data.caseId : ''
+const labels = studyLabels[locale]
 ---
 
 <a class="study" href={path}>
   <div>
-    <p class="font-mono text-xs tracking-widest text-technical uppercase">
-      {featured ? `02 / ${profile[locale].cases}` : category}
-    </p>
+    <p class="font-mono text-xs tracking-widest text-technical uppercase">{category}</p>
     <h2 class="mt-4 font-display text-2xl leading-tight font-extrabold tracking-[-.05em] sm:text-3xl lg:text-4xl">
       {title}
     </h2>
     <p class="mt-2 max-w-[59ch] text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
     <span class="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
-      {home[locale].caseLink}
+      {labels.article}
       <Icon name="arrow-right" class="size-4" />
     </span>
   </div>
-  {entry.collection === 'case-studies' && entry.data.caseId === 'portfolio-release' && (
+  {isProfessionalCase(id) && (
+    <div class="graphic">
+      <StudyArt id={id} />
+    </div>
+  )}
+  {id === 'portfolio-release' && (
     <div class="graphic">
       <DeliveryFigure compact {locale} />
     </div>

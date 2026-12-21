@@ -3,10 +3,10 @@ caseId: portfolio-release
 locale: en
 slug: portfolio-release
 status: published
-order: 3
+order: 5
 title: What can a health check miss?
 category: Release engineering
-summary: How this portfolio checks for missing translations before a build ships, and what still needs testing on a server.
+summary: This portfolio tests English and Turkish pages together. Try a missing file and a successful response that delivers the wrong language.
 tech: [Astro, TypeScript, React, Playwright]
 ---
 
@@ -24,6 +24,14 @@ synthetic English article marked for publication. The Astro build stopped
 with a missing Turkish translation error. Adding the Turkish file under
 the same ID made the next build pass. The test left the working collection
 untouched.
+
+## A page can still be in the wrong language
+
+The build test also checks that each example page lists the right
+canonical URL and links to its translation. Playwright opens the generated
+pages and compares their language tags with their paths. An English paragraph
+inside a correctly labelled Turkish page could still slip through. That
+requires an editorial check.
 
 ## What that check costs
 

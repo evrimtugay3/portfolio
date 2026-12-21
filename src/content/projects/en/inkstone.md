@@ -12,30 +12,24 @@ tech: [React, TypeScript, IndexedDB, Android]
 
 ## What if the phone misses the reply?
 
-A learner finishes a lesson as the connection drops. The server has saved the
-notebook, but Wenlark still marks it as pending. When the phone retries, the
-older version in that request can trigger a conflict.
+A Mandarin learner adds a pronunciation note to a notebook on the train. The server saves it just as the phone loses reception. Wenlark still shows a pending change. When the connection returns, the phone sends the same edit again. The server now has a newer version and reports a conflict. How can the app tell whether that version came from the first upload or from another device?
 
-1. Save locally
+1. Save the edit locally
 2. Retry the upload
-3. Check the server copy
+3. Compare the server copy
+
+## Two paths for study data
+
+Both apps use React and TypeScript for study sessions. In the browser, Inkstone keeps each profile’s progress in SQLite through a Python service. Learners can download material for offline use. On Android, Wenlark packages the lessons with the app. Learners can opt in to syncing their notebook through a separate .NET service backed by PostgreSQL.
 
 ## Recognizing a successful save
 
-Wenlark keeps the notebook, its pending changes and the last confirmed version
-in one IndexedDB record. After a conflict, the app reads the server copy. It
-confirms the save only when both the expected version and the submitted content
-match.
+Wenlark writes the notebook, its pending status and the last confirmed version to a single IndexedDB record. After a conflict, the app reads the server copy. It acknowledges the earlier save only if the version matches the expected revision and the content matches the upload. A version number alone cannot identify the edit.
 
-## When the copies disagree
+## When the copies differ
 
-Two devices can edit the same notebook independently. If the copies differ,
-Wenlark asks the learner which one to keep. The learner can export local notes
-before switching to the server copy. This preserves a recovery option at the
-cost of a manual decision.
+The whole notebook shares one version. A learner editing separate entries on two devices can therefore trigger a conflict. Wenlark leaves the choice to the learner, who can export local notes before switching to the server copy.
 
-## Next test
+## Testing recovery
 
-The next test would take one phone offline, edit the same notebook on both
-phones and reconnect. The check would follow the conflict through to the
-exported file to verify that the offline notes can still be recovered.
+Selected Node.js tests passed locally for interrupted content updates and profile isolation in Inkstone, and for retrying a save after a lost reply in Wenlark. The next test needs two phones. With one offline, edit a different entry on each, reconnect and check whether the exported file preserves the offline note.

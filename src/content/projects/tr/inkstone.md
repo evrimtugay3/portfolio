@@ -12,30 +12,24 @@ tech: [React, TypeScript, IndexedDB, Android]
 
 ## Yanıt telefona ulaşmazsa ne olur?
 
-Öğrenci dersi bitirirken bağlantı kopuyor. Sunucu defteri kaydetmiş olsa da
-Wenlark hâlâ onay bekliyor. Telefon aynı isteği yeniden gönderdiğinde eski
-sürüm numarası yüzünden sunucu çakışma bildirebiliyor.
+Trende Mandarin Çincesi çalışan bir öğrenci defterine bir kelimenin okunuşunu yazıyor. Sunucu değişikliği kaydettiği sırada telefonun bağlantısı kopuyor. Wenlark hâlâ onay bekliyor. Bağlantı geri gelince telefon aynı değişikliği yeniden gönderiyor. Sunucuda daha yeni bir sürüm olduğu için çakışma çıkıyor. Peki bu yeni sürüm ilk gönderimden mi, başka bir cihazdaki düzenlemeden mi kaynaklandı?
 
-1. Cihaza kaydet
+1. Değişikliği cihaza kaydet
 2. Yeniden gönder
-3. Sunucudaki kopyayı denetle
+3. Sunucudaki kopyayla karşılaştır
 
-## Kaydın doğrulanması
+## Tarayıcıda ve telefonda çalışma
 
-Wenlark defteri, bekleyen değişiklikleri ve son onaylanan sürümü IndexedDB’de
-tek kayıtta tutar. Çakışma durumunda sunucudaki kopyayı okur. Hem sürüm
-numarası beklenen değerdeyse hem de içerik gönderilen kopyayla eşleşiyorsa
-kaydı onaylar.
+İki uygulama da ders ekranlarında React ve TypeScript kullanıyor. Tarayıcıda çalışan Inkstone, her profilin ilerlemesini bir Python servisi aracılığıyla SQLite’ta saklıyor. Öğrenci ders içeriğini çevrimdışı kullanmak üzere indirebiliyor. Android’de Wenlark dersleri uygulamayla birlikte sunuyor. Öğrenci isterse defterini PostgreSQL kullanan ayrı bir .NET servisi üzerinden eşitleyebiliyor.
+
+## İlk kaydı doğrulamak
+
+Wenlark defteri, bekleyen değişiklik bilgisini ve son onaylanan sürümü IndexedDB’ye tek kayıt olarak yazıyor. Bir çakışma çıktığında uygulama sunucudaki kopyayı okuyor. Önceki kaydı onaylaması için hem sürüm numarasının beklenen değerde olması hem de içeriğin gönderilen kopyayla eşleşmesi gerekiyor. Hangi değişikliğin kaydedildiğini anlamak için tek başına sürüm numarası yeterli olmuyor.
 
 ## Kopyalar farklıysa
 
-İki cihazda aynı defter üzerinde farklı değişiklikler yapılabilir. Kopyalar
-uyuşmadığında Wenlark hangi kopyanın korunacağını öğrenciye sorar. Öğrenci,
-sunucudaki kopyaya geçmeden önce yerel notlarını dışa aktarabilir. Böylece
-notlarını kurtarma imkânı kalır ancak seçimi kendisi yapmak zorundadır.
+Defterin tamamı tek bir sürüm numarası taşıyor. Aynı hesaba bağlı iki cihazda farklı notlar düzenlendiğinde bile çakışma çıkabiliyor. Bu durumda hangi kopyayı kullanacağına öğrenci karar veriyor. Sunucudaki kopyaya geçmeden önce cihazındaki notları dışa aktarabiliyor.
 
-## Sıradaki test
+## Kurtarma adımını sınamak
 
-Planlanan testte telefonlardan biri çevrimdışıyken aynı defter iki telefonda
-düzenlenecek. Bağlantı yeniden kurulduğunda çakışma adımları izlenecek ve
-dışa aktarılan dosyadan çevrimdışı notların geri alınabildiği doğrulanacak.
+Yerelde çalıştırılan seçili Node.js testleri geçti. Inkstone’da yarım kalan içerik güncellemeleri ve profillerin birbirinden ayrı tutulması, Wenlark’ta ise yanıt kaybolduktan sonra kaydın yeniden denenmesi sınandı. Sıradaki test için iki telefon gerekiyor. Biri çevrimdışıyken her telefonda farklı bir not düzenlenecek. Bağlantı geri geldiğinde dışa aktarılan dosyada çevrimdışı yazılan notun korunup korunmadığı kontrol edilecek.
