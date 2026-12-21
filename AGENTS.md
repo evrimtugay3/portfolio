@@ -1,0 +1,42 @@
+# Portfolio contributor guide
+
+Read [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) and the decision records in
+`docs/decisions/` before continuing. Use Turkish with the owner. Write source,
+identifiers, commit messages and technical documentation in English. Author
+visitor-facing copy naturally in both English and Turkish.
+
+## Current scope
+
+Discovery is complete. The next planned discussion covers positioning, evidence
+and architecture. Keep recommendations provisional until the owner makes the
+corresponding decision. Work only in this repository. Do not change the original
+projects while researching them.
+
+On the original workstation, a private assessment may exist at
+`.local/phase-1/REPORT.md`. It is optional, intentionally excluded from Git and
+unavailable to an ordinary clone. Never force-add local research or use it as
+public site content without review.
+
+## Evidence and privacy
+
+- Distinguish the owner's account, code inspection, a committed snapshot, a
+  completed test and a production observation. Record the evidence for claims.
+- Separate individual contributions from team work, forks and generated work.
+  Describe proposed improvements separately from delivered behavior.
+- Use synthetic examples for professional work. Exclude employer source, schema
+  details, service URLs, credentials, real user records and unapproved metrics.
+- Confirm public identity details, résumé fields, assets, licensing and case
+  study permissions with the owner. Do not assume that an accessible repository
+  is suitable to showcase.
+
+## Implementation and release
+
+- Agree on architecture and design before scaffolding. Favor statically rendered
+  pages, minimal client scripts, typed content and stable language-independent IDs.
+- Keep product content separate from UI. Use semantic HTML, keyboard navigation,
+  reduced motion and light, dark and system preferences.
+- Once tooling exists, document reproducible checks here. Record real results,
+  including any unrun suites. Do not report Lighthouse targets as measurements.
+- Ask for explicit approval before public repository visibility, publication,
+  production changes or DNS edits. Inspect the actual hosting setup first.
+- Update the plan and add a decision record for significant choices.

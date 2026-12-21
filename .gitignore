@@ -1,0 +1,13 @@
+# Private career research and unpublished supporting material
+/.local/
+/.env
+/.env.*
+!/.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+
+# Local editor and operating system files
+Thumbs.db
+.DS_Store
