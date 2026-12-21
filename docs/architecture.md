@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Astro and React accepted · Visual direction under review · Implementation pending
+Astro and React accepted · B + C selected · Implementation pending
 
 ## Audience and message
 
@@ -54,7 +54,7 @@ flowchart LR
   D --> J["Load scenario when visible"]
 ```
 
-The proposed [rendering decision](decisions/0002-rendering.md) keeps facts in
+The [rendering decision](decisions/0002-rendering.md) keeps facts in
 content files and browser state inside a single scenario. A future implementation
 can use these responsibilities without introducing a separate service layer.
 
@@ -114,6 +114,6 @@ for a missing Turkish article.
   choices with a small, failure-tolerant preference script. Keep keyboard focus
   visible, respect reduced motion and preserve a legible print layout.
 
-The [design review](design/concepts.md) compares three visual directions
-using the same role, project examples and reader journeys. Decide on the
-hierarchy and style with the owner before implementation.
+The [selected design](decisions/0003-visual-direction.md) keeps the profile
+and main actions easy to scan. Project details and the engineering case
+add numbered sections, annotated figures and explicit evidence boundaries.

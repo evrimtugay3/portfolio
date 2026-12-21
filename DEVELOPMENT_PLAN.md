@@ -1,12 +1,12 @@
 # Development plan
 
-Last reviewed 2026-12-21 · Current milestone **03 ready for design selection**
+Last reviewed 2026-12-21 · **03 complete · 04 project setup next**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
 | 01 · Discovery | Complete | Review available evidence, rank projects, flag missing permissions and separate private notes from public history. |
 | 02 · Strategy and architecture | Framework accepted | The owner chose Astro with React. Bilingual routing, proposed delivery and the first engineering case are documented. |
-| 03 · Design | Awaiting owner selection | Compare three concepts in two themes on desktop and mobile. Agree on a direction and any refinements. |
+| 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
 | 04 · Foundation | Planned | Initialize the agreed framework, strict TypeScript, linting, formatting, content validation and CI. The local Git repository already exists. |
 | 05 · Implementation | Planned | Build bilingual routes, themes, navigation, semantic templates, SEO metadata, error states and printable résumé. |
 | 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
@@ -25,21 +25,25 @@ Last reviewed 2026-12-21 · Current milestone **03 ready for design selection**
 - The [portfolio case](docs/case-studies/portfolio.md) plans a controlled
   missing-translation and recovery exercise. No deployment results exist.
 
-## Phase 03 review
+## Phase 03 outcomes
 
-- [Engineering Editorial, Modern Professional and Architect’s Portfolio](docs/design/concepts.md)
-  explore different ways to present the same role and work.
-- The private review includes six wireframes, twelve full-page captures and
-  an offline preview with English and Turkish copy and a system theme option.
-- Playwright exercised the mockups in Chrome at the eight widths below in both
-  languages and themes. Production accessibility, content and browser tests
-  remain in phase 07.
+- The owner selected [B + C](docs/decisions/0003-visual-direction.md).
+  The private hybrid prototype contains a home page, two project details and
+  the engineering case with three simulated scenarios.
+- Chrome via Playwright checked each of those four views at eight widths,
+  in two languages and two themes. All 128 layout checks passed. Sixteen
+  English full-page captures cover desktop and mobile in both themes.
+  These checks apply to the offline prototype.
+
+The initial [three alternatives](docs/design/concepts.md) remain available
+for comparison with six wireframes and twelve captures in the private study.
+Production accessibility, content and browser tests remain in phase 07.
 
 ## Open decisions
 
-1. Choose the visual direction and record the decision before phase 04.
-2. Verify the employment timeline, headline, project ownership and public
+1. Verify the employment timeline, headline, project ownership and public
    evidence permissions before finalizing the copy.
+2. Review imagery, licensing and résumé fields before including public assets.
 3. Confirm how the existing homepage will coexist with the portfolio. Recheck
    the actual publisher limits and live ingress before choosing a hostname.
 

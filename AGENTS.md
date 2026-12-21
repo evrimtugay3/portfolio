@@ -8,9 +8,10 @@ visitor-facing copy naturally in both English and Turkish.
 ## Current scope
 
 The owner chose Astro with React for focused interactivity in phase 03.
-Prioritize content, SEO and VPS operations. Three [visual directions](docs/design/concepts.md)
-are ready for review. The visual identity is still open. Wait for the owner's
-choice before scaffolding. Review [architecture](docs/architecture.md),
+Prioritize content, SEO and VPS operations. The owner selected the
+[B + C hybrid](docs/decisions/0003-visual-direction.md). Use B for the shared
+header, profile and illustrated cards, with C's numbered technical sections,
+flow diagrams and annotations in details. Phase 04 is next. Review [architecture](docs/architecture.md),
 [delivery](docs/delivery.md) and [the case study plan](docs/case-studies/portfolio.md)
 before phase 04.
 Confirm major decisions with the owner. Work only in this repository. Do not
@@ -18,8 +19,9 @@ change the original projects while researching them.
 
 On the original workstation, a private assessment may exist at
 `.local/phase-1/REPORT.md` and the private infrastructure assessment at
-`.local/phase-2/STRATEGY.md`. The private design review starts at
-`.local/phase-3/DESIGN-BOARD.html` with owner notes in `.local/phase-3/TASARIM.md`.
+`.local/phase-2/STRATEGY.md`. The selected prototype is at
+`.local/phase-3/HYBRID.html` with a summary in `.local/phase-3/HYBRID.png`.
+The initial alternatives remain in `.local/phase-3/DESIGN-BOARD.html`.
 These files are optional, intentionally excluded from Git and unavailable to
 an ordinary clone. Never force-add local research or use it as public site
 content without review.

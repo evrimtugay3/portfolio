@@ -1,6 +1,6 @@
 # Three ways to introduce the same engineer
 
-Phase 03 · Under review · No visual identity selected
+Phase 03 · [B + C selected](../decisions/0003-visual-direction.md)
 
 The [architecture decision](../decisions/0002-rendering.md) covers static
 Astro pages and a focused React interaction. Each direction below can use
@@ -86,7 +86,7 @@ user testing are still open.
 Show a reviewer the mobile page briefly. Ask what kind of work the author
 does and where they would open a project. Then ask them to find the release
 case on desktop and explain the failure it explores. Record the answer before
-asking about color or type. Capture the owner's choice in a decision record.
+asking about color or type. Use this exercise to evaluate the selected hybrid.
 
 ## References examined
 
