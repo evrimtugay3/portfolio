@@ -1,6 +1,6 @@
 # 0002 · Static delivery with Astro and focused React components
 
-2026-12-21 · Recommended for design review · Implementation pending
+2026-12-21 · Astro and React accepted by the owner · Implementation pending
 
 ## Decision and scope
 
@@ -8,7 +8,8 @@ Use Astro's static output, strict TypeScript, local Markdown collections and
 Tailwind CSS. Add React to the interactive part of one engineering case study.
 Keep article prose, navigation, language links and résumé access in HTML.
 The owner prioritized content, SEO and VPS operations with focused React practice.
-This recommendation reflects that weighting. No framework has been installed.
+The owner chose Astro with React when moving into phase 03. No framework
+has been installed.
 
 The key distinction is **when a page is rendered**. Both static options below
 can run behind the same web server. The third option deliberately changes the

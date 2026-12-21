@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Phase 02 · Design input · Proposed implementation
+Astro and React accepted · Visual direction under review · Implementation pending
 
 ## Audience and message
 
@@ -114,6 +114,6 @@ for a missing Turkish article.
   choices with a small, failure-tolerant preference script. Keep keyboard focus
   visible, respect reduced motion and preserve a legible print layout.
 
-Phase 03 should compare three distinct visual directions with identical copy
-and the same two reading journeys. Decide on the hierarchy and style with the
-owner before implementation.
+The [design review](design/concepts.md) compares three visual directions
+using the same role, project examples and reader journeys. Decide on the
+hierarchy and style with the owner before implementation.

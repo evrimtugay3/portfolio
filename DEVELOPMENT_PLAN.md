@@ -1,12 +1,12 @@
 # Development plan
 
-Last reviewed 2026-12-21 · Current milestone **02 ready for review**
+Last reviewed 2026-12-21 · Current milestone **03 ready for design selection**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
 | 01 · Discovery | Complete | Review available evidence, rank projects, flag missing permissions and separate private notes from public history. |
-| 02 · Strategy and architecture | Proposal ready | Review the rendering decision, bilingual structure, deployment constraints and engineering case protocol. Confirm the proposed direction before scaffolding. |
-| 03 · Design | Next after review | Review three distinct concepts, typography, color, navigation and mobile layouts with the owner. |
+| 02 · Strategy and architecture | Framework accepted | The owner chose Astro with React. Bilingual routing, proposed delivery and the first engineering case are documented. |
+| 03 · Design | Awaiting owner selection | Compare three concepts in two themes on desktop and mobile. Agree on a direction and any refinements. |
 | 04 · Foundation | Planned | Initialize the agreed framework, strict TypeScript, linting, formatting, content validation and CI. The local Git repository already exists. |
 | 05 · Implementation | Planned | Build bilingual routes, themes, navigation, semantic templates, SEO metadata, error states and printable résumé. |
 | 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
@@ -17,7 +17,7 @@ Last reviewed 2026-12-21 · Current milestone **02 ready for review**
 ## Phase 02 outcomes
 
 - The owner prioritized content, SEO and operating a VPS with focused React practice.
-  [Decision 0002](docs/decisions/0002-rendering.md) recommends Astro and React.
+  [Decision 0002](docs/decisions/0002-rendering.md) records the choice of Astro and React.
 - The [content model](docs/architecture.md) pairs translations by stable IDs and
   keeps the core reading journey available without JavaScript.
 - The [delivery design](docs/delivery.md) separates a tested static bundle from
@@ -25,9 +25,19 @@ Last reviewed 2026-12-21 · Current milestone **02 ready for review**
 - The [portfolio case](docs/case-studies/portfolio.md) plans a controlled
   missing-translation and recovery exercise. No deployment results exist.
 
+## Phase 03 review
+
+- [Engineering Editorial, Modern Professional and Architect’s Portfolio](docs/design/concepts.md)
+  explore different ways to present the same role and work.
+- The private review includes six wireframes, twelve full-page captures and
+  an offline preview with English and Turkish copy and a system theme option.
+- Playwright exercised the mockups in Chrome at the eight widths below in both
+  languages and themes. Production accessibility, content and browser tests
+  remain in phase 07.
+
 ## Open decisions
 
-1. Confirm the proposed framework and visual direction before phase 04.
+1. Choose the visual direction and record the decision before phase 04.
 2. Verify the employment timeline, headline, project ownership and public
    evidence permissions before finalizing the copy.
 3. Confirm how the existing homepage will coexist with the portfolio. Recheck
@@ -45,5 +55,5 @@ Last reviewed 2026-12-21 · Current milestone **02 ready for review**
 | Docker, Nginx and Linux | Rehearse static serving, cache headers, deep links, logs and recovery in isolation. Preserve the existing ingress and other workloads. |
 | GitHub Actions and delivery | Check pull requests, build an identifiable artifact, approve deployment, check health and demonstrate rollback to the previous artifact. |
 
-Phases 01 and 02 produced research and design records only. No site code,
-package installation, workflow, remote repository or server change was made.
+Work through phase 03 covers research, design records and local prototypes.
+The Astro application, CI and release pipeline are still pending.
