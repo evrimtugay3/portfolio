@@ -69,6 +69,21 @@ hydrate when visible. With scripting disabled, HTML presents all three
 synthetic outcomes. The [server rehearsal](case-studies/portfolio.md)
 remains a separate experiment.
 
+## Professional examples and evidence
+
+[Study data](../src/data/studies.ts) provides the diagram steps and scenario
+tables for the four professional cases. A shared ID connects each article
+to the matching [experience entry](../src/data/profile.ts). The experience
+page resolves the actual localized path through the article index. The same
+index drives suggested reading from personal projects and between cases.
+Professional examples and the expandable SQL statement work without browser
+scripts. The [evidence record](decisions/0006-case-studies.md) distinguishes
+the developer's account from the separate local tests.
+
+The scheduling article imports its example from a static SQL file. The Node
+test reads that file directly and runs the statement in memory. The build
+embeds the SQL as text. Deployed HTML needs no database connection.
+
 ## Metadata and release boundary
 
 [Metadata](../src/components/Metadata.astro) uses the same localized profile

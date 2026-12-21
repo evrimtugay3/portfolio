@@ -1,6 +1,6 @@
 # Development plan
 
-Last reviewed 2026-12-21 · **05 complete locally · 06 content review next**
+Last reviewed 2026-12-21 · **06 ready for editorial review · 07 verification next**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Last reviewed 2026-12-21 · **05 complete locally · 06 content review next**
 | 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
 | 04 · Foundation | Complete locally | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. Remote CI has not run. |
 | 05 · Implementation | Complete locally | Bilingual routes, themes, navigation, article templates, SEO metadata, a bilingual 404 and printable résumés are available for review. |
-| 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
+| 06 · Content | Drafts complete locally | English and Turkish cases, diagrams, personal work, experience and downloads are ready for owner review. Publication permissions remain open. |
 | 07 · Verification | Planned | Test a production build, interactions, links, metadata, accessibility, responsive behavior and performance. |
 | 08 · Deployment | Planned | Inspect infrastructure, rehearse delivery and rollback outside production, then obtain approval for each live change. |
 | 09 · Review | Planned | Review from recruiting, architecture and accessibility perspectives and record follow-up work. |
@@ -82,14 +82,35 @@ Production accessibility, content and browser tests remain in phase 07.
 - Remote CI, Firefox, WebKit, physical devices, a full accessibility review,
   Lighthouse measurements and the Nginx rehearsal remain open.
 
-## Phase 06 entry point
+## Phase 06 evidence
 
-Review the English and Turkish project narratives against evidence, clarify
-the owner's role and permissions, and choose appropriate diagrams and
-screenshots. Check the profile, résumé, contact details and brand assets
-with the owner. Keep unsupported metrics, private source links and employer
-information out of the release. Refresh the downloads and social previews
-after editorial changes.
+- The [evidence record](docs/decisions/0006-case-studies.md) connects the
+  four anonymized professional cases, the portfolio rehearsal and three
+  personal project stories to their sources and limits. Both languages
+  cover seven professional contributions. The résumé selects five for a
+  single A4 page per language.
+- The scheduling story includes an independent SQLite experiment. The
+  current lease holder saved the updated value, the stale write affected
+  zero rows and a control without the condition reproduced the overwrite.
+  The test used one process and synthetic input.
+- The local production build generated 32 localized pages plus a redirect
+  and a shared 404. The local suite passed ten unit tests, one integration
+  test and 22 desktop and mobile Chromium runs, including the case journeys
+  with JavaScript disabled. A temporary origin check verified reciprocal
+  language links, canonical URLs, social image references and JSON-LD for
+  the 32 localized routes. A separate Chromium check found no horizontal
+  overflow across 528 combinations of page, width and palette.
+- Screenshots of the portfolio cases and profile pages are available
+  locally for owner review. Private project interfaces, account data,
+  production measurements and employer diagrams are excluded.
+
+## Phase 07 entry point
+
+Run cross-browser, accessibility and performance checks on the static
+output. Review the language switcher, diagram reading order, case tables,
+PDFs and the example SQL disclosure. Keep live changes outside this work.
+Before release, confirm the real payment response policy, permissions
+example, professional attribution and publication rights with the owner.
 
 ## Open decisions
 

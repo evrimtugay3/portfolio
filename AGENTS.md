@@ -11,8 +11,9 @@ The owner chose Astro with React for focused interactivity in phase 03.
 Prioritize content, SEO and VPS operations. The owner selected the
 [B + C hybrid](docs/decisions/0003-visual-direction.md). Use B for the shared
 header, profile and illustrated cards, with C's numbered technical sections,
-flow diagrams and annotations in details. Phase 05 is complete locally. Phase
-06 covers bilingual copy, evidence, diagrams, permissions and résumé review.
+flow diagrams and annotations in details. Phase 06 content is ready for local
+review. Read the [case evidence record](docs/decisions/0006-case-studies.md)
+before making changes to the stories. Phase 07 covers verification and optimization.
 Read [the portfolio record](docs/decisions/0005-portfolio.md),
 [architecture](docs/architecture.md), [delivery](docs/delivery.md) and
 [the case study plan](docs/case-studies/portfolio.md) first.

@@ -5,12 +5,27 @@ enterprise integrations, reliable payment flows and legacy modernization.
 
 ![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
 
-**Phase 05 · Local preview.** Astro generates 11 pages in each language
-from typed profile data and Markdown. Two project walkthroughs explore
-offline synchronization and PDF generation under load. The engineering
-case asks what a successful health check can miss. A React island lets a
-reader compare three synthetic responses. A separate build test demonstrates
-an actual missing translation and its repair.
+**Phase 06 · Local preview.** Astro generates 16 pages in each language
+from typed profile data and Markdown. Three personal projects explore
+offline synchronization, PDF generation and safe deletion. The engineering
+collection connects four professional challenges with an experiment on
+releasing this portfolio.
+
+## Engineering cases
+
+| Question | English | Türkçe |
+| --- | --- | --- |
+| Did the payment go through? | [Payment timeouts](src/content/case-studies/en/payment-timeouts.md) | [Ödeme zaman aşımı](src/content/case-studies/tr/payment-timeouts.md) |
+| Who can see the full record? | [API permissions](src/content/case-studies/en/api-permissions.md) | [API yetkileri](src/content/case-studies/tr/api-permissions.md) |
+| Can the former owner overwrite a result? | [Job ownership](src/content/case-studies/en/job-ownership.md) | [Görev devri](src/content/case-studies/tr/job-ownership.md) |
+| What if file type signals disagree? | [File intake](src/content/case-studies/en/file-intake.md) | [Dosya kabulü](src/content/case-studies/tr/file-intake.md) |
+| Can a healthy site have a missing page? | [Release checks](src/content/case-studies/en/portfolio-release.md) | [Yayın kontrolleri](src/content/case-studies/tr/portfolio-release.md) |
+
+The professional examples use fictional data. The [evidence record](docs/decisions/0006-case-studies.md)
+separates reported work, local experiments and proposed checks. To reproduce
+the late-write example, run `node --test tests/unit/ownership.test.ts`.
+The same [SQL statement](src/examples/save-availability.sql) appears in
+both language versions and runs against an in-memory test database.
 
 ## Run locally
 
@@ -27,6 +42,9 @@ the system color scheme. Try these paths in the running site.
 
 - [Project detail](http://localhost:4321/en/projects/questpdf-service/) · Switch
   to Turkish and check that the same project opens under its local slug.
+- [Professional cases](http://localhost:4321/en/case-studies/) · Open a
+  scenario, read the diagram and inspect the expected outcomes. The job
+  ownership article also shows the result of a local SQLite experiment.
 - [Release rehearsal](http://localhost:4321/en/case-studies/portfolio-release/) ·
   Compare the Turkish response to the health endpoint. Disable JavaScript
   to read all three scenarios together.
@@ -47,7 +65,7 @@ npm run verify
 | `npm run format` | Format application code, configuration, workflows and Markdown entries. |
 | `npm run lint` | Run ESLint, including Astro templates and React Hooks. |
 | `npm run typecheck` | Check strict TypeScript and Astro templates. |
-| `npm test` | Exercise translation pairing, duplicate routes, URL generation and simulated responses in Node. |
+| `npm test` | Exercise translation pairing, duplicate routes, URL generation, simulated responses and the SQLite write condition. |
 | `npm run test:content` | Build an isolated copy with a missing translation, then repair it and rebuild. |
 | `npm run check` | Check formatting without writing, lint, type-check and run unit and integration tests. |
 | `npm run build` | Write static HTML and assets under `dist/`. |
