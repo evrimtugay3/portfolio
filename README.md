@@ -3,9 +3,11 @@
 An English and Turkish portfolio for a full-stack .NET developer working on
 enterprise integrations, reliable payment flows and legacy modernization.
 
-**Status — discovery completed.** This repository currently contains the
-project brief, scope boundaries and decision record. There is no application,
-install step, release or public deployment yet.
+**Status — architecture review.** The proposed build uses Astro, React,
+strict TypeScript and Tailwind CSS. The first engineering case will ask
+whether a healthy static service can still ship a broken translation.
+This repository contains design records. There is no application, install
+step, release or public deployment yet.
 
 ## What the first release should demonstrate
 
@@ -19,6 +21,10 @@ install step, release or public deployment yet.
 
 ## Project records
 
+- [Architecture and editorial strategy](docs/architecture.md) maps the two reader journeys to bilingual content.
+- [Framework comparison](docs/decisions/0002-rendering.md) evaluates Astro, Next.js export and Next.js with Node.
+- [Delivery and recovery](docs/delivery.md) defines the proposed artifact, approval and rollback boundaries.
+- [Engineering case study](docs/case-studies/portfolio.md) describes the controlled failure and measurement plan.
 - [Development plan](DEVELOPMENT_PLAN.md) tracks the next decision and release criteria.
 - [Discovery boundaries](docs/decisions/0001-discovery.md) explains evidence and publication rules.
 - [Contributor guidance](AGENTS.md) preserves context between sessions.

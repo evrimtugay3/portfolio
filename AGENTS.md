@@ -7,15 +7,19 @@ visitor-facing copy naturally in both English and Turkish.
 
 ## Current scope
 
-Discovery is complete. The next planned discussion covers positioning, evidence
-and architecture. Keep recommendations provisional until the owner makes the
-corresponding decision. Work only in this repository. Do not change the original
-projects while researching them.
+Discovery and the phase 02 proposal are complete. The owner prioritizes
+content, SEO and VPS operations with focused React practice. Astro with an
+interactive React case study is the recommended direction. Review
+[architecture](docs/architecture.md), [delivery](docs/delivery.md) and
+[the case study plan](docs/case-studies/portfolio.md) before phase 03.
+Confirm major decisions with the owner. Work only in this repository. Do not
+change the original projects while researching them.
 
 On the original workstation, a private assessment may exist at
-`.local/phase-1/REPORT.md`. It is optional, intentionally excluded from Git and
-unavailable to an ordinary clone. Never force-add local research or use it as
-public site content without review.
+`.local/phase-1/REPORT.md` and the private infrastructure assessment at
+`.local/phase-2/STRATEGY.md`. Both are optional, intentionally excluded from Git
+and unavailable to an ordinary clone. Never force-add local research or use it
+as public site content without review.
 
 ## Evidence and privacy
 

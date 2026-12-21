@@ -1,12 +1,12 @@
 # Development plan
 
-Last reviewed 2026-12-21 · Current milestone **01 complete**
+Last reviewed 2026-12-21 · Current milestone **02 ready for review**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
 | 01 · Discovery | Complete | Review available evidence, rank projects, flag missing permissions and separate private notes from public history. |
-| 02 · Strategy and architecture | Next | Confirm the role, contribution boundaries and case selection. Compare static Astro with React, Next.js export and React with Vite. Record a decision. |
-| 03 · Design | Planned | Review three distinct concepts, typography, color, navigation and mobile layouts with the owner. |
+| 02 · Strategy and architecture | Proposal ready | Review the rendering decision, bilingual structure, deployment constraints and engineering case protocol. Confirm the proposed direction before scaffolding. |
+| 03 · Design | Next after review | Review three distinct concepts, typography, color, navigation and mobile layouts with the owner. |
 | 04 · Foundation | Planned | Initialize the agreed framework, strict TypeScript, linting, formatting, content validation and CI. The local Git repository already exists. |
 | 05 · Implementation | Planned | Build bilingual routes, themes, navigation, semantic templates, SEO metadata, error states and printable résumé. |
 | 06 · Content | Planned | Verify claims and deliver original English and Turkish copy, synthetic diagrams, project evidence and approved downloads. |
@@ -14,15 +14,24 @@ Last reviewed 2026-12-21 · Current milestone **01 complete**
 | 08 · Deployment | Planned | Inspect infrastructure, rehearse delivery and rollback outside production, then obtain approval for each live change. |
 | 09 · Review | Planned | Review from recruiting, architecture and accessibility perspectives and record follow-up work. |
 
-## Decisions for phase 02
+## Phase 02 outcomes
 
-1. Confirm the current employment timeline and the wording of the professional headline.
-2. Choose a small set of representative examples and confirm individual ownership,
-   permitted disclosures and availability of synthetic demonstrations.
-3. Agree on the balance between React practice and static delivery. The discovery
-   recommendation is Astro with selective React components. No framework is locked in.
-4. Define a stable content ID and language pairing strategy, a static hosting
-   boundary and a release verification plan. Record the accepted decisions.
+- The owner prioritized content, SEO and operating a VPS with focused React practice.
+  [Decision 0002](docs/decisions/0002-rendering.md) recommends Astro and React.
+- The [content model](docs/architecture.md) pairs translations by stable IDs and
+  keeps the core reading journey available without JavaScript.
+- The [delivery design](docs/delivery.md) separates a tested static bundle from
+  the runtime image and keeps live changes behind explicit approval.
+- The [portfolio case](docs/case-studies/portfolio.md) plans a controlled
+  missing-translation and recovery exercise. No deployment results exist.
+
+## Open decisions
+
+1. Confirm the proposed framework and visual direction before phase 04.
+2. Verify the employment timeline, headline, project ownership and public
+   evidence permissions before finalizing the copy.
+3. Confirm how the existing homepage will coexist with the portfolio. Recheck
+   the actual publisher limits and live ingress before choosing a hostname.
 
 ## Learning outcomes and release evidence
 
@@ -36,5 +45,5 @@ Last reviewed 2026-12-21 · Current milestone **01 complete**
 | Docker, Nginx and Linux | Rehearse static serving, cache headers, deep links, logs and recovery in isolation. Preserve the existing ingress and other workloads. |
 | GitHub Actions and delivery | Check pull requests, build an identifiable artifact, approve deployment, check health and demonstrate rollback to the previous artifact. |
 
-No website code, package installation, remote repository, deployment workflow
-or server modification belongs to the completed discovery milestone.
+Phases 01 and 02 produced research and design records only. No site code,
+package installation, workflow, remote repository or server change was made.
