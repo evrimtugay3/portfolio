@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/manrope'
+import '@fontsource/ibm-plex-mono/latin-ext-400.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '../styles/global.css'
+import Metadata from '../components/Metadata.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { navigation } from '../data/navigation'
+import type { Locale } from '../lib/content'
+import { pagePath, otherLocale, type Section } from '../lib/routes'
+
+interface Props {
+  locale: Locale
+  section: Section
+  title: string
+  description: string
+  alternatePath?: string
+  is404?: boolean
+}
+
+const {
+  locale,
+  section,
+  title,
+  description,
+  alternatePath = pagePath(otherLocale(locale), section),
+  is404 = false,
+} = Astro.props
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('portfolio-theme')
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+      } catch {
+        /* Use the system preference when storage is unavailable. */
+      }
+    </script>
+    <Metadata {locale} {title} {description} {alternatePath} {is404} />
+  </head>
+  <body
+    id="top"
+    class="mx-auto flex min-h-screen w-[89%] max-w-[1216px] flex-col bg-canvas font-sans text-ink antialiased"
+  >
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:z-50 focus:bg-canvas focus:p-3"
+      href="#main"
+    >
+      {navigation[locale].skip}
+    </a>
+    <Header {locale} {section} {alternatePath} {is404} />
+    <main id="main" class="min-w-0 flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer {locale} />
+  </body>
+</html>

@@ -1,9 +1,10 @@
 ---
 interface Props {
   locale: 'en' | 'tr'
+  compact?: boolean
 }
 
-const { locale } = Astro.props
+const { locale, compact = false } = Astro.props
 const caption = {
   en: {
     number: 'Fig. 01',
@@ -26,7 +27,7 @@ const contacts = Array.from({ length: 24 }, (_, i) => `M${9 + i * 5} 3v6`).join(
 const vents = Array.from({ length: 19 }, (_, i) => `M${10 + i * 4} 7v18`).join('')
 ---
 
-<figure lang={locale}>
+<figure lang={locale} class:list={{ compact }} aria-hidden={compact ? 'true' : undefined}>
   <div class="legend">
     <span>{caption.number}</span>
     <span>{caption.title}</span>
@@ -152,16 +153,16 @@ const vents = Array.from({ length: 19 }, (_, i) => `M${10 + i * 4} 7v18`).join('
 
 <style>
   figure {
-    --accent: #007466;
-    --surface: #f0f7f6;
-    --trace: #85b6b3;
-    --grid: rgb(17 123 111 / 8%);
+    --accent: light-dark(#007466, #65e7ca);
+    --surface: light-dark(#f0f7f6, #0d2027);
+    --trace: light-dark(#85b6b3, #3e827e);
+    --grid: light-dark(rgb(17 123 111 / 8%), rgb(104 224 202 / 8%));
     container-type: inline-size;
     width: 100%;
     margin: 0;
     border-radius: 1.25rem;
     border: 1px solid var(--grid);
-    color: #103b45;
+    color: light-dark(#103b45, #dbf7f3);
     background-color: var(--surface);
     background-image:
       linear-gradient(var(--grid) 1px, transparent 1px),
@@ -177,6 +178,14 @@ const vents = Array.from({ length: 19 }, (_, i) => `M${10 + i * 4} 7v18`).join('
     font-size: clamp(0.65rem, 2.2cqi, 0.8rem);
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  .compact {
+    background: none;
+    border: 0;
+  }
+  .compact :is(.legend, figcaption),
+  .compact svg > g:nth-child(n + 2) {
+    display: none;
   }
   svg {
     display: block;
@@ -199,15 +208,6 @@ const vents = Array.from({ length: 19 }, (_, i) => `M${10 + i * 4} 7v18`).join('
   @container (width < 400px) {
     text {
       font-size: 21px;
-    }
-  }
-  @media (prefers-color-scheme: dark) {
-    figure {
-      --accent: #65e7ca;
-      --surface: #0d2027;
-      --trace: #3e827e;
-      --grid: rgb(104 224 202 / 8%);
-      color: #dbf7f3;
     }
   }
 </style>

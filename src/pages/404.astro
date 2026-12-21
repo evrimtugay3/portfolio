@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Icon from '../components/Icon.astro'
+---
+
+<SiteLayout
+  locale="en"
+  section="home"
+  title="404 · Page not found"
+  description="Page not found. Sayfa bulunamadı."
+  is404
+>
+  <section class="py-20 md:py-28">
+    <p class="font-mono tracking-widest text-technical">404</p>
+    <h1 class="mt-5 font-display text-[clamp(2.2rem,7vw,6rem)] leading-[1.12] font-extrabold tracking-[-0.06em]">
+      Page not found.
+      <br />
+      <span lang="tr" class="text-accent">
+        Sayfa bulunamadı.
+      </span>
+    </h1>
+    <div class="mt-9 flex flex-wrap gap-4 font-semibold">
+      <a
+        href="/en/"
+        class="flex items-center gap-2 rounded-full bg-action px-6 py-3 text-white hover:bg-ink hover:text-canvas"
+      >
+        <Icon name="arrow-left" />
+        Home
+      </a>
+      <a
+        lang="tr"
+        href="/tr/"
+        class="flex items-center gap-2 rounded-full border border-rule px-6 py-3 hover:text-accent"
+      >
+        <Icon name="arrow-left" />
+        Ana sayfa
+      </a>
+    </div>
+  </section>
+</SiteLayout>

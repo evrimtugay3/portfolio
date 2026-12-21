@@ -4,12 +4,16 @@ import { z } from 'astro/zod'
 import { locales } from './lib/content'
 
 const segment = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+const text = z.string().trim().min(1)
 const article = z.object({
   locale: z.enum(locales),
   slug: segment,
   status: z.enum(['draft', 'published']),
-  title: z.string().trim().min(1),
-  summary: z.string().trim().min(1),
+  title: text,
+  summary: text,
+  category: text.optional(),
+  tech: z.array(text).optional(),
+  order: z.number().int().nonnegative().optional(),
 })
 
 function markdown(base: string) {

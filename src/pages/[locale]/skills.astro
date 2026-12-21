@@ -1,0 +1,50 @@
+---
+import Icon from '../../components/Icon.astro'
+import ProfileIntro from '../../components/ProfileIntro.astro'
+import { contributions, profile, skillGroupsFor } from '../../data/profile'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import type { Locale } from '../../lib/content'
+import { localePaths } from '../../lib/routes'
+
+export const getStaticPaths = localePaths
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const text = profile[locale]
+const links = {
+  projects: { label: text.projects, path: 'projects/' },
+  'case-studies': { label: text.cases, path: 'case-studies/' },
+}
+---
+
+<SiteLayout
+  locale={locale}
+  section="skills"
+  title={text.skills.title}
+  description={text.skills.lead}
+>
+  <ProfileIntro locale={locale} section="skills" />
+  {skillGroupsFor(locale).map((group) => {
+    const key = group.example
+    const { label, path } =
+      key === 'projects' || key === 'case-studies'
+        ? links[key]
+        : {
+            label: contributions.find((item) => item.id === key)?.[locale].title,
+            path: `experience/#${key}`,
+          }
+    return (
+      <section class="grid items-baseline gap-3 border-t border-rule py-7 lg:grid-cols-[32%_1fr_26%] lg:gap-[3%]">
+        <h2 class="font-display text-2xl font-bold tracking-[-0.045em]">{group[locale]}</h2>
+        <p class="text-lg leading-relaxed text-muted">{group.tools.join(' · ')}</p>
+        <a
+          href={`/${locale}/${path}`}
+          class="inline-flex min-h-11 items-center gap-2 justify-self-start font-semibold text-accent hover:underline hover:underline-offset-4 lg:justify-self-end lg:text-right"
+        >
+          {label} <Icon name="arrow-right" class="size-4 shrink-0" />
+        </a>
+      </section>
+    )
+  })}
+</SiteLayout>

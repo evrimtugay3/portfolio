@@ -1,0 +1,50 @@
+---
+import Icon from '../../components/Icon.astro'
+import ProfileIntro from '../../components/ProfileIntro.astro'
+import { profile } from '../../data/profile'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import type { Locale } from '../../lib/content'
+import { localePaths } from '../../lib/routes'
+
+export const getStaticPaths = localePaths
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const text = profile[locale]
+const { about } = text
+const facts = [
+  [text.locationLabel, text.location],
+  [text.experienceLabel, text.years],
+  [text.educationLabel, text.education],
+]
+---
+
+<SiteLayout locale={locale} section="about" title={about.title} description={about.lead}>
+  <ProfileIntro locale={locale} section="about" />
+  <dl class="grid gap-6 rounded-3xl bg-surface p-6 sm:grid-cols-[1fr_1fr_1.4fr] sm:p-8 lg:p-10">
+    {facts.map(([label, value]) => (
+      <div>
+        <dt class="font-mono text-xs tracking-widest text-technical uppercase">{label}</dt>
+        <dd class="mt-2 font-display text-xl font-bold tracking-tight lg:text-2xl">{value}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="grid gap-10 py-10 md:grid-cols-2 md:gap-[8%] md:py-16">
+    {[
+      { title: about.workTitle, body: about.work, path: 'experience', link: text.experience.title },
+      { title: about.projectsTitle, body: about.projects, path: 'projects', link: text.projects },
+    ].map(({ title, body, path, link }) => (
+      <section class="flex flex-col items-start">
+        <h2 class="font-display text-2xl font-extrabold tracking-[-0.04em] lg:text-3xl">{title}</h2>
+        <p class="mt-4 mb-3 flex-1 text-lg leading-relaxed text-pretty text-muted">{body}</p>
+        <a
+          href={`/${locale}/${path}/`}
+          class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline hover:underline-offset-4"
+        >
+          {link} <Icon name="arrow-right" class="size-4" />
+        </a>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

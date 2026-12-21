@@ -1,0 +1,205 @@
+---
+import { home } from '../data/home'
+import { profile } from '../data/profile'
+import type { Locale } from '../lib/content'
+import { pagePath } from '../lib/routes'
+import Icon from './Icon.astro'
+import Monogram from './Monogram.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const copy = home[locale]
+const person = profile[locale]
+---
+
+<section class="hero">
+  <div class="intro">
+    <div class="meta">
+      <span>
+        <Icon name="map-pin" class="size-[1.15em] text-accent" />
+        {person.location}
+      </span>
+      <span>{copy.years}</span>
+    </div>
+    <h1>
+      Evrim Tugay{' '}
+      <span>
+        Mutlu<span class="text-accent">.</span>
+      </span>
+    </h1>
+    <p class="role">{person.role}</p>
+    <p class="pitch">{copy.intro}</p>
+    <div class="actions">
+      <a class="primary" href="#work">
+        {copy.work}
+        <Icon name="arrow-down" class="size-[1.2em]" />
+      </a>
+      <a href={pagePath(locale, 'resume')}>
+        <Icon name="file" class="size-[1.2em]" />
+        {person.resume}
+      </a>
+    </div>
+  </div>
+  <Monogram />
+</section>
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 56% 44%;
+    align-items: center;
+    padding: 42px 0 60px;
+  }
+  .meta,
+  .meta span,
+  .actions,
+  .actions a {
+    display: flex;
+    align-items: center;
+  }
+  .meta {
+    gap: 15px;
+    color: var(--color-muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .meta span {
+    gap: 7px;
+  }
+  .meta span + span:before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    opacity: 0.5;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  h1 {
+    font: 800 clamp(64px, 7.25vw, 104px)/1.005 var(--font-display);
+    letter-spacing: -0.071em;
+    margin: 21px 0 25px -5px;
+  }
+  h1 > span {
+    display: block;
+  }
+  .role {
+    font: 700 clamp(23px, 2.45vw, 35px)/1.2 var(--font-display);
+    color: var(--color-accent);
+    letter-spacing: -0.045em;
+  }
+  .pitch {
+    font-size: clamp(18px, 1.42vw, 21px);
+    line-height: 1.52;
+    letter-spacing: -0.018em;
+    max-width: min(27em, 94%);
+    margin-top: 20px;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  .actions {
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .actions a {
+    gap: 11px;
+    min-height: 52px;
+    padding: 0 24px;
+    font-weight: 650;
+    border: 1px solid var(--color-rule);
+    border-radius: 40px;
+    justify-content: center;
+  }
+  .actions .primary {
+    border-color: transparent;
+    color: white;
+    background: var(--color-action);
+    box-shadow: 0 7px 18px #154dd819;
+  }
+  .actions .primary:hover {
+    color: var(--color-canvas);
+    background: var(--color-ink);
+  }
+  .actions a:not(.primary):hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  @media (max-width: 1060px) {
+    .hero {
+      padding: 48px 0;
+    }
+    .meta {
+      font-size: 13px;
+    }
+    .pitch {
+      font-size: 17px;
+    }
+    .actions {
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .actions a {
+      padding: 0 18px;
+      font-size: 15px;
+      min-height: 48px;
+    }
+    h1 {
+      font-size: 7.6vw;
+    }
+  }
+  @media (max-width: 740px) {
+    .hero {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 12px 0 37px;
+    }
+    .meta,
+    .actions {
+      justify-content: center;
+    }
+    .meta {
+      font-size: 12px;
+      gap: 11px;
+    }
+    .meta span {
+      gap: 4px;
+    }
+    h1 {
+      font-size: clamp(40px, 11.7vw, 72px);
+      margin: 13px auto 14px;
+      line-height: 1.03;
+    }
+    .role {
+      font-size: clamp(20px, 5.1vw, 26px);
+    }
+    .pitch {
+      margin: 14px auto 0;
+      font-size: 16px;
+      max-width: 25em;
+      line-height: 1.48;
+      text-wrap: balance;
+    }
+    .actions a {
+      gap: 9px;
+      font-size: 14px;
+      padding: 0 16px;
+    }
+  }
+  @media (max-width: 370px) {
+    .actions a {
+      font-size: 13px;
+      padding: 0 12px;
+      gap: 7px;
+    }
+    .pitch {
+      font-size: 15px;
+    }
+    .meta {
+      font-size: 11px;
+    }
+  }
+</style>

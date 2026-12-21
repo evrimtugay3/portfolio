@@ -1,0 +1,93 @@
+---
+import type { Article } from '../lib/articles'
+import Icon from './Icon.astro'
+import ProjectArt from './ProjectArt.astro'
+interface Props {
+  articles: Article[]
+}
+const { articles } = Astro.props
+---
+
+<div class="grid gap-x-7 gap-y-9 md:grid-cols-2">
+  {articles.map(
+    ({ entry, path }) =>
+      entry.collection === 'projects' && (
+        <article class="project">
+          <div class="cover">
+            <ProjectArt projectId={entry.data.projectId} locale={entry.data.locale} />
+          </div>
+          <div class="mt-4 flex flex-1 flex-col sm:mt-6">
+            <p class="font-mono text-[11px] tracking-widest text-technical uppercase sm:text-xs">
+              {entry.data.category}
+            </p>
+            <h2 class="mt-2 font-display text-2xl leading-tight font-extrabold tracking-[-0.05em] lg:text-[28px]">
+              <a href={path}>
+                {entry.data.title}
+                <span>
+                  <Icon name="arrow-up-right" />
+                </span>
+              </a>
+            </h2>
+            <p class="mt-2 mb-4 max-w-[50ch] flex-1 text-[15px] leading-relaxed text-pretty text-muted sm:text-[17px]">
+              {entry.data.summary}
+            </p>
+            {entry.data.tech && (
+              <p class="font-mono text-xs leading-relaxed text-technical sm:text-[13px]">
+                {entry.data.tech.join('  ·  ')}
+              </p>
+            )}
+          </div>
+        </article>
+      ),
+  )}
+</div>
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover {
+    height: clamp(190px, 19vw, 270px);
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  a:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+  }
+  a > span {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-canvas);
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--color-accent);
+  }
+  a:hover > span,
+  a:focus-visible > span {
+    background: var(--color-action);
+    color: white;
+  }
+  @media (max-width: 767px) {
+    .cover {
+      height: clamp(170px, 49vw, 270px);
+      border-radius: 16px;
+    }
+    a > span {
+      top: 11px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

@@ -5,15 +5,15 @@
   --font-sans: 'DM Sans Variable', system-ui, sans-serif;
   --font-display: 'Manrope Variable', var(--font-sans);
   --font-mono: 'IBM Plex Mono', monospace;
-  --color-canvas: #fbfcff;
-  --color-ink: #10182c;
-  --color-muted: #4e5e77;
-  --color-accent: #224fe2;
-  --color-action: #214ee0;
-  --color-technical: #007466;
-  --color-rule: #d6dfed;
-  --color-surface: #f0f4fc;
-  --color-warning: #963c0b;
+  --color-canvas: light-dark(#fbfcff, #0d111c);
+  --color-ink: light-dark(#10182c, #f3f6ff);
+  --color-muted: light-dark(#4e5e77, #aebad0);
+  --color-accent: light-dark(#224fe2, #88a8ff);
+  --color-action: light-dark(#214ee0, #335ae4);
+  --color-technical: light-dark(#007466, #65e7ca);
+  --color-rule: light-dark(#d6dfed, #303b51);
+  --color-surface: light-dark(#f0f4fc, #181f31);
+  --color-warning: light-dark(#963c0b, #ffb688);
 }
 
 @layer base {
@@ -27,20 +27,18 @@
     color-scheme: light dark;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-canvas: #0d111c;
-      --color-ink: #f3f6ff;
-      --color-muted: #aebad0;
-      --color-accent: #88a8ff;
-      --color-action: #335ae4;
-      --color-technical: #65e7ca;
-      --color-rule: #303b51;
-      --color-surface: #181f31;
-      --color-warning: #ffb688;
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  @media print {
+    :root,
+    :root[data-theme] {
+      color-scheme: light;
     }
   }
-
   :focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 4px;

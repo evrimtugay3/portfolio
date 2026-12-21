@@ -1,0 +1,183 @@
+---
+import Icon from '../../components/Icon.astro'
+import {
+  contributions,
+  profile,
+  profileLinks,
+  profileName,
+  profileUrlLabel,
+  skillGroupsFor,
+} from '../../data/profile'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import { getArticles } from '../../lib/articles'
+import type { Locale } from '../../lib/content'
+import { localePaths } from '../../lib/routes'
+
+export const getStaticPaths = localePaths
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const text = profile[locale]
+const pdf = `/resume/evrim-tugay-mutlu-${locale}.pdf`
+const selected = (await getArticles())
+  .filter(({ entry }) => entry.collection === 'projects' && entry.data.locale === locale)
+  .slice(0, 2)
+---
+
+<SiteLayout locale={locale} section="resume" title={text.resume} description={text.summary}>
+  <div class="flex flex-wrap items-center justify-between gap-5 py-9 sm:py-12 print:hidden">
+    <h1 class="font-display text-4xl font-extrabold tracking-[-0.06em] after:text-accent after:content-['.'] sm:text-6xl">
+      {text.resume}
+    </h1>
+    <div class="flex flex-wrap gap-2 text-sm font-semibold sm:gap-3 sm:text-base">
+      <a
+        download
+        href={pdf}
+        class="inline-flex min-h-11 items-center gap-2 rounded-full bg-action px-4 py-3 text-white hover:bg-ink hover:text-canvas sm:px-6"
+      >
+        <Icon name="download" class="size-4" />
+        {text.download}
+      </a>
+      <a
+        href={pdf}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-rule px-4 py-3 hover:border-accent hover:text-accent sm:px-6"
+      >
+        {text.preview}
+        <Icon name="arrow-up-right" class="size-4" />
+      </a>
+      <button
+        type="button"
+        data-print-resume
+        class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-rule px-4 py-3 hover:border-accent hover:text-accent sm:px-6"
+      >
+        <Icon name="printer" class="size-4" />
+        {text.print}
+      </button>
+    </div>
+  </div>
+  <article class="mb-12 rounded-3xl border border-rule p-5 sm:p-9 lg:p-14 print:m-0 print:border-0 print:p-0">
+    <div class="flex flex-wrap justify-between gap-4">
+      <div>
+        <h2 class="font-display text-3xl leading-tight font-extrabold tracking-[-0.055em] sm:text-5xl print:text-[24pt]">
+          {profileName}
+        </h2>
+        <p class="mt-2 font-display text-lg font-bold tracking-tight text-accent sm:text-2xl print:mt-1 print:text-[14pt]">
+          {text.role}
+        </p>
+      </div>
+      <address class="flex flex-col items-start gap-1 text-sm not-italic sm:text-base lg:items-end print:items-end print:gap-0 print:text-[10pt]">
+        <span>{text.location}</span>
+        {Object.values(profileLinks).map((href) => (
+          <a href={href} rel="me" class="break-all text-accent underline-offset-4 hover:underline">
+            {profileUrlLabel(href)}
+          </a>
+        ))}
+      </address>
+    </div>
+    <p class="mt-6 max-w-[82ch] text-lg leading-relaxed text-pretty text-muted print:mt-4 print:text-[11pt] print:leading-snug">
+      {text.summary}
+    </p>
+    <section>
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2 print:mb-3">
+        <h3>{text.experienceLabel}</h3>
+        <p class="font-mono text-sm text-technical print:text-[10pt]">{text.period}</p>
+      </div>
+      <ul class="space-y-4 print:space-y-2.5">
+        {contributions.map((item) => (
+          <li>
+            <h4 class="mb-1 font-bold print:mb-0">{item[locale].title}</h4>
+            <p class="text-pretty text-muted">{item[locale].summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h3 class="mb-4 print:mb-3">{text.skills.title}</h3>
+      <dl class="grid gap-3 sm:grid-cols-[minmax(12rem,auto)_1fr] sm:gap-x-7 print:grid-cols-[minmax(10rem,auto)_1fr] print:gap-x-4 print:gap-y-1.5">
+        {skillGroupsFor(locale).map((group) => (
+          <div class="sm:contents print:contents">
+            <dt class="font-bold">{group[locale]}</dt>
+            <dd class="text-muted">{group.tools.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    {selected.length > 0 && (
+      <section>
+        <h3 class="mb-4 print:mb-3">{text.projects}</h3>
+        <ul class="space-y-4 print:space-y-2.5">
+          {selected.map(({ entry, path }) => (
+            <li>
+              <h4 class="font-bold">
+                <a class="hover:underline print:hidden" href={path}>
+                  {entry.data.title}
+                </a>
+                <span class="hidden print:inline">{entry.data.title}</span>
+              </h4>
+              <p class="text-muted">{entry.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section>
+      <h3 class="mb-2 print:mb-1">{text.educationLabel}</h3>
+      <p>{text.education}</p>
+    </section>
+  </article>
+</SiteLayout>
+
+<script>
+  document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+  section {
+    border-top: 1px solid var(--color-rule);
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+  }
+  h3 {
+    font: 800 1.45rem/1.2 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    :global(body#top > header),
+    :global(body#top > footer),
+    :global(body#top > a) {
+      display: none;
+    }
+    :global(body),
+    :global(main) {
+      display: block;
+      min-height: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: white;
+    }
+    article {
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+    section {
+      margin-top: 13pt;
+      padding-top: 11pt;
+    }
+    h3 {
+      font-size: 14pt;
+    }
+  }
+</style>

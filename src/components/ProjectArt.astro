@@ -1,0 +1,163 @@
+---
+import type { Locale } from '../lib/content'
+import Icon from './Icon.astro'
+interface Props {
+  projectId: string
+  locale: Locale
+}
+const { projectId, locale } = Astro.props
+const isStudy = projectId === 'inkstone'
+const isDocument = projectId === 'questpdf'
+---
+
+<div class:list={['art', { paper: isDocument }]} aria-hidden="true">
+  {isStudy ? (
+    <>
+      <span>{locale === 'en' ? 'Study' : 'Çalışma'}</span>
+      <div class="tile blue"></div>
+      <div class="tile violet"></div>
+      <div class="tile word">
+        <svg
+          viewBox="0 0 100 96"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="6"
+          stroke-linecap="square"
+          stroke-linejoin="bevel"
+        >
+          <path d="m22 13 8 12m15-15 6 12m24-11L64 26M12 45V32h76v13M30 46h40L50 60v22q0 4-14 2M11 64h78" />
+        </svg>
+        <small>xué</small>
+      </div>
+    </>
+  ) : isDocument ? (
+    <>
+      <span>{locale === 'en' ? 'Create' : 'Üret'}</span>
+      <div class="tile green"></div>
+      <div class="tile page">
+        <Icon name="file" class="doc-icon" />
+        <strong>PDF</strong>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+    </>
+  ) : (
+    <span>ETM</span>
+  )}
+</div>
+<style>
+  .art {
+    display: grid;
+    position: relative;
+    place-items: center;
+    container-type: size;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: light-dark(#dee6ff, #202f57);
+  }
+  .paper {
+    background: light-dark(#d9f1eb, #11393c);
+  }
+  .art > span {
+    position: absolute;
+    font: 800 32cqw/1 var(--font-display);
+    left: 4%;
+    color: light-dark(#465ff51a, #6b8fff22);
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+  .paper > span {
+    color: light-dark(#00886b18, #32baa323);
+  }
+  .tile {
+    position: absolute;
+    border-radius: 8%;
+    height: min(77cqh, 60cqw);
+    aspect-ratio: 0.78;
+    background: #fff;
+    box-shadow:
+      0 12px 23px #15244928,
+      0 2px 3px #1524491f,
+      inset 0 1px 1px #ffffff69;
+  }
+  .blue {
+    background: #244ada;
+    transform: rotate(-16deg) translate(-32%, 2%);
+  }
+  .violet {
+    background: #8fa4ff;
+    transform: rotate(-2deg) translate(-9%, -1%);
+  }
+  .word {
+    transform: rotate(9deg) translate(15%, 3%);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4%;
+    color: #1f3164;
+  }
+  .word:before {
+    content: '';
+    position: absolute;
+    inset: 12% 13% auto;
+    aspect-ratio: 1;
+    border: 1px solid #e1e7f6;
+    background:
+      linear-gradient(#e1e7f6, #e1e7f6) center/1px 100% no-repeat,
+      linear-gradient(#e1e7f6, #e1e7f6) center/100% 1px no-repeat;
+  }
+  .word svg {
+    width: 60%;
+    position: relative;
+  }
+  small {
+    font: 600 6cqh var(--font-sans);
+    color: #3d568e;
+  }
+  .green {
+    background: #0e8e7e;
+    transform: rotate(10deg) translate(16%, 5%);
+  }
+  .page {
+    transform: rotate(-10deg) translate(-7%, 7%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+    color: #128078;
+  }
+  .page :global(.doc-icon) {
+    width: 24%;
+    height: auto;
+    margin-right: 46%;
+    margin-bottom: 5%;
+  }
+  .page i {
+    height: 3%;
+    width: 70%;
+    background: #d9eae8;
+    border-radius: 4px;
+  }
+  .page i:last-child {
+    width: 48%;
+    margin-right: 22%;
+  }
+  .page strong {
+    background: #0b9785;
+    color: white;
+    position: absolute;
+    right: -20%;
+    top: 21%;
+    font: 800 7.4cqh var(--font-display);
+    letter-spacing: 0.03em;
+    transform: rotate(1deg);
+    padding: 7% 13%;
+    border-radius: 15%;
+    box-shadow: 0 6px 14px #02574c26;
+  }
+</style>

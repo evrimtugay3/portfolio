@@ -1,0 +1,64 @@
+---
+import type { Article } from '../lib/articles'
+import { home } from '../data/home'
+import { profile } from '../data/profile'
+import Icon from './Icon.astro'
+import DeliveryFigure from './DeliveryFigure.astro'
+interface Props {
+  article: Article
+  featured?: boolean
+}
+const { article, featured = false } = Astro.props
+const { entry, path } = article
+const { locale, title, summary, category } = entry.data
+---
+
+<a class="study" href={path}>
+  <div>
+    <p class="font-mono text-xs tracking-widest text-technical uppercase">
+      {featured ? `02 / ${profile[locale].cases}` : category}
+    </p>
+    <h2 class="mt-4 font-display text-2xl leading-tight font-extrabold tracking-[-.05em] sm:text-3xl lg:text-4xl">
+      {title}
+    </h2>
+    <p class="mt-2 max-w-[59ch] text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+    <span class="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
+      {home[locale].caseLink}
+      <Icon name="arrow-right" class="size-4" />
+    </span>
+  </div>
+  {entry.collection === 'case-studies' && entry.data.caseId === 'portfolio-release' && (
+    <div class="graphic">
+      <DeliveryFigure compact {locale} />
+    </div>
+  )}
+</a>
+<style>
+  .study {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4%;
+    padding: 32px 4%;
+    background: var(--color-surface);
+    border-radius: 24px;
+  }
+  .graphic {
+    width: 32%;
+    flex-shrink: 0;
+  }
+  .study:hover h2 {
+    color: var(--color-accent);
+  }
+  @media (max-width: 740px) {
+    .study {
+      padding: 24px;
+      border-radius: 18px;
+      flex-direction: column-reverse;
+      gap: 22px;
+    }
+    .graphic {
+      width: min(93%, 280px);
+    }
+  }
+</style>

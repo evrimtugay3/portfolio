@@ -1,9 +1,20 @@
 // @ts-check
+import { env } from 'node:process'
+import { URL } from 'node:url'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
+const origin = env['SITE_ORIGIN']
+if (origin) {
+  const url = new URL(origin)
+  if (url.protocol !== 'https:' || url.origin + '/' !== url.href) {
+    throw new Error('SITE_ORIGIN must be an HTTPS origin without a path or credentials.')
+  }
+}
+
 export default defineConfig({
+  ...(origin && { site: origin }),
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },

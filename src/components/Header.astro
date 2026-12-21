@@ -1,0 +1,367 @@
+---
+import { navigation } from '../data/navigation'
+import type { Locale } from '../lib/content'
+import { locales } from '../lib/content'
+import { pagePath, sections, type Section } from '../lib/routes'
+import Icon from './Icon.astro'
+interface Props {
+  locale: Locale
+  section: Section
+  alternatePath: string
+  is404: boolean
+}
+const { locale, section, alternatePath, is404 } = Astro.props
+const t = navigation[locale]
+const primary = ['home', 'projects', 'case-studies', 'experience', 'about'] as const
+const themes = ['light', 'dark', 'system'] as const
+---
+
+<header class:list={['site-head', { divided: section !== 'home' || is404 }]}>
+  <a href={pagePath(locale, 'home')} class="wordmark" aria-label="Evrim Tugay Mutlu">
+    <svg aria-hidden="true" viewBox="0 0 32 36" class="w-6 fill-accent sm:w-8">
+      <path d="M1 10Q1 6 6 5L31 0v7L9 12v4l19-4v7L9 23v4l22-5v7L6 35q-5 1-5-5Z"></path>
+    </svg>
+    <span>
+      Evrim<span class="hidden sm:inline"> Tugay</span> Mutlu
+    </span>
+  </a>
+  <nav aria-label={t.main} class="desktop-links">
+    {primary.map((key) => (
+      <a href={pagePath(locale, key)} aria-current={!is404 && key === section ? 'page' : undefined}>
+        {t[key]}
+      </a>
+    ))}
+  </nav>
+  <div class="tools">
+    <nav aria-label={t.language} class="language">
+      {locales.map((code, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          <a
+            href={
+              is404 ? pagePath(code, 'home') : code === locale ? Astro.url.pathname : alternatePath
+            }
+            lang={code}
+            hreflang={code}
+            aria-current={code === locale ? 'true' : undefined}
+          >
+            {code.toUpperCase()}
+          </a>
+        </>
+      ))}
+    </nav>
+    <details class="theme-choice" name="panels">
+      <summary aria-label={t.theme} title={t.theme}>
+        <Icon name="moon" class="size-5 moon-icon" />
+        <Icon name="sun" class="size-5 sun-icon" />
+      </summary>
+      <div class="drop" role="group" aria-label={t.theme}>
+        {themes.map((key) => (
+          <button type="button" data-theme-choice={key}>
+            <Icon
+              name={key === 'light' ? 'sun' : key === 'dark' ? 'moon' : 'system'}
+              class="size-4"
+            />
+            {t[key]}
+            <Icon name="check" class="ml-auto size-4 check" />
+          </button>
+        ))}
+      </div>
+    </details>
+    <a class="contact" href={pagePath(locale, 'contact')}>
+      {t.contact}
+      <Icon name="arrow-up-right" class="size-4" />
+    </a>
+    <details class="mobile-menu" name="panels">
+      <summary aria-label={t.menu}>
+        <Icon name="menu" class="size-6 bars" />
+        <Icon name="close" class="size-6 cross" />
+      </summary>
+      <nav aria-label={t.main} class="drop">
+        {sections.map((key) => (
+          <a
+            href={pagePath(locale, key)}
+            aria-current={!is404 && key === section ? 'page' : undefined}
+          >
+            {t[key]}
+          </a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const panels = document.querySelectorAll<HTMLDetailsElement>('.site-head details')
+  const choices = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')
+  function highlight() {
+    const selected = document.documentElement.dataset['theme'] ?? 'system'
+    for (const button of choices)
+      button.setAttribute('aria-pressed', String(button.dataset['themeChoice'] === selected))
+  }
+  function close(panel: HTMLDetailsElement, focus = false) {
+    panel.open = false
+    if (focus) panel.querySelector('summary')?.focus()
+  }
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      const value = button.dataset['themeChoice']
+      if (value !== 'light' && value !== 'dark' && value !== 'system') return
+      const root = document.documentElement
+      if (value === 'system') delete root.dataset['theme']
+      else root.dataset['theme'] = value
+      try {
+        localStorage.setItem('portfolio-theme', value)
+      } catch {
+        /* The current document still follows the selected palette. */
+      }
+      highlight()
+      const menu = button.closest('details')
+      if (menu) close(menu, true)
+    })
+  }
+  highlight()
+  for (const panel of panels) {
+    document.addEventListener('click', (event) => {
+      if (panel.open && event.target instanceof Node && !panel.contains(event.target)) close(panel)
+    })
+    panel.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close(panel, true)
+    })
+    panel.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !panel.contains(event.relatedTarget)) close(panel)
+    })
+  }
+</script>
+<style>
+  .site-head,
+  .wordmark,
+  .desktop-links,
+  .tools,
+  .contact,
+  .language,
+  summary {
+    display: flex;
+    align-items: center;
+  }
+  .site-head {
+    position: relative;
+    z-index: 10;
+    min-height: 98px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .site-head.divided {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .wordmark {
+    font: 800 20px/1 var(--font-display);
+    letter-spacing: -0.055em;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .desktop-links {
+    gap: clamp(17px, 2vw, 32px);
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .desktop-links a,
+  .language a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .desktop-links a {
+    color: var(--color-muted);
+  }
+  .desktop-links a:hover,
+  a[aria-current='page'],
+  .language a:hover,
+  .wordmark:hover {
+    color: var(--color-accent);
+  }
+  .tools {
+    gap: 17px;
+  }
+  .language {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .language a {
+    padding-inline: 6px;
+  }
+  .language [aria-current='true'] {
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .language span {
+    opacity: 0.5;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .theme-choice {
+    position: relative;
+  }
+  .theme-choice summary {
+    border: 1px solid var(--color-rule);
+  }
+  :global([data-theme='dark']) .moon-icon,
+  :global([data-theme='light']) .sun-icon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) .moon-icon {
+      display: none;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    :global(html:not([data-theme])) .sun-icon {
+      display: none;
+    }
+  }
+  summary:hover,
+  details[open] > summary {
+    color: var(--color-accent);
+    background: var(--color-surface);
+  }
+  .contact {
+    padding: 0 20px;
+    gap: 9px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 650;
+    background: var(--color-ink);
+    color: var(--color-canvas);
+    border-radius: 32px;
+    white-space: nowrap;
+  }
+  .contact:hover {
+    color: white;
+    background: var(--color-action);
+  }
+  .mobile-menu,
+  .drop .check,
+  .mobile-menu[open] .bars,
+  .mobile-menu:not([open]) .cross {
+    display: none;
+  }
+  .drop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    padding: 7px;
+    min-width: 170px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-canvas);
+    border-radius: 16px;
+    box-shadow: 0 16px 36px #03102d19;
+  }
+  .drop button,
+  .drop a {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    gap: 12px;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .drop :is(a, button):hover,
+  .drop [aria-pressed='true'],
+  .drop [aria-current='page'] {
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+  .drop button[aria-pressed='true'] .check {
+    display: block;
+  }
+  @media (max-width: 1160px) {
+    .site-head {
+      min-height: 80px;
+    }
+    .desktop-links {
+      gap: 14px;
+      font-size: 14px;
+    }
+    .tools {
+      gap: 11px;
+    }
+    .wordmark {
+      font-size: 18px;
+      gap: 9px;
+    }
+    .contact {
+      padding-inline: 15px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 1060px) {
+    .desktop-links,
+    .contact {
+      display: none;
+    }
+    .mobile-menu {
+      display: block;
+    }
+    .mobile-menu .drop {
+      left: 0;
+      top: 100%;
+      max-height: 75dvh;
+      overflow: auto;
+    }
+    .tools {
+      gap: 7px;
+    }
+  }
+  @media (max-width: 639px) {
+    .site-head {
+      min-height: 70px;
+      gap: 4px;
+    }
+    .wordmark {
+      font-size: 16px;
+      gap: 7px;
+    }
+    .language {
+      font-size: 12px;
+    }
+    .language a {
+      padding-inline: 4px;
+    }
+    .tools {
+      gap: 4px;
+    }
+    .tools summary {
+      height: 38px;
+      width: 38px;
+    }
+  }
+  @media (max-width: 360px) {
+    .wordmark {
+      font-size: 14px;
+    }
+    .tools {
+      gap: 2px;
+    }
+    .tools summary {
+      width: 34px;
+      height: 34px;
+    }
+  }
+  @media (scripting: none) {
+    .theme-choice {
+      display: none;
+    }
+  }
+</style>

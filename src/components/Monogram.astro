@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets'
+import mark from '../assets/monogram.png'
+---
+
+<div class="monogram" aria-hidden="true">
+  <i></i>
+  <i></i>
+  <i></i>
+  <Image
+    src={mark}
+    alt=""
+    priority
+    format="webp"
+    quality={88}
+    widths={[180, 360, 540, 900]}
+    sizes="(max-width: 740px) min(34vw, 162px), min(32vw, 435px)"
+  />
+</div>
+<style>
+  .monogram {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(closest-side, #97bdf640, transparent);
+  }
+  img {
+    position: relative;
+    width: 81%;
+    height: auto;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 30px 24px #10299128);
+  }
+  i {
+    position: absolute;
+    inset: 2%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
+  }
+  i:nth-child(2) {
+    inset: 8%;
+  }
+  i:nth-child(3) {
+    inset: 14%;
+  }
+  i:first-child:after,
+  i:nth-child(2):after {
+    content: '';
+    width: 2%;
+    aspect-ratio: 1;
+    background: var(--color-accent);
+    position: absolute;
+    top: 14.64%;
+    left: 14.64%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  i:nth-child(2):after {
+    top: 85.36%;
+    left: 85.36%;
+    opacity: 0.6;
+  }
+  @media (max-width: 740px) {
+    .monogram {
+      width: min(42vw, 200px);
+    }
+    img {
+      filter: drop-shadow(0 12px 13px #10299129);
+    }
+  }
+</style>

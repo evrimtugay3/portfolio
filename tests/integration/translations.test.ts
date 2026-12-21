@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempDisposableSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempDisposableSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -41,7 +41,12 @@ Fixture.
       cwd: copy.path,
       encoding: 'utf8',
       timeout: 60_000,
-      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+      env: {
+        ...process.env,
+        ASTRO_TELEMETRY_DISABLED: '1',
+        SITE_ORIGIN: 'https://portfolio.example',
+        PORTFOLIO_PUBLIC_EMAIL: '',
+      },
     })
     if (result.error) throw result.error
     return { status: result.status, output: result.stdout + result.stderr }
@@ -58,4 +63,23 @@ Fixture.
   addArticle('tr')
   const fixed = build()
   assert.equal(fixed.status, 0, fixed.output)
+  const read = (file: string) => readFileSync(join(copy.path, 'dist', file), 'utf8')
+  const sitemap = read('sitemap.xml')
+  const en = 'https://portfolio.example/en/case-studies/example-en/'
+  const tr = 'https://portfolio.example/tr/case-studies/example-tr/'
+  for (const [locale, url] of [
+    ['en', en],
+    ['tr', tr],
+  ] as const) {
+    const html = read(`${locale}/case-studies/example-${locale}/index.html`)
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`))
+    assert.ok(html.includes(`rel="canonical" href="${url}"`))
+    assert.ok(html.includes(`hreflang="en" href="${en}"`))
+    assert.ok(html.includes(`hreflang="tr" href="${tr}"`))
+    assert.ok(html.includes(`hreflang="x-default" href="${en}"`))
+    assert.match(html, /noindex,nofollow/)
+    assert.doesNotMatch(read(`${locale}/contact/index.html`), /mailto:/)
+  }
+  assert.doesNotMatch(sitemap, /404\.html|sample-catalog/)
+  assert.match(read('robots.txt'), /Disallow: \//)
 })

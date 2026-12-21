@@ -1,0 +1,82 @@
+---
+import { profile, profileLinks, profileName } from '../data/profile'
+import type { Locale } from '../lib/content'
+import { pagePath } from '../lib/routes'
+import { pageUrls } from '../lib/seo'
+
+interface Props {
+  locale: Locale
+  title: string
+  description: string
+  alternatePath: string
+  is404?: boolean
+}
+
+const { locale, title, description, alternatePath, is404 = false } = Astro.props
+const { site } = Astro
+const path = Astro.url.pathname
+const urls = is404 ? undefined : pageUrls(site, locale, path, alternatePath)
+const pageTitle = title.includes(profileName) ? title : `${title} · ${profileName}`
+const caseIndex = pagePath(locale, 'case-studies')
+const isArticle = !is404 && path.startsWith(caseIndex) && path !== caseIndex
+const socialPath = `/social-${locale}.png`
+const image = site ? new URL(socialPath, site).href : socialPath
+const jobTitle = profile[locale].role
+const imageAlt = `${profileName} · ${jobTitle}`
+const person = {
+  '@type': 'Person',
+  name: profileName,
+  jobTitle,
+  url: site ? new URL(pagePath(locale, 'home'), site).href : undefined,
+  sameAs: [profileLinks.github, profileLinks.linkedin],
+}
+const structuredData = {
+  '@context': 'https://schema.org',
+  ...(isArticle
+    ? {
+        '@type': 'Article',
+        headline: title,
+        description,
+        inLanguage: locale,
+        author: person,
+        url: urls?.canonical,
+        image: site ? image : undefined,
+      }
+    : person),
+}
+// Prevent a title or summary containing HTML from terminating the JSON-LD script.
+const jsonLd = JSON.stringify(structuredData).replaceAll('<', '\\u003c')
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{urls && (
+  <>
+    <link rel="canonical" href={urls.canonical} />
+    {Object.entries(urls.alternates).map(([language, href]) => (
+      <link rel="alternate" hreflang={language} href={href} />
+    ))}
+    <meta property="og:url" content={urls.canonical} />
+  </>
+)}
+{!is404 && (
+  <>
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    <meta property="og:site_name" content={profileName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'tr_TR'} />
+    <meta property="og:locale:alternate" content={locale === 'en' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </>
+)}

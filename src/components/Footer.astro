@@ -1,0 +1,54 @@
+---
+import { navigation } from '../data/navigation'
+import { profileLinks, profileName } from '../data/profile'
+import type { Locale } from '../lib/content'
+import { pagePath } from '../lib/routes'
+import Icon from './Icon.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const t = navigation[locale]
+const links = ['experience', 'skills', 'resume', 'contact'] as const
+---
+
+<footer class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-5 border-t border-rule py-8 text-sm font-medium md:flex md:flex-wrap md:gap-7 md:py-10">
+  <a href={pagePath(locale, 'home')} class="text-base font-bold">
+    {profileName}
+  </a>
+  <nav
+    aria-label={t.more}
+    class="col-span-full row-start-2 flex flex-wrap gap-x-5 gap-y-2 text-muted md:mr-auto"
+  >
+    {links.map((key) => (
+      <a href={pagePath(locale, key)}>{t[key]}</a>
+    ))}
+  </nav>
+  <div class="flex gap-5">
+    <a href={profileLinks.github}>
+      GitHub <Icon name="arrow-up-right" class="size-4" />
+    </a>
+    <a href={profileLinks.linkedin}>
+      LinkedIn <Icon name="arrow-up-right" class="size-4" />
+    </a>
+  </div>
+  <a
+    href="#top"
+    class="col-start-2 row-start-1 size-11 justify-center rounded-full border border-rule"
+    aria-label={t.back}
+  >
+    <Icon name="arrow-up" />
+  </a>
+</footer>
+<style>
+  a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    gap: 6px;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+</style>

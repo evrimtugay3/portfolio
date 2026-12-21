@@ -1,0 +1,87 @@
+---
+import DeliveryFigure from './DeliveryFigure.astro'
+import ReleaseCheck from './ReleaseCheck'
+import { preview } from '../data/preview'
+
+import type { Locale } from '../lib/content'
+import { scenarios, simulate } from '../lib/rehearsal'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const text = preview[locale]
+---
+
+<section class="grid items-center gap-9 py-10 sm:py-14 lg:grid-cols-[1.07fr_1fr] lg:gap-[5%] lg:py-20">
+  <div>
+    <p class="flex items-center gap-4 font-mono text-xs tracking-widest text-technical uppercase after:h-px after:w-12 after:bg-technical">
+      {text.label}
+    </p>
+    <h1 class="mt-5 font-display text-[clamp(2rem,9vw,4.65rem)] leading-[1.09] font-extrabold tracking-[-0.066em] lg:text-[clamp(3rem,5vw,4.65rem)]">
+      {text.title[0]}
+      <br />
+      <span class="text-accent">{text.title[1]}</span>
+    </h1>
+    <p class="mt-5 max-w-[45ch] text-lg leading-relaxed text-pretty text-muted sm:text-xl">
+      {text.lead}
+    </p>
+    <a
+      href="#simulation"
+      class="mt-7 inline-flex items-center gap-3 rounded-full bg-action px-6 py-3.5 font-semibold text-white hover:bg-ink hover:text-canvas"
+    >
+      {text.action}
+      <svg
+        viewBox="0 0 20 20"
+        class="size-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M10 3v14M4 11l6 6 6-6" />
+      </svg>
+    </a>
+  </div>
+  <DeliveryFigure locale={locale} />
+</section>
+<section id="simulation" class="scroll-mt-5 border-t border-rule pt-10 pb-16">
+  <h2 class="flex items-baseline gap-4 font-display text-3xl font-extrabold tracking-[-0.05em] sm:text-4xl">
+    <span aria-hidden="true" class="font-mono text-sm font-normal tracking-normal text-technical">
+      [01]
+    </span>
+    {text.heading}
+  </h2>
+  <p class="mt-4 max-w-[74ch] text-lg leading-relaxed text-muted">{text.explanation}</p>
+  <div class="interactive-example">
+    <p class="mt-3 text-sm text-muted">{text.note}</p>
+    <ReleaseCheck
+      client:visible
+      heading={text.heading}
+      options={text.options}
+      checks={text.checks}
+      feedback={text.feedback}
+    />
+  </div>
+  <noscript>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {scenarios.map((key) => {
+        const { responses, outcome } = simulate(key)
+        return (
+          <article class="rounded-2xl bg-surface p-5">
+            <h3 class="font-bold">{text.options[key]}</h3>
+            <dl class="my-4">
+              {text.checks.map((label, i) => (
+                <div class="flex justify-between gap-2">
+                  <dt>{label}</dt>
+                  <dd class="font-mono">{responses[i]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{text.feedback[outcome]}</p>
+          </article>
+        )
+      })}
+    </div>
+  </noscript>
+</section>

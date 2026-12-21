@@ -1,0 +1,92 @@
+---
+import { env } from 'node:process'
+import Icon from '../../components/Icon.astro'
+import ProfileIntro from '../../components/ProfileIntro.astro'
+import { profile, profileLinks, profileUrlLabel } from '../../data/profile'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import type { Locale } from '../../lib/content'
+import { localePaths } from '../../lib/routes'
+
+export const getStaticPaths = localePaths
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const { contact, location } = profile[locale]
+const channels = ['linkedin', 'github'] as const
+// Explicit opt-in. This address will appear in the generated public HTML.
+const email = env['PORTFOLIO_PUBLIC_EMAIL']?.trim()
+if (email && !/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) {
+  throw new Error('PORTFOLIO_PUBLIC_EMAIL must contain one plain email address.')
+}
+---
+
+<SiteLayout locale={locale} section="contact" title={contact.title} description={contact.lead}>
+  <ProfileIntro locale={locale} section="contact" />
+  <address class="not-italic">
+    {email && (
+      <div class="flex flex-wrap items-center gap-4 border-t border-rule py-7 sm:gap-7 sm:py-9">
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-accent sm:size-16">
+          <Icon name="mail" class="size-5 sm:size-7" />
+        </span>
+        <a
+          href={`mailto:${email}`}
+          class="min-w-0 flex-1 font-display text-xl font-bold tracking-[-0.035em] wrap-anywhere hover:text-accent sm:text-3xl"
+        >
+          {email}
+        </a>
+        <button
+          type="button"
+          hidden
+          data-copy-email={email}
+          data-success={contact.copied}
+          data-error={contact.manual}
+          class="min-h-11 cursor-pointer rounded-full border border-rule px-5 font-semibold hover:text-accent"
+        >
+          {contact.copy}
+        </button>
+        <span role="status" class="basis-full text-technical empty:hidden"></span>
+      </div>
+    )}
+    {channels.map((channel) => (
+      <a
+        href={profileLinks[channel]}
+        rel="me"
+        class="flex items-center gap-4 border-t border-rule py-7 hover:text-accent sm:gap-7 sm:py-9"
+      >
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-accent sm:size-16">
+          <Icon name={channel} class="size-5 sm:size-7" />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-display text-xl font-bold tracking-[-0.035em] sm:text-3xl">
+            {contact[channel]}
+          </span>
+          <span class="mt-1 block text-sm wrap-anywhere text-muted sm:text-base">
+            {profileUrlLabel(profileLinks[channel])}
+          </span>
+        </span>
+        <Icon name="arrow-up-right" class="size-5 shrink-0 text-accent sm:size-7" />
+      </a>
+    ))}
+    <p class="flex items-center gap-2 py-6 text-muted">
+      <Icon name="map-pin" class="size-5 text-technical" />
+      {location}
+    </p>
+  </address>
+</SiteLayout>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy-email]')
+  const status = copy?.nextElementSibling
+  if (copy && status && navigator.clipboard) {
+    copy.hidden = false
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset['copyEmail'] ?? '')
+        status.textContent = copy.dataset['success'] ?? ''
+      } catch {
+        status.textContent = copy.dataset['error'] ?? ''
+      }
+    })
+  }
+</script>
