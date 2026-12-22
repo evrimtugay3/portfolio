@@ -6,45 +6,47 @@ status: published
 order: 2
 title: Tek uç nokta, farklı yetkiler
 category: API modernizasyonu
-summary: Benzer sorguları ortak bir REST uç noktasında toplarken her uygulamanın erişimini kendi yetki alanıyla nasıl sınırlarız?
+summary: Vatandaş kendi başvurusunun durumunu görmek istiyor. Kayıt sayısı arttıkça ortak bir REST servisi hangi kayıtları ve alanları döndüreceğini nasıl belirlemeli?
 tech: [.NET, REST, API Gateway, SQL]
 ---
 
-## Adreste saklı bir ayrım
+## Bu başvuruyu kim görebilir?
 
-İki eski servis aynı başvuru numarasını alıp farklı bilgiler döndürebilir.
-Biri başvurunun tamamlanıp tamamlanmadığını söylerken diğeri dosyanın tüm
-ayrıntılarını getirebilir. İşlem adını adresten alıp bir parametreye
-taşıdığımızda dosyanın tamamını görme yetkisini ayrıca denetlememiz gerekir.
+Bir vatandaşın ruhsat başvurusunu takip ettiğini düşünelim. Başvurusunun
+hangi aşamada olduğunu öğrenmek istiyor. Dosyayı incelemekle görevli
+uzmanın ise ek belgelere de ihtiyacı var. İki istekte başvuru numarası
+aynı olabilir. Servis, o kayıt üzerinde kimin hangi işlemi yapabileceğini
+ayrıca belirlemeli.
 
 ## Benim katkım
 
-Eski entegrasyon servislerini parametre alan ve yetki denetimi yapan REST
-uç noktalarında birleştirdim. Parametreli sorgular, denetim kayıtları ve
-istekleri servisler arasında izlemeyi sağlayan kimlikler üzerinde çalıştım.
-Bir uygulamanın hangi işlemleri yapabileceğini belirlerken uç noktaya
-erişimin yanı sıra istediği işlemi de dikkate almak gerekiyordu.
+Vatandaş portalları geliştiriyor, büyük veri kümeleriyle çalışıyorum. Eski entegrasyon servislerini parametre alan ve yetki denetimi
+yapan REST uç noktalarında birleştirdim. API ağ geçidi entegrasyonu,
+parametreli sorgular, denetim kayıtları ve istekleri servisler arasında
+takip etmeyi sağlayan izleme kimlikleri üzerinde de çalıştım.
 
-## Yetkileri görünür kılmak
+## Erişimi nasıl sınırlandırırdım?
 
-Örnek olarak bir danışma masası düşünelim. Görevlinin başvuru durumunu
-görmesi yeterli. Başvuruyu inceleyen uzman ise dosyanın ayrıntılarına da
-ihtiyaç duyuyor. İki uygulamayı ortak servise bağlamadan önce bu izinleri
-bir tabloya dökerdim. Tablonun ilk iki satırını karşılaştıralım. Aynı
-görevli, aynı başvuru için bu kez ayrıntıları istediğinde ne olmalı?
+Bu örnekte oturum açan kişinin talep ettiği işlem için yetkisini kontrol
+eder, veritabanı sorgusunu erişebildiği kayıtlarla sınırlandırırdım.
+Vatandaş kendi başvurusunun durumunu görebilir. Uzman ise kendisine
+atanan dosyada inceleme için gereken alanlara erişebilir. Her işlem için
+yanıta girecek alanları önceden seçerdim. Böylece dosyaya bir kurum içi
+not eklendiğinde vatandaşın gördüğü bilgiler değişmez.
 
-## Karmaşıklık nereye taşınıyor?
+## Uzun başvuru listeleri
 
-Her işlem için ayrı bir adres kullanıldığında işlemleri ilk bakışta ayırt
-etmek kolay. Ortak bir adres, benzer sorgular için tek bir sözleşme sağlıyor.
-Bunun karşılığında her yeni seçenek için kimlerin o işlemi kullanabileceğini
-de değerlendirmek gerekiyor. Bu nedenle sözleşme değiştiğinde yetki
-tablosunu da gözden geçirirdim.
+Başvuru geçmişinin her sayfasında kayıtları aynı vatandaşa göre süzer,
+yalnızca özet alanlarını getirir ve sayfa boyutuna üst sınır koyardım.
+Başvuruları gönderim zamanına göre sıralar, aynı anda gelenleri benzersiz
+kayıt numarasıyla ayırırdım. Sonraki sayfa, son kaydın zamanı ve numarası
+kullanılarak açılır. Uzun bir listede kaldığınız yerden ilerlemek kolaylaşır.
+Bunun karşılığında istediğiniz sayfa numarasına doğrudan atlayamazsınız.
 
 ## Geçişi nasıl sınardım?
 
-Kurgusal başvurularla aynı sorguları eski ve yeni arayüzlere gönderirdim.
-İzin verilen yanıtlardaki alanları ve reddedilen işlemleri karşılaştırırdım.
-Bir fark bulursam isteğin izleme kimliğinden yetki kararına ulaşır, denetim
-kaydını kontrol ederdim. Böylece başvuru sahibinin kişisel verilerini
-kopyalamadan hangi kararın değiştiğini araştırabilirdim.
+Kurgusal başvurularla eski ve yeni servislerin yanıtlarını karşılaştırırdım.
+Başkasının kaydına erişimin reddedildiğini, kurum içi notların yanıta
+girmediğini ve aynı anda yapılan başvuruların sayfa geçişinde kaybolmadığını
+kontrol ederdim. Bir fark görürsem vatandaşın bilgilerini kopyalamadan
+isteğin izleme kimliğiyle denetim kaydındaki yetki kararına ulaşırdım.

@@ -6,44 +6,47 @@ status: published
 order: 2
 title: One endpoint, different permissions
 category: API modernization
-summary: Moving similar queries behind one REST endpoint raises a question about access. Which operations should each caller still be able to perform?
+summary: A citizen needs to see the status of their own application. How should a shared REST endpoint limit which records and fields it returns as the portal grows?
 tech: [.NET, REST, API Gateway, SQL]
 ---
 
-## The distinction hidden in a URL
+## Who can see this application?
 
-Two legacy operations can take the same input and return very different
-information. Imagine one that shows whether an application is complete and
-another that returns the full record. When the operation name moves from
-the address into a parameter, the caller’s permission to see the full
-record still needs a separate decision.
+Imagine a citizen checking a permit application. They need the current
+status. The reviewer assigned to the case also needs supporting documents.
+Both requests can use the same application number. The API still has to
+decide which person can perform which operation on that record.
 
 ## My contribution
 
-I consolidated legacy integration services into parameterized REST endpoints
-with permission checks. I worked on parameterized queries, audit logging and
-trace identifiers to follow requests across services. The design had to account
-for which operations a caller could use within the shared endpoint.
+I work on citizen portals and systems that handle large datasets.
+I consolidated legacy integrations into parameterized REST endpoints with
+permission checks. My work also covered API gateway integration,
+parameterized queries, audit logging and trace identifiers for following
+requests across services.
 
-## A contract you can review
+## How I would scope a request
 
-In this example, a reception desk needs the status of an application.
-A reviewer also needs the supporting details. I would write those permissions
-down as a small table before mapping either client to the shared endpoint.
-That table makes an important test visible. Keep the caller and the record
-fixed, then change only the requested operation.
+In this example, I would use the signed-in identity to check permission for
+the requested operation, then restrict the database query to records the
+caller may access. Citizens could read the status of their own applications.
+Reviewers could see the fields needed for cases assigned to them. I would
+define the allowed fields for each operation so that adding an internal
+note to a record would leave the public response unchanged.
 
-## Where the complexity goes
+## Keeping large lists manageable
 
-Separate routes make operations easy to distinguish at a glance. A shared
-route gives similar requests a common contract, but each new option adds
-another decision about who can use it. The list of permissions becomes part
-of the work of changing that contract.
+For a citizen’s application history I would apply the same ownership
+filter on every page, select only the summary fields and cap the page size.
+I would sort by submission time and use a unique record ID to break ties.
+The next page would start after that pair of values. This makes it easy
+to continue reading a long list, at the cost of giving up arbitrary jumps
+to numbered pages.
 
 ## How I would check the migration
 
-I would replay fictional requests against the old and new interfaces,
-comparing allowed fields as well as rejected operations. For a mismatch,
-I would follow the trace identifier to the access decision and check the
-audit entry. The question is specific enough to investigate without
-reproducing the applicant’s personal details.
+I would compare the old and new responses using fictional applications.
+I would check access to another person’s record, the absence of internal
+notes and a page boundary where several applications share a timestamp.
+For a discrepancy, I would use the trace ID to find the access decision
+in the audit log without copying the applicant’s details.

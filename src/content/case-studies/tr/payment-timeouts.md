@@ -6,47 +6,49 @@ status: published
 order: 1
 title: Ödeme gerçekleşti mi?
 category: Ödeme entegrasyonu
-summary: Ödeme sağlayıcısından beklenen yanıt gelmedi. Yeniden ödeme yapmak üzere olan kullanıcıya hangi bilgiyi güvenle gösterebiliriz?
+summary: Ödeme isteği zaman aşımına uğradı. Kullanıcıya yeniden ödeme seçeneği mi sunmalı, yoksa ilk işlemin sonucunu mu sorgulamalıyız?
 tech: [ASP.NET Core, PostgreSQL, REST, SOAP]
 ---
 
-## Tek tıklama, iki olasılık
+## Yanıt gelmediğinde
 
-Kullanıcı ödeme düğmesine basıyor. Uygulama yanıt beklerken süre doluyor.
-İstek, sağlayıcı işlemi başlatmadan önce kesilmiş olabilir. Sağlayıcı
-ödemeyi almış, yanıt dönüş yolunda kaybolmuş da olabilir. Kullanıcı her
-iki durumda da onay bekliyor. İkinci durumda “Tekrar öde” düğmesine basarsa
-aynı borç için iki kez ödeme riski var.
+Kullanıcı bir borcu ödemek için düğmeye basıyor. Bekleme süresi doluyor.
+İstek sağlayıcıya hiç ulaşmamış olabilir. Sağlayıcı ödemeyi almış, yanıt
+dönüş yolunda kaybolmuş da olabilir. Kullanıcının gördüğü ekran aynı.
+İkinci durumda yeni bir ödeme talebi aynı borcun iki kez tahsil edilmesine
+yol açabilir.
 
 ## Benim katkım
 
-Borç oluşturma, ödeme, işlem sorgulama ve iptal süreçleri için bir .NET
-entegrasyon servisi geliştirdim. REST ve SOAP entegrasyonlarında işlem takibi
-ve yinelenen isteklerin ikinci bir tahsilata yol açmasını önleme üzerinde
-çalıştım. Özellikle dış servisten kesin bir sonuç alınamadığında, tekrarlanan
-isteğin ilk ödemeyle ilişkisini korumak gerekiyordu.
+Borç oluşturma, ödeme, işlem sorgulama ve iptal süreçleri için .NET 9
+ile bir entegrasyon servisi geliştirdim. REST ve SOAP entegrasyonlarında
+işlemleri takip etme ve yinelenen isteklerde mükerrer tahsilat riskini
+azaltma üzerine çalıştım. En zor kararlardan biri, sağlayıcıdan kesin
+sonuç alınamadığında çağrıyı yapan uygulamaya hangi yanıtı vereceğimizdi.
 
-## Hangi istek tekrar sayılır?
+## Yeniden deneme için önerim
 
-Aynı tutarda iki ödeme düşünelim. Kullanıcı iki ayrı borcu kapatıyor olabilir.
-Yalnızca tutarı karşılaştırırsak geçerli bir ikinci ödemeyi engelleyebiliriz.
-Bu örnekte her ödemeye ayrı bir referans veriyorum. Aynı ödeme yeniden
-denendiğinde referansı koruyorum. Böylece önceki işlemin durumunu sorgularken
-yeni bir ödeme talebiyle karıştırmıyorum.
+İki ayrı borcun tutarı aynı olabilir. Her borcu kendi kimliğiyle izler ve
+aynı borç için yalnızca bir ödemenin beklemede olmasına izin verirdim.
+Sağlayıcıya istek göndermeden önce ödeme girişimini ve referansını tek
+bir veritabanı işleminde kaydederdim. Kullanıcı tekrar düğmeye bastığında
+bekleyen işlemin durumunu görürdü. Sağlayıcı idempotans anahtarıyla
+tekrarı açıkça destekliyorsa aynı isteği yalnızca belirttiği süre içinde,
+ilk anahtarı koruyarak yinelerdim.
 
-## Beklemenin bedeli
+## Kullanıcı ne görür?
 
-Aşağıdaki örnekte sonuç belirsizken kullanıcıya “Ödemeniz kontrol ediliyor”
-mesajını gösterirdim. Durum sorgusu ek bir çağrı gerektirir ve kullanıcı
-biraz daha bekleyebilir. Karşılığında, ilk yanıt geciktiği için ikinci bir
-ödeme isteği gönderilmez. Sorgudan da kesin yanıt alınamazsa belirsizlik
-devam eder.
+Zaman aşımında “Ödemeniz kontrol ediliyor” mesajını gösterir, ilk işlemin
+referansıyla durum sorgusu yapardım. Onay gelirse makbuzu gösterirdim.
+Kesin ret durumunda yeni bir denemeye izin verilebilir. Sınırlı sayıda
+sorgudan sonra sonuç hâlâ belirsizse işlemi beklemede tutar ve mutabakat
+için işaretlerdim. Kullanıcı biraz bekler ama yeniden ödeme yapıp
+yapmayacağına karar vermek zorunda kalmadan sayfadan ayrılabilir.
 
 ## Nasıl sınardım?
 
-Test için hazırladığım bir sağlayıcıya ödemeyi kaydettirip yanıtın
-uygulamaya ulaşmasını engellerdim. Durum sorgusu sürerken aynı isteği
-tekrarlar, ilk yanıtı gecikmeli olarak iletirdim. Sonra sağlayıcının kaç
-tahsilat kaydettiğini ve uygulamanın kullanıcıya hangi sonucu gösterdiğini
-kontrol ederdim. Sadece HTTP çağrılarını sayarak mükerrer tahsilat olup
-olmadığını anlayamazdım.
+Test ortamındaki sağlayıcının tahsilatı kaydedip yanıtı bekletmesini
+sağlardım. Aynı ödeme isteğini tekrar gönderir, durum sorgusuna onay
+geldikten sonra gecikmiş ilk yanıtı iletirdim. Sağlayıcının kayıtlarında
+tek tahsilat görünmeli. Kullanıcı borç ekranını yeniden açtığında ilk
+işlemin makbuzuna ulaşabilmeli.

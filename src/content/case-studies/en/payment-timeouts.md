@@ -6,45 +6,45 @@ status: published
 order: 1
 title: Did the payment go through?
 category: Payment integration
-summary: A payment request times out. What can the application tell the person about to press Pay again?
+summary: A customer presses Pay and gets no confirmation. Should the application offer another attempt or check the first one?
 tech: [ASP.NET Core, PostgreSQL, REST, SOAP]
 ---
 
-## One click, two possible outcomes
+## The reply never arrives
 
-A person submits a payment. The application waits until its timeout expires.
-The request may have stopped before the provider processed it. The provider
-may also have completed the payment and lost the reply on its way back.
-In both cases, the person sees no confirmation. In the second case,
-pressing Pay again risks a second charge.
+A customer pays a bill. The request times out. The provider might never
+have seen it, or it might have collected the money and lost the reply.
+The screen looks the same in both cases. A second payment could charge the
+customer twice.
 
 ## My contribution
 
-I built a .NET integration service for creating charges, taking payments,
-checking transactions and handling cancellations. I worked on transaction
-tracking and idempotency across REST and SOAP integrations. The challenge
-was keeping track of the original payment when a caller repeated a request
-after an ambiguous response.
+I built a .NET 9 service for billing, payment, transaction inquiries and
+cancellations. I worked on tracking payments and handling repeat requests
+across REST and SOAP integrations. The difficult part was deciding how to
+respond while a provider’s answer was still uncertain.
 
-## What counts as a repeat?
+## My proposed rule for retries
 
-Imagine two payments of the same amount. They might settle two different
-bills. Matching the amounts alone would collapse a legitimate second
-payment. In this example I give each payment its own reference and keep
-that reference through a retry. Now I can ask about the original operation
-without confusing it with a new instruction.
+Two bills can have the same amount. I would identify each bill separately
+and allow only one pending payment per bill. Before contacting the provider,
+I would reserve that attempt and store its reference in a single database
+transaction. A second click would return the pending status. I would only
+retry the provider call if its contract supports idempotent retries, using
+the original key within the documented retry window.
 
-## The cost of waiting
+## What the customer sees
 
-For the example below, I would show “Checking payment” while the result is
-uncertain. A status inquiry adds another round trip and the user may have
-to wait. The benefit is that a slow reply does not turn into a second
-payment request. An inconclusive inquiry still leaves the outcome open.
+After a timeout I would show “Checking payment” and query the provider
+using the original reference. A confirmed payment leads to the receipt.
+A final decline may allow a fresh attempt. I would limit the number of
+status checks. If the outcome remained unclear, I would keep the payment
+pending and flag it for reconciliation. The customer has to wait for an
+answer, but can leave the page and check back without paying again.
 
 ## How I would test it
 
-I would let a test provider record the payment, then drop its reply. I would
-repeat the original request while the inquiry was pending and deliver the
-first reply late. I would count the payments recorded by the provider and
-compare the final status shown to the caller. Counting HTTP requests alone
-would miss a duplicate charge.
+I would have a test provider record a charge and withhold its reply. Then
+I would submit the same payment again, return a successful inquiry and
+deliver the original reply late. The provider should have recorded a
+single charge. Reopening the bill should show the original receipt.

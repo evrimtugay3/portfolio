@@ -36,61 +36,85 @@ const scenarios = {
   'payment-timeouts': {
     en: {
       steps: [
-        'Send a payment request',
-        'No reply before the timeout',
-        'Check the original transaction',
+        'Record the payment reference',
+        'The request times out',
+        'Check the original payment',
       ],
-      labels: ['Inquiry result', 'What the user sees', 'Next action'],
+      labels: ['Inquiry result', 'What the customer sees', 'Next action'],
       rows: [
-        ['Payment confirmed', 'Payment received', 'Show the original receipt.'],
-        ['Still unknown', 'Checking payment', 'Keep the reference for follow-up.'],
-        ['Definitively declined', 'Payment declined', 'Offer a new attempt if allowed.'],
+        ['Confirmed', 'Payment received', 'Show the original receipt.'],
+        [
+          'Still unknown',
+          'Checking payment',
+          'Hold further charges and reconcile unresolved payments.',
+        ],
+        ['Final decline', 'Payment declined', 'Offer a fresh attempt if allowed.'],
       ],
       takeaway:
-        'A late reply belongs to the original payment. The test should also check the final receipt against that reference.',
+        'A late reply should update the original attempt. A duplicate confirmation must leave the receipt and charge count unchanged.',
     },
     tr: {
-      steps: ['Ödeme talebini gönder', 'Süre doldu, yanıt gelmedi', 'İlk işlemin durumunu sorgula'],
+      steps: [
+        'Ödeme referansını kaydet',
+        'İstek zaman aşımına uğradı',
+        'İlk işlemin durumunu sorgula',
+      ],
       labels: ['Sorgu sonucu', 'Ekrandaki mesaj', 'Sonraki adım'],
       rows: [
-        ['Ödeme onaylandı', 'Ödeme alındı', 'İlk işlemin makbuzunu göster.'],
-        ['Sonuç belirsiz', 'Ödemeniz kontrol ediliyor', 'Takip için aynı referansı sakla.'],
-        ['Kesin ret', 'Ödeme reddedildi', 'İzin veriliyorsa yeniden deneme seçeneği sun.'],
+        ['Onay', 'Ödeme alındı', 'İlk işlemin makbuzunu göster.'],
+        [
+          'Sonuç belirsiz',
+          'Ödemeniz kontrol ediliyor',
+          'Yeni tahsilatı beklet. Sonuç netleşmezse mutabakata yönlendir.',
+        ],
+        ['Kesin ret', 'Ödeme reddedildi', 'İzin veriliyorsa yeni bir deneme sun.'],
       ],
       takeaway:
-        'Geciken yanıt ilk ödemeye aittir. Testte makbuzun aynı referansa bağlı olduğunu da kontrol ederdim.',
+        'Geciken yanıt ilk girişimle eşleşmeli. Aynı onay tekrar geldiğinde makbuz ve tahsilat sayısı değişmemeli.',
     },
   },
   'api-permissions': {
     en: {
       steps: [
-        'Reception requests a record',
-        'The operation changes to “details”',
-        'Check permission for that operation',
+        'Check permission for the operation',
+        'Limit the query to permitted records',
+        'Return only the allowed fields',
       ],
-      labels: ['Caller', 'Requested operation', 'Expected response'],
+      labels: ['Caller', 'Request', 'Expected response'],
       rows: [
-        ['Reception', 'Read status', 'Return the application status.'],
-        ['Reception', 'Read details', 'Deny access to the full record.'],
-        ['Reviewer', 'Read details', 'Return the fields allowed for review.'],
+        ['Citizen', 'Status of own application', 'Return the current status.'],
+        [
+          'Same citizen',
+          'Status of another person’s application',
+          'Deny access without disclosing any details.',
+        ],
+        [
+          'Assigned reviewer',
+          'Review an assigned case',
+          'Return only the fields required for review.',
+        ],
       ],
       takeaway:
-        'The first two requests have the same caller and application number. Only the operation changes.',
+        'The first two requests ask for the same operation. Changing the application number changes which record the service must authorize.',
     },
     tr: {
       steps: [
-        'Danışma başvuruya erişir',
-        'İşlem “ayrıntı” olarak değişir',
-        'İlgili işlem için yetki denetlenir',
+        'İşlem yetkisini denetle',
+        'Sorguyu izin verilen kayıtlarla sınırla',
+        'Yalnızca izin verilen alanları döndür',
       ],
-      labels: ['İsteyen', 'İşlem', 'Beklenen yanıt'],
+      labels: ['İsteyen', 'Talep', 'Beklenen yanıt'],
       rows: [
-        ['Danışma', 'Durumu sorgula', 'Başvuru durumunu döndür.'],
-        ['Danışma', 'Ayrıntıları getir', 'Dosya ayrıntılarına erişimi reddet.'],
-        ['Uzman', 'Ayrıntıları getir', 'İnceleme yetkisinin kapsadığı alanları döndür.'],
+        ['Vatandaş', 'Kendi başvurusunun durumu', 'Güncel durumu döndür.'],
+        ['Aynı vatandaş', 'Başka birinin başvuru durumu', 'Bilgi paylaşmadan erişimi reddet.'],
+        [
+          'Görevli uzman',
+          'Atandığı dosyayı inceleme',
+          'Yalnızca inceleme için gereken alanları döndür.',
+        ],
       ],
       takeaway:
-        'İlk iki istekte başvuru numarası ve isteği yapan taraf aynı. Yalnızca istenen işlem değişiyor.',
+        'İlk iki istekte kişi ve işlem aynı. Başvuru numarası değiştiğinde yeni kayıt için de erişim yetkisi denetlenmeli.',
     },
   },
   'job-ownership': {
