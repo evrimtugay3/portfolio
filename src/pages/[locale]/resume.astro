@@ -2,6 +2,7 @@
 import Icon from '../../components/Icon.astro'
 import {
   contributions,
+  portfolioOrigin,
   profile,
   profileLinks,
   profileName,
@@ -11,7 +12,7 @@ import {
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import { getArticles } from '../../lib/articles'
 import type { Locale } from '../../lib/content'
-import { localePaths } from '../../lib/routes'
+import { localePaths, pagePath } from '../../lib/routes'
 
 export const getStaticPaths = localePaths
 interface Props {
@@ -70,11 +71,17 @@ const selected = (await getArticles())
       </div>
       <address class="flex flex-col items-start gap-1 text-sm not-italic sm:text-base lg:items-end print:items-end print:gap-0 print:text-[10pt]">
         <span>{text.location}</span>
-        {Object.values(profileLinks).map((href) => (
-          <a href={href} rel="me" class="break-all text-accent underline-offset-4 hover:underline">
-            {profileUrlLabel(href)}
-          </a>
-        ))}
+        {[portfolioOrigin + pagePath(locale, 'home'), ...Object.values(profileLinks)].map(
+          (href) => (
+            <a
+              href={href}
+              rel="me"
+              class="break-all text-accent underline-offset-4 hover:underline"
+            >
+              {profileUrlLabel(href)}
+            </a>
+          ),
+        )}
       </address>
     </div>
     <p class="mt-6 max-w-[82ch] text-lg leading-relaxed text-pretty text-muted print:mt-4 print:text-[11pt] print:leading-snug">
@@ -114,10 +121,9 @@ const selected = (await getArticles())
           {selected.map(({ entry, path }) => (
             <li>
               <h4 class="font-bold">
-                <a class="hover:underline print:hidden" href={path}>
+                <a class="hover:underline" href={portfolioOrigin + path}>
                   {entry.data.title}
                 </a>
-                <span class="hidden print:inline">{entry.data.title}</span>
               </h4>
               <p class="text-muted">{entry.data.summary}</p>
             </li>

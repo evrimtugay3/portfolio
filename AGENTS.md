@@ -15,6 +15,9 @@ flow diagrams and annotations in details. Read the
 [case evidence record](docs/decisions/0006-case-studies.md) before making
 changes to the stories. Phase 07 lab checks and phase 08 CI packaging are
 documented in the [release record](docs/decisions/0007-delivery.md).
+The [production review](docs/decisions/0008-production-review.md) records
+the first public release and phase 09 decisions. Use the published site
+origin for résumé exports. Preserve evidence links to the reviewed versions.
 Read [the portfolio record](docs/decisions/0005-portfolio.md),
 [architecture](docs/architecture.md), [delivery](docs/delivery.md) and
 [the case study plan](docs/case-studies/portfolio.md) first.
@@ -51,11 +54,11 @@ content without review.
   in typed data or Markdown, and keep both locales synchronized.
 - After profile, featured work, hero or print changes, run `npm run assets`
   and review both PDFs and both social images before `npm run verify`.
-  Leave the public email and site origin unset until confirmed. Synthetic
-  values can be used for isolated checks.
+  Leave the public email unset until confirmed. For isolated checks use
+  a reserved example origin and keep the preview private.
 - Keep `.astro/`, `dist/`, local reports, traces and `node_modules/` out of Git.
   The only release candidate is a reviewed build output with approved server
-  files. The current preview has no release approval.
+  files. Record the approved revision and verify the live response after publication.
 
 ## Evidence and privacy
 

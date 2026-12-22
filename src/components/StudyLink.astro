@@ -6,22 +6,25 @@ import Icon from './Icon.astro'
 import DeliveryFigure from './DeliveryFigure.astro'
 interface Props {
   article: Article
+  heading?: 'h2' | 'h3'
 }
-const { article } = Astro.props
+const { article, heading: Heading = 'h2' } = Astro.props
 const { entry, path } = article
 const { locale, title, summary, category } = entry.data
 const id = entry.collection === 'case-studies' ? entry.data.caseId : ''
 const labels = studyLabels[locale]
 ---
 
-<a class="study" href={path}>
+<article class="study-card">
   <div>
     <p class="font-mono text-xs tracking-widest text-technical uppercase">{category}</p>
-    <h2 class="mt-4 font-display text-2xl leading-tight font-extrabold tracking-[-.05em] sm:text-3xl lg:text-4xl">
-      {title}
-    </h2>
+    <Heading class="study-title mt-3 font-display text-2xl leading-tight font-extrabold tracking-[-.05em] sm:text-3xl lg:text-4xl">
+      <a class="study" href={path}>
+        {title}
+      </a>
+    </Heading>
     <p class="mt-2 max-w-[59ch] text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
-    <span class="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
+    <span aria-hidden="true" class="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
       {labels.article}
       <Icon name="arrow-right" class="size-4" />
     </span>
@@ -36,9 +39,11 @@ const labels = studyLabels[locale]
       <DeliveryFigure compact {locale} />
     </div>
   )}
-</a>
+</article>
 <style>
-  .study {
+  .study-card {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -51,18 +56,39 @@ const labels = studyLabels[locale]
     width: 32%;
     flex-shrink: 0;
   }
-  .study:hover h2 {
+  .study::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 24px;
+  }
+  .study:hover,
+  .study:focus-visible {
     color: var(--color-accent);
   }
   @media (max-width: 740px) {
-    .study {
-      padding: 24px;
+    .study-card {
+      padding: 20px;
       border-radius: 18px;
-      flex-direction: column-reverse;
-      gap: 22px;
     }
     .graphic {
-      width: min(93%, 280px);
+      width: 26%;
+    }
+  }
+  @media (max-width: 539px) {
+    .graphic {
+      position: absolute;
+      width: 68px;
+      right: 16px;
+      bottom: 10px;
+    }
+    .study-card p:nth-of-type(2) {
+      margin-bottom: 8px;
+    }
+    .study-card span {
+      font-size: 14px;
+      max-width: calc(100% - 78px);
     }
   }
 </style>

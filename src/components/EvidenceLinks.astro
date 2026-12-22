@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../lib/content'
+import { evidence } from '../data/evidence'
+import Icon from './Icon.astro'
+
+interface Props {
+  locale: Locale
+  work: keyof typeof evidence
+}
+const { locale, work } = Astro.props
+const links = evidence[work]
+---
+
+{links && (
+  <ul class="mt-3 flex flex-wrap items-center gap-x-6" aria-label="GitHub">
+    {links.map((link) => (
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline sm:text-base"
+          href={link.href}
+        >
+          <Icon name="github" class="size-4 shrink-0" />
+          {link[locale]}
+          <Icon name="arrow-up-right" class="size-4 shrink-0" />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

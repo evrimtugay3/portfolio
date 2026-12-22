@@ -56,3 +56,20 @@ Test, ilk Docker imajını yeniden derlemeden başlattı. Sürüm kimliğini,
 iki dildeki sayfaları, bir stil dosyasını ve özgeçmiş indirmelerini
 doğruladı. Bu deneyi yerel ortamda yaptım. Canlı sunucuda geri dönüş
 için ayrıca yönlendirme, TLS ve sunucudaki sürüm geçmişi de önemli.
+
+## İlk canlı yayın
+
+22 Aralık 2026’da siteyi, başka uygulamalarımın da çalıştığı VPS’te
+yayımladım. GitHub Actions HTML dosyalarını üretti ve Nginx imajını
+sınadı. Onaydan sonra yayın aracı doğrulanan dosyalardan sunucuda
+çalışacak imajı oluşturdu. Caddy, HTTPS bağlantısını karşılıyor ve
+isteği özel bir Docker ağı üzerinden Nginx’e iletiyor. Sayfaları sunmak
+için sunucuda Node.js çalıştırmam gerekmiyor.
+
+## Okura hangi sürüm ulaştı?
+
+HTTPS üzerinden açtığım Türkçe ve İngilizce 32 sayfanın tamamı derlemeden
+çıkan dosyalarla birebir eşleşti. İkisi mobil cihazları taklit eden beş
+tarayıcı profilinin her birinde 11 Playwright testi geçti. Diğer sitelerim
+de beklenen durum kodlarını döndürdü. İlk yayında geri dönebileceğim eski
+bir canlı sürüm yoktu. Geri dönüşü yalnızca yukarıdaki deneyde sınadım.

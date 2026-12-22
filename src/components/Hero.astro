@@ -1,6 +1,7 @@
 ---
 import { home } from '../data/home'
 import { profile } from '../data/profile'
+import { navigation } from '../data/navigation'
 import type { Locale } from '../lib/content'
 import { pagePath } from '../lib/routes'
 import Icon from './Icon.astro'
@@ -32,13 +33,17 @@ const person = profile[locale]
     <p class="role">{person.role}</p>
     <p class="pitch">{copy.intro}</p>
     <div class="actions">
-      <a class="primary" href="#work">
-        {copy.work}
+      <a class="primary" href="#cases">
+        {navigation[locale]['case-studies']}
         <Icon name="arrow-down" class="size-[1.2em]" />
       </a>
       <a href={pagePath(locale, 'resume')}>
         <Icon name="file" class="size-[1.2em]" />
         {person.resume}
+      </a>
+      <a class="projects-link" href="#work">
+        {copy.work}
+        <Icon name="arrow-down" class="size-4" />
       </a>
     </div>
   </div>
@@ -99,6 +104,7 @@ const person = profile[locale]
     text-wrap: pretty;
   }
   .actions {
+    flex-wrap: wrap;
     gap: 14px;
     margin-top: 32px;
   }
@@ -116,6 +122,18 @@ const person = profile[locale]
     color: white;
     background: var(--color-action);
     box-shadow: 0 7px 18px #154dd819;
+  }
+  .actions .projects-link {
+    color: var(--color-accent);
+    border: 0;
+    gap: 6px;
+    padding-inline: 6px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .actions .projects-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .actions .primary:hover {
     color: var(--color-canvas);
@@ -148,6 +166,16 @@ const person = profile[locale]
       font-size: 7.6vw;
     }
   }
+  @media (max-width: 940px) {
+    .actions {
+      row-gap: 4px;
+    }
+    .actions .projects-link {
+      flex-basis: 100%;
+      justify-content: flex-start;
+      font-size: 14px;
+    }
+  }
   @media (max-width: 740px) {
     .hero {
       display: flex;
@@ -155,7 +183,7 @@ const person = profile[locale]
       align-items: center;
       text-align: center;
       gap: 16px;
-      padding: 12px 0 37px;
+      padding: 12px 0 20px;
     }
     .meta,
     .actions {
@@ -188,11 +216,14 @@ const person = profile[locale]
       font-size: 14px;
       padding: 0 16px;
     }
+    .actions .projects-link {
+      justify-content: center;
+    }
   }
   @media (max-width: 370px) {
     .actions a {
       font-size: 13px;
-      padding: 0 12px;
+      padding: 0 10px;
       gap: 7px;
     }
     .pitch {

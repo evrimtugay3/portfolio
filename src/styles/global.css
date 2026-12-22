@@ -17,12 +17,6 @@
 }
 
 @layer base {
-  @media (scripting: none) {
-    .interactive-example {
-      display: none;
-    }
-  }
-
   :root {
     color-scheme: light dark;
   }

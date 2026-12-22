@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Phase 08 · Static site and verified release package
+Phase 09 · Static site and production review
 
 The [selected design](decisions/0003-visual-direction.md) gives a recruiter
 a short path from the role to selected work and a résumé. An engineer can
@@ -13,8 +13,9 @@ which parts run in the browser and which run at build time.
 Astro generates directory URLs with trailing slashes. The local root redirects
 to `/en/`. Both `/en/` and `/tr/` offer the same sections.
 
-- **Home** shows the profile, the first two projects, the first case study
-  and selected work experience. The project and case indexes list the full
+- **Home** leads with payment uncertainty, links to portal access and the
+  production release, then shows personal projects and selected work
+  experience. The project and case indexes list the full
   selection for the current language.
 - **Work** uses `/{locale}/projects/{slug}/` and
   `/{locale}/case-studies/{slug}/`. Each detail links back to its own index
@@ -28,7 +29,7 @@ to `/en/`. Both `/en/` and `/tr/` offer the same sections.
   `PORTFOLIO_PUBLIC_EMAIL` adds a mail link and a clipboard action when
   the browser supports it. The address becomes part of the built HTML.
 - **Missing routes** have a shared bilingual `404.html` with links to both
-  home pages. The eventual host must return HTTP 404 for unknown paths.
+  home pages. Nginx returns HTTP 404 for unknown paths.
 
 ## How a localized page is built
 
@@ -65,7 +66,7 @@ including drafts.
 The key `portfolio-release` connects `/en/case-studies/portfolio-release/`
 to `/tr/case-studies/portfoy-yayini/`. That case also includes a diagram
 and a [React exercise](../src/components/ReleaseCheck.tsx). The controls
-hydrate when visible. With scripting disabled, HTML presents all three
+hydrate when visible. Until the interactive module mounts, HTML presents all three
 synthetic outcomes. The [server rehearsal](case-studies/portfolio.md)
 remains a separate experiment.
 

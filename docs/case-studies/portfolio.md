@@ -1,6 +1,9 @@
 # A healthy server, a missing translation
 
-**Engineering case study** · Local and CI evidence · Host recovery pending
+**Engineering case study** · First production release verified · Live rollback untested
+
+See the [production review](../decisions/0008-production-review.md) for
+observed results. The protocol below also describes future experiments.
 
 The [translation integration test](../../tests/integration/translations.test.ts)
 now demonstrates the missing-pair failure from B1 and a successful corrected

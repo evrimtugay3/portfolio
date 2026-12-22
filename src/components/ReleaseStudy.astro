@@ -1,10 +1,10 @@
 ---
 import DeliveryFigure from './DeliveryFigure.astro'
+import EvidenceLinks from './EvidenceLinks.astro'
 import ReleaseCheck from './ReleaseCheck'
 import { preview } from '../data/preview'
 
 import type { Locale } from '../lib/content'
-import { scenarios, simulate } from '../lib/rehearsal'
 
 interface Props {
   locale: Locale
@@ -42,10 +42,11 @@ const text = preview[locale]
         <path d="M10 3v14M4 11l6 6 6-6" />
       </svg>
     </a>
+    <EvidenceLinks {locale} work="portfolio-release" />
   </div>
   <DeliveryFigure locale={locale} />
 </section>
-<section id="simulation" class="scroll-mt-5 border-t border-rule pt-10 pb-16">
+<section id="simulation" data-shared-anchor class="scroll-mt-5 border-t border-rule pt-10 pb-16">
   <h2 class="flex items-baseline gap-4 font-display text-3xl font-extrabold tracking-[-0.05em] sm:text-4xl">
     <span aria-hidden="true" class="font-mono text-sm font-normal tracking-normal text-technical">
       [01]
@@ -53,35 +54,12 @@ const text = preview[locale]
     {text.heading}
   </h2>
   <p class="mt-4 max-w-[74ch] text-lg leading-relaxed text-muted">{text.explanation}</p>
-  <div class="interactive-example">
-    <p class="mt-3 text-sm text-muted">{text.note}</p>
-    <ReleaseCheck
-      client:visible
-      heading={text.heading}
-      options={text.options}
-      checks={text.checks}
-      feedback={text.feedback}
-    />
-  </div>
-  <noscript>
-    <div class="mt-5 grid gap-4 md:grid-cols-3">
-      {scenarios.map((key) => {
-        const { responses, outcome } = simulate(key)
-        return (
-          <article class="rounded-2xl bg-surface p-5">
-            <h3 class="font-bold">{text.options[key]}</h3>
-            <dl class="my-4">
-              {text.checks.map((label, i) => (
-                <div class="flex justify-between gap-2">
-                  <dt>{label}</dt>
-                  <dd class="font-mono">{responses[i]}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>{text.feedback[outcome]}</p>
-          </article>
-        )
-      })}
-    </div>
-  </noscript>
+  <ReleaseCheck
+    client:visible
+    heading={text.heading}
+    note={text.note}
+    options={text.options}
+    checks={text.checks}
+    feedback={text.feedback}
+  />
 </section>

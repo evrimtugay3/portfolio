@@ -3,6 +3,8 @@ import type { Locale } from '../lib/content'
 import type { CaseId } from './studies'
 
 export const profileName = 'Evrim Tugay Mutlu'
+// Printed résumés must always lead back to the public site, including local exports.
+export const portfolioOrigin = 'https://portfolio.evrimmutlu.io'
 export const profileLinks = {
   github: 'https://github.com/evrimtugay3',
   linkedin: 'https://www.linkedin.com/in/evrim-mutlu/',
@@ -28,7 +30,7 @@ const english = {
   download: 'Download PDF',
   resume: 'Résumé',
   summary:
-    'Full-stack developer with 6+ years of experience building .NET applications for enterprise and public services. My focus is backend integration, payment processing and modernizing legacy APIs.',
+    'Full-stack .NET developer with 6+ years of experience. I build citizen portals, integrate payment providers and modernize legacy APIs for public services.',
   about: {
     title: 'About me',
     lead: 'I’m Evrim, a full-stack .NET developer in Ankara. I work on the services behind payments and document processing, and on the screens people use to apply for public services.',
@@ -40,7 +42,10 @@ const english = {
   },
   experience: {
     title: 'Experience',
-    lead: 'I started in software development in December 2020. Across different teams, my work has ranged from payment integrations to the business rules behind public services.',
+    lead: 'I develop citizen portals, from licensing forms to .NET services that handle large datasets. These are selected contributions across teams, grouped by engineering problem.',
+    earlier:
+      'From December 2020 to September 2021, I worked on queue management with .NET and SQL Server and contributed to a React interface for a network monitoring product.',
+    earlierLabel: 'Earlier work',
   },
   skills: {
     title: 'Skills',
@@ -49,7 +54,7 @@ const english = {
   contact: {
     title: 'Get in touch',
     lead: 'For a .NET or full-stack role, send me a message on LinkedIn. I’d love to hear about your team and the engineering problems you’re working on.',
-    linkedin: 'Message me on LinkedIn',
+    linkedin: 'View my LinkedIn profile',
     github: 'Explore my code on GitHub',
     copy: 'Copy email',
     copied: 'Email copied',
@@ -73,7 +78,7 @@ const turkish: typeof english = {
   download: 'PDF indir',
   resume: 'Özgeçmiş',
   summary:
-    'Kurumsal uygulamalar ve kamu hizmetleri için 6 yılı aşkın süredir .NET ile yazılım geliştiriyorum. Ağırlıklı olarak sistem entegrasyonları, ödeme işlemleri ve eski API’lerin modernizasyonu üzerine çalışıyorum.',
+    '6 yılı aşkın süredir .NET ile yazılım geliştiriyorum. Vatandaş portalları geliştiriyor, ödeme sistemlerini entegre ediyor ve kamu hizmetlerindeki eski API’leri yeniliyorum.',
   about: {
     title: 'Hakkımda',
     lead: 'Ben Evrim. Ankara’da full-stack .NET geliştiricisi olarak çalışıyorum. Ödeme ve belge işlemlerini yürüten servisler ile vatandaşların başvuru yaptığı ekranlar geliştiriyorum.',
@@ -85,7 +90,10 @@ const turkish: typeof english = {
   },
   experience: {
     title: 'Deneyim',
-    lead: 'Profesyonel yazılım geliştirmeye Aralık 2020’de başladım. Farklı ekiplerde ödeme entegrasyonlarından kamu uygulamalarındaki iş kurallarına kadar pek çok konuda çalıştım.',
+    lead: 'Vatandaş portallarında ruhsat başvuru ekranlarından büyük veri kümelerini işleyen .NET servislerine kadar farklı katmanlarda çalışıyorum. Aşağıda ekiplerimle yürüttüğüm çalışmaları çözdüğümüz sorunlara göre grupladım.',
+    earlier:
+      'Aralık 2020 ile Eylül 2021 arasında .NET ve SQL Server ile sıra ve banko yönetimi üzerine çalıştım. Bir ağ izleme ürününün React arayüzüne de katkıda bulundum.',
+    earlierLabel: 'Önceki çalışmalarım',
   },
   skills: {
     title: 'Yetkinlikler',
@@ -94,7 +102,7 @@ const turkish: typeof english = {
   contact: {
     title: 'İletişim',
     lead: '.NET veya full-stack geliştirici pozisyonları için bana LinkedIn’den yazabilirsiniz. Ekibinizi ve üzerinde çalıştığınız teknik sorunları duymak isterim.',
-    linkedin: 'LinkedIn’den mesaj gönderin',
+    linkedin: 'LinkedIn profilimi açın',
     github: 'GitHub’daki çalışmalarımı inceleyin',
     copy: 'E-postayı kopyala',
     copied: 'E-posta kopyalandı',
@@ -173,14 +181,14 @@ export const contributions = [
     resume: true,
     tools: ['Razor', 'DevExtreme', 'Entity Framework Core', 'Oracle'],
     en: {
-      title: 'Public service applications',
+      title: 'Citizen portals',
       summary:
-        'Developed web interfaces and backend business rules for registration, licensing and document workflows.',
+        'Built registration and licensing forms and implemented the .NET business rules behind them.',
       detail:
         'I worked across .NET Framework applications and newer ASP.NET Core services, connecting form submissions to business rules and integrations with other systems.',
     },
     tr: {
-      title: 'Kamu uygulamaları',
+      title: 'Vatandaş portalları',
       summary:
         'Sicil, ruhsatlandırma ve belge işlemleri için web arayüzleri geliştirdim ve sunucu tarafında iş kurallarını uyguladım.',
       detail:
@@ -290,9 +298,9 @@ export const skillGroupsFor = (locale: Locale) =>
       example: 'scheduling',
     },
     {
-      tools: ['Docker', 'Linux', 'Playwright', 'GitHub Actions'],
-      en: 'Current practice',
-      tr: 'Güncel çalışmalar',
+      tools: ['Astro', 'Docker', 'Nginx', 'Linux', 'Playwright', 'GitHub Actions'],
+      en: 'Portfolio delivery',
+      tr: 'Portföyün yayını',
       example: 'case-studies',
     },
   ] as const satisfies readonly ({

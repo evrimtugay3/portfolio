@@ -1,5 +1,6 @@
 ---
 import { navigation } from '../data/navigation'
+import { repository } from '../data/evidence'
 import { profileLinks, profileName } from '../data/profile'
 import type { Locale } from '../lib/content'
 import { pagePath } from '../lib/routes'
@@ -25,7 +26,10 @@ const links = ['experience', 'skills', 'resume', 'contact'] as const
       <a href={pagePath(locale, key)}>{t[key]}</a>
     ))}
   </nav>
-  <div class="flex gap-5">
+  <div class="flex flex-wrap gap-x-5 gap-y-2">
+    <a href={repository}>
+      {locale === 'en' ? 'Site source' : 'Site kodu'} <Icon name="github" class="size-4" />
+    </a>
     <a href={profileLinks.github}>
       GitHub <Icon name="arrow-up-right" class="size-4" />
     </a>

@@ -91,6 +91,19 @@ const themes = ['light', 'dark', 'system'] as const
   </div>
 </header>
 <script>
+  // Only editorial anchors explicitly shared by both translations may travel across languages.
+  const alternate = document.querySelector<HTMLAnchorElement>('.language a:not([aria-current])')
+  if (alternate) {
+    const target = new URL(alternate.href)
+    const syncFragment = () => {
+      const id = window.location.hash.slice(1)
+      target.hash = document.getElementById(id)?.hasAttribute('data-shared-anchor') ? id : ''
+      alternate.href = target.href
+    }
+    syncFragment()
+    window.addEventListener('hashchange', syncFragment)
+    window.addEventListener('pageshow', syncFragment)
+  }
   const panels = document.querySelectorAll<HTMLDetailsElement>('.site-head details')
   const choices = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')
   function highlight() {
@@ -187,6 +200,8 @@ const themes = ['light', 'dark', 'system'] as const
     color: var(--color-muted);
   }
   .language a {
+    min-width: 32px;
+    justify-content: center;
     padding-inline: 6px;
   }
   .language [aria-current='true'] {
@@ -343,8 +358,8 @@ const themes = ['light', 'dark', 'system'] as const
       gap: 4px;
     }
     .tools summary {
-      height: 38px;
-      width: 38px;
+      height: 44px;
+      width: 44px;
     }
   }
   @media (max-width: 360px) {
@@ -355,8 +370,8 @@ const themes = ['light', 'dark', 'system'] as const
       gap: 2px;
     }
     .tools summary {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
     }
   }
   @media (scripting: none) {

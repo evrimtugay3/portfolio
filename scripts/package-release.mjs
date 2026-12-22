@@ -10,7 +10,7 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 import { env, stdout } from 'node:process'
-import { URL } from 'node:url'
+import { validateReleaseSeo } from './validate-release-seo.mjs'
 
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 const files = readdirSync('dist', { recursive: true, encoding: 'utf8' })
@@ -31,15 +31,12 @@ if (count > 1494 || bytes > 15 * 1024 * 1024)
 for (const file of ['404.html', 'en/index.html', 'tr/index.html', 'sitemap.xml', 'robots.txt']) {
   if (!existsSync(join('dist', file))) throw new Error('Missing ' + file)
 }
-const robots = readFileSync('dist/robots.txt', 'utf8')
-if (env.SITE_INDEXABLE === 'true') {
-  if (
-    !env.SITE_ORIGIN ||
-    !robots.includes('Sitemap: ' + new URL('/sitemap.xml', env.SITE_ORIGIN).href)
-  )
-    throw new Error('Rebuild for the approved origin before packaging')
-} else if (!robots.includes('Disallow: /'))
-  throw new Error('Indexing must be explicitly enabled for this build')
+validateReleaseSeo({
+  files,
+  read: (file) => readFileSync(join('dist', file), 'utf8'),
+  origin: env.SITE_ORIGIN,
+  indexable: env.SITE_INDEXABLE === 'true',
+})
 
 const target = 'artifacts/portfolio'
 mkdirSync('artifacts', { recursive: true })

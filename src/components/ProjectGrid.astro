@@ -4,8 +4,9 @@ import Icon from './Icon.astro'
 import ProjectArt from './ProjectArt.astro'
 interface Props {
   articles: Article[]
+  heading?: 'h2' | 'h3'
 }
-const { articles } = Astro.props
+const { articles, heading: Heading = 'h2' } = Astro.props
 ---
 
 <div
@@ -22,14 +23,14 @@ const { articles } = Astro.props
             <p class="font-mono text-[11px] tracking-widest text-technical uppercase sm:text-xs">
               {entry.data.category}
             </p>
-            <h2 class="mt-2 font-display text-2xl leading-tight font-extrabold tracking-[-0.05em] lg:text-[28px]">
+            <Heading class="mt-2 font-display text-2xl leading-tight font-extrabold tracking-[-0.05em] lg:text-[28px]">
               <a href={path}>
                 {entry.data.title}
                 <span>
                   <Icon name="arrow-up-right" />
                 </span>
               </a>
-            </h2>
+            </Heading>
             <p class="mt-2 mb-4 max-w-[50ch] flex-1 text-[15px] leading-relaxed text-pretty text-muted sm:text-[17px]">
               {entry.data.summary}
             </p>

@@ -1,14 +1,58 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import type { SimulationText } from '../data/preview'
 import { scenarios, simulate, type Scenario } from '../lib/rehearsal'
 
-export default function ReleaseCheck({ heading, options, checks, feedback }: SimulationText) {
-  const [scenario, setScenario] = useState<Scenario>('missing')
-  const { outcome, responses } = simulate(scenario)
+// The server and the initial hydration pass both render the complete reading view.
+// React switches to the browser snapshot after mounting. No subscription is needed.
+const subscribe = () => () => undefined
+const browserSnapshot = () => true
+const serverSnapshot = () => false
 
+export default function ReleaseCheck({
+  heading,
+  note,
+  options,
+  checks,
+  feedback,
+}: SimulationText & { note: string }) {
+  const hydrated = useSyncExternalStore(subscribe, browserSnapshot, serverSnapshot)
+  const [scenario, setScenario] = useState<Scenario>('missing')
+
+  if (!hydrated) {
+    return (
+      <div className="mt-5 grid gap-4 lg:grid-cols-3">
+        {scenarios.map((key) => {
+          const { responses, outcome } = simulate(key)
+          return (
+            <article
+              key={key}
+              aria-labelledby={`scenario-${key}`}
+              className="rounded-2xl bg-surface p-5"
+            >
+              <h3 id={`scenario-${key}`} className="font-bold">
+                {options[key]}
+              </h3>
+              <dl className="my-4">
+                {checks.map((label, i) => (
+                  <div key={label} className="flex flex-wrap justify-between gap-x-2">
+                    <dt>{label}</dt>
+                    <dd className="font-mono">{responses[i]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>{feedback[outcome]}</p>
+            </article>
+          )
+        })}
+      </div>
+    )
+  }
+
+  const { outcome, responses } = simulate(scenario)
   return (
-    <div className="mt-6">
-      <div role="group" aria-label={heading} className="flex flex-wrap gap-2">
+    <div className="mt-3">
+      <p className="text-sm text-muted">{note}</p>
+      <div role="group" aria-label={heading} className="mt-6 flex flex-wrap gap-2">
         {scenarios.map((key) => (
           <button
             key={key}

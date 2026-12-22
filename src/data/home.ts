@@ -16,7 +16,7 @@ interface HomeCopy {
 
 export const home = {
   en: {
-    intro: 'I build enterprise software, integrate payment systems and modernize legacy APIs.',
+    intro: 'I build citizen portals, integrate payment systems and design APIs for large datasets.',
     years: '6+ years of experience',
     work: 'View projects',
     more: 'All projects',
@@ -30,8 +30,7 @@ export const home = {
       {
         id: 'documents',
         title: 'Shared file storage',
-        summary:
-          'Validating uploads, controlling access and moving legacy files into object storage.',
+        summary: 'Checking upload formats and migrating files to object storage in resumable jobs.',
       },
       {
         id: 'modernization',
@@ -49,7 +48,7 @@ export const home = {
   },
   tr: {
     intro:
-      'Kurumsal yazılımlar geliştiriyor, ödeme sistemlerini entegre ediyor ve eski API’leri modernleştiriyorum.',
+      'Vatandaş portalları geliştiriyor, ödeme sistemlerini entegre ediyor ve büyük veri kümeleri için API’ler tasarlıyorum.',
     years: '6+ yıl deneyim',
     work: 'Projelerim',
     more: 'Tüm projeler',

@@ -1,11 +1,14 @@
 # Evrim Tugay Mutlu · Engineering portfolio
 
-An English and Turkish portfolio for a full-stack .NET developer working on
-enterprise integrations, reliable payment flows and legacy modernization.
+[English](https://portfolio.evrimmutlu.io/en/) · [Türkçe](https://portfolio.evrimmutlu.io/tr/) · [Release case study](https://portfolio.evrimmutlu.io/en/case-studies/portfolio-release/) · [CI](https://github.com/evrimtugay3/portfolio/actions/workflows/ci.yml)
+
+I build citizen portals, payment integrations and .NET services for public
+institutions. This portfolio connects the design decisions behind that work
+to executable examples using fictional records.
 
 ![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
 
-**Delivery status · Verified in GitHub Actions.** Astro generates 16 pages in each language
+**Live on a VPS.** Astro generates 16 pages in each language
 from typed profile data and Markdown. Three personal projects explore
 offline synchronization, PDF generation and safe deletion. The engineering
 collection connects four professional challenges with an experiment on
@@ -157,6 +160,7 @@ documents and operational data outside that directory.
 
 ## Project records
 
+- [Production review](docs/decisions/0008-production-review.md) covers the first release, mobile reading order, evidence links, failure modes and follow-up work.
 - [Portfolio implementation](docs/decisions/0005-portfolio.md) covers localized routes, browser behavior and asset generation.
 - [Foundation decisions](docs/decisions/0004-foundation.md) explain the browser boundary, tooling choices and content test.
 - [Architecture and editorial strategy](docs/architecture.md) maps the two reader journeys to bilingual content.

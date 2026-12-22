@@ -1,6 +1,6 @@
 # Development plan
 
-Last reviewed 2026-12-22 · **07 lab checks complete · 08 package verified**
+Last reviewed 2026-12-22 · **First production release verified · Phase 09 review complete**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
@@ -9,10 +9,10 @@ Last reviewed 2026-12-22 · **07 lab checks complete · 08 package verified**
 | 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
 | 04 · Foundation | Complete | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. |
 | 05 · Implementation | Complete locally | Bilingual routes, themes, navigation, article templates, SEO metadata, a bilingual 404 and printable résumés are available for review. |
-| 06 · Content | Drafts complete locally | English and Turkish cases, diagrams, personal work, experience and downloads are ready for owner review. Publication permissions remain open. |
+| 06 · Content | Published | English and Turkish cases, diagrams, personal work, experience and reviewed résumé exports. |
 | 07 · Verification | Lab checks complete | Desktop and mobile browser tests, automated accessibility checks and local performance samples recorded. Manual accessibility review remains open. |
-| 08 · Deployment | Package verified | Infrastructure inspected. CI packaging and Docker recovery tested. Live changes require separate approval and verification. |
-| 09 · Review | Planned | Review from recruiting, architecture and accessibility perspectives and record follow-up work. |
+| 08 · Deployment | Live | The first approved release passed HTTPS checks, package comparison and 55 Playwright tests across five profiles. |
+| 09 · Review | Reviewed | [Four perspectives and next steps](docs/decisions/0008-production-review.md). |
 
 ## Phase 02 outcomes
 
@@ -113,13 +113,14 @@ produced a verified runtime archive. The publisher accepted the package
 format locally. The payment and portal examples now include [executable
 fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
 
-## Open decisions
+## Phase 09 follow-up
 
-1. Verify the employment timeline, headline, project ownership and public
-   evidence permissions before finalizing the copy.
-2. Review imagery, licensing and résumé fields before including public assets.
-3. Preserve the current homepage. Approve the proposed subdomain, DNS,
-   production change and publication separately from repository visibility.
+1. Confirm role transitions and shareable examples of team impact with the
+   owner before expanding the employment timeline.
+2. Test the reading flow on real phones with assistive technology and review
+   contrast over illustrated backgrounds.
+3. Rehearse upgrade recovery and old-tab asset handling on a disposable
+   target before considering automated production promotion.
 
 ## Learning outcomes and release evidence
 
@@ -133,5 +134,5 @@ fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
 | Docker, Nginx and Linux | Rehearse static serving, cache headers, deep links, logs and recovery in isolation. Preserve the existing ingress and other workloads. |
 | GitHub Actions and delivery | Check pull requests, build an identifiable artifact, approve deployment, check health and demonstrate rollback to the previous artifact. |
 
-Before the first live release, follow the [operator handoff](docs/delivery.md#operator-handoff)
-and record the actual serving and recovery results.
+For each update follow the [operator handoff](docs/delivery.md#operator-handoff)
+and record observed results independently of the rehearsal.

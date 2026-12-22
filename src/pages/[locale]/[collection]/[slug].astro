@@ -2,6 +2,7 @@
 import type { InferGetStaticPropsType } from 'astro'
 import { render } from 'astro:content'
 import Icon from '../../../components/Icon.astro'
+import EvidenceLinks from '../../../components/EvidenceLinks.astro'
 import ProjectArt from '../../../components/ProjectArt.astro'
 import ReleaseStudy from '../../../components/ReleaseStudy.astro'
 import CaseDiagram from '../../../components/CaseDiagram.astro'
@@ -110,6 +111,10 @@ const listPath = pagePath(locale, entry.collection)
           >
             {labels.detail} <Icon name="arrow-down" class="size-4" />
           </a>
+        )}
+        {professionalId && <EvidenceLinks {locale} work={professionalId} />}
+        {entry.collection === 'projects' && entry.data.projectId === 'inkstone' && (
+          <EvidenceLinks {locale} work="inkstone" />
         )}
       </div>
       {entry.collection === 'projects' && (

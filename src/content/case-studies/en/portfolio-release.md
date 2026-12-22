@@ -55,3 +55,20 @@ The test started the original Docker image again without rebuilding it.
 It verified the revision, both translations, a stylesheet and the résumé
 downloads. This exercise tests a local recovery path. A live rollback
 also depends on routing, TLS and the release history on the server.
+
+## The first live release
+
+On 22 December 2026, I deployed the site to an existing VPS. GitHub Actions
+built the HTML and tested the Nginx image. After approval, the deployment
+tool built the runtime image from the verified files. Caddy handles HTTPS
+and forwards requests to Nginx over a private Docker network. The server
+needs no Node.js process to serve the site.
+
+## What readers actually received
+
+I compared all 32 English and Turkish pages served over HTTPS with the
+files from the build. They matched. Eleven Playwright journeys passed
+on each of five browser profiles, including two emulated phones. The
+existing sites still returned their expected status codes. This first
+release had no earlier live image to restore, so the recovery result
+above applies only to the isolated test.
