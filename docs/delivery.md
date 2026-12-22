@@ -1,13 +1,13 @@
 # Static delivery and recovery design
 
-Phase 02 · Proposed workflow · No environment has been changed
+Phase 08 · CI package and isolated recovery verified · Operator-controlled deployment
 
 ## Operating boundary
 
-Build the site on a Linux CI runner. Serve the selected output with a non-root
-Nginx container on a private application network. Leave public ports, TLS,
-compression and routing with the existing ingress if the live review confirms
-the design. A second public reverse proxy would add an extra routing decision.
+GitHub Actions builds the site on Linux. The [runtime](../deploy) serves
+the selected output with a non-root Nginx container on a private application
+network. Public ports, TLS, compression and routing stay with the existing
+ingress. A second public reverse proxy would add an extra routing decision.
 The alternative for a smaller installation is direct static serving by Caddy.
 The container approach provides an isolated Nginx exercise and a service the
 existing publisher can manage.
@@ -34,9 +34,9 @@ and [Nginx file resolution](https://nginx.org/en/docs/http/ngx_http_core_module.
 ## Build once, then verify what crosses each boundary
 
 1. **Pull request.** Clean install with a lockfile. Check formatting, ESLint,
-   strict types including Astro templates, content pairs and pure unit tests.
-   Build, validate emitted HTML and run Playwright against the production-style
-   static server. Untrusted branches receive no deployment access.
+   strict types including Astro templates, content pairs and unit tests.
+   Build and run Playwright against Astro preview, then test HTTP responses
+   separately with Docker. Untrusted branches receive no deployment access.
 2. **Trusted main.** Repeat checks for the exact merged revision. Build the site
    once. Package just the static tree and reviewed server inputs. Pin the runtime
    base by digest. Tag the evidence with the Git revision, build ID and toolchain.
@@ -58,10 +58,33 @@ and [Nginx file resolution](https://nginx.org/en/docs/http/ngx_http_core_module.
    review. Keep the operator approval path if protections are unavailable.
    Automate only after the publisher handoff, permissions and rollback are proven.
 
-A [multi-stage Docker build](https://docs.docker.com/build/building/multi-stage/)
-is useful for a reproducible local build. When the publisher receives a prebuilt
-static tree, use its runtime-only packaging path. The two paths should consume
-the same server configuration and be tested for equivalent behavior.
+## Operator handoff
+
+1. For a public candidate set the approved bare HTTPS origin in `SITE_ORIGIN`
+   and `SITE_INDEXABLE=true` as repository variables. Trigger CI on `main`.
+   Changes to variables require a fresh build. For a preview leave both unset.
+2. Match a successful push or manual run of `.github/workflows/ci.yml` on
+   `main` to the exact approved commit. Check for a newer revision before
+   promotion. Record the run ID and artifact ID as well as the Git revision.
+   A rerun can use different build variables at the same commit.
+3. Download `portfolio-<full-commit-sha>` within 14 days. Compare the SHA-256
+   digest of the downloaded ZIP with the artifact metadata. In an empty
+   directory verify `sha256sum -c portfolio.tar.gz.sha256` and compare that
+   digest with the archive step log. The bundled checksum alone cannot
+   authenticate an archive.
+4. Inspect the archive paths before extraction. Reject absolute and escaping
+   paths, links, duplicates and unexpected files. Extract to a new directory.
+   Match `portfolio/site/revision.txt` to the approved commit. Compare the
+   four runtime files with `deploy/` at that revision. Inspect canonical URLs,
+   robots, both translations, public downloads and the sitemap.
+5. Run the private publisher's plan against the extracted `portfolio/`,
+   compare its file list and validate its Compose output. Confirm the new
+   hostname resolves only to the intended server and the current homepage
+   stays intact. Apply the reviewed plan only after approval. Record the
+   image ID and verify HTTPS, revision, language, assets and neighboring sites.
+
+The package contains static files and runtime inputs. The server builds
+the small Nginx image without installing Node, npm or the source tree.
 
 ## Nginx acceptance contract
 
@@ -102,5 +125,5 @@ language pairing, navigation, article contents or old asset references.
   recovery path. Escalate a failed restoration. Never claim zero downtime or
   release success from a process check.
 
-The [portfolio case study](case-studies/portfolio.md) defines the release drill
-and the evidence that can turn these plans into publishable results.
+The [portfolio case study](case-studies/portfolio.md) defines the drill.
+The [test record](decisions/0007-delivery.md) covers the observed failures.

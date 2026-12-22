@@ -40,10 +40,18 @@ requires both translations to be ready together. This can delay a release,
 but a reader switching languages always has a matching destination in the
 generated route index.
 
-## What remains to test
+## A broken release that passed its probe
 
-The next rehearsal will run against an isolated Nginx instance. One copy of
-the build will lack a Turkish HTML file. Another will serve English content at
-the Turkish address. The plan is to compare direct requests with the health
-probe, then restore a previous build and verify its identity and both pages.
-Those server responses and recovery steps remain unverified.
+I tested a deliberately damaged copy in an isolated Nginx container.
+The health endpoint returned 200. One Turkish page had lost its HTML file.
+Nginx originally returned 403 because the empty directory still existed.
+I changed the route to check for the index file directly and repeated
+the test. The missing page returned 404. A second Turkish URL returned
+200 with an English document. Checking the language tag caught that error.
+
+## Restoring the known image
+
+The test started the original Docker image again without rebuilding it.
+It verified the revision, both translations, a stylesheet and the résumé
+downloads. This exercise tests a local recovery path. A live rollback
+also depends on routing, TLS and the release history on the server.

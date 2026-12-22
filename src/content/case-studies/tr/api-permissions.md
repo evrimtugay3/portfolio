@@ -43,6 +43,15 @@ kayıt numarasıyla ayırırdım. Sonraki sayfa, son kaydın zamanı ve numaras�
 kullanılarak açılır. Uzun bir listede kaldığınız yerden ilerlemek kolaylaşır.
 Bunun karşılığında istediğiniz sayfa numarasına doğrudan atlayamazsınız.
 
+## Yerel testte sayfa geçişi
+
+Portföy için SQLite’ta beş kurgusal başvuru oluşturdum. Üçünün gönderim
+zamanı aynıydı ve bunlardan biri başka bir vatandaşa aitti. İki sayfada
+kişinin kendi dört başvurusu birer kez göründü. Kurum içi notlar listeye
+girmedi. Ayrı bir sorguda inceleme notuna yalnızca dosyanın atandığı uzman
+erişebildi. Bu test erişim ve sıralama kurallarını sınadı. Büyük veri
+kümelerinde performansı ayrıca ölçmek gerekir.
+
 ## Geçişi nasıl sınardım?
 
 Kurgusal başvurularla eski ve yeni servislerin yanıtlarını karşılaştırırdım.

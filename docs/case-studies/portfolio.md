@@ -1,13 +1,16 @@
 # A healthy server, a missing translation
 
-**Engineering case study plan** · Partial local evidence · Unpublished
+**Engineering case study** · Local and CI evidence · Host recovery pending
 
 The [translation integration test](../../tests/integration/translations.test.ts)
 now demonstrates the missing-pair failure from B1 and a successful corrected
 build in an isolated copy. This test has no publishing step. The
 [React preview](../../src/components/ReleaseCheck.tsx) shows synthetic examples
-only. Server responses, release identity, promotion and recovery still need
-the separate rehearsal below.
+only. The [Docker test](../../scripts/test-nginx.mjs) exercises B2 and B3
+in a disposable copy. Both faults coexist while the health probe stays
+green. The test restores the original image and verifies its revision.
+The [release record](../decisions/0007-delivery.md) separates the observations
+from the remaining live checks in the plan below.
 
 Local articles for review
 

@@ -11,9 +11,10 @@ The owner chose Astro with React for focused interactivity in phase 03.
 Prioritize content, SEO and VPS operations. The owner selected the
 [B + C hybrid](docs/decisions/0003-visual-direction.md). Use B for the shared
 header, profile and illustrated cards, with C's numbered technical sections,
-flow diagrams and annotations in details. Phase 06 content is ready for local
-review. Read the [case evidence record](docs/decisions/0006-case-studies.md)
-before making changes to the stories. Phase 07 covers verification and optimization.
+flow diagrams and annotations in details. Read the
+[case evidence record](docs/decisions/0006-case-studies.md) before making
+changes to the stories. Phase 07 lab checks and phase 08 CI packaging are
+documented in the [release record](docs/decisions/0007-delivery.md).
 Read [the portfolio record](docs/decisions/0005-portfolio.md),
 [architecture](docs/architecture.md), [delivery](docs/delivery.md) and
 [the case study plan](docs/case-studies/portfolio.md) first.
@@ -37,6 +38,9 @@ content without review.
   `npm run verify` before committing. It checks formatting, lint, Astro types,
   unit tests, the translated-content build test, the static build and Playwright.
   The standalone `test:e2e` script needs an existing build and a free port 4327.
+  For delivery changes run `npm run release:pack` then `npm run test:nginx`
+  with Docker running. Start with a fresh staging path. CI produces a runtime
+  artifact on trusted main runs. Keep production access outside CI.
 - Follow EditorConfig and Prettier. Use PascalCase for component files,
   camelCase for TypeScript values and functions, and lowercase hyphenated URL
   segments. Keep imports of types explicit and testable logic in `src/lib/`.

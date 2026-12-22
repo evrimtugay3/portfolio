@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Phase 05 · Local implementation · Publication pending
+Phase 08 · Static site and verified release package
 
 The [selected design](decisions/0003-visual-direction.md) gives a recruiter
 a short path from the role to selected work and a résumé. An engineer can
@@ -97,8 +97,9 @@ an English `x-default` and a sitemap of localized sections and detail pages.
 Without an origin the sitemap contains no URLs and the head omits canonical
 and alternate links.
 
-The preview keeps `noindex,nofollow` and a site-wide crawler disallow rule
-in both configurations. Keep previews private. [Google explains](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+Previews default to `noindex,nofollow` and a site-wide crawler disallow rule.
+The build requires both a valid origin and `SITE_INDEXABLE=true` to opt in
+to indexing. Keep previews private. [Google explains](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 that a blocked crawler cannot read a page's indexing directive. Before
 publication, review the content, generated assets, hostname, crawler rules
 and [serving configuration](delivery.md) together.

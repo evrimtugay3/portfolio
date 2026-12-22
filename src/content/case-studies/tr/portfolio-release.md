@@ -40,11 +40,19 @@ de hazır olması gerekiyor. Bu koşul yayını geciktirebilir. Buna karşılık
 okurun dil değiştirdiğinde açacağı sayfanın adresi derleme sırasında
 oluşturulan dizinde yer alıyor.
 
-## Sunucuda sınanacaklar
+## Sağlık kontrolünden geçen hatalı sürüm
 
-Sıradaki prova ayrı bir Nginx ortamında yapılacak. Derleme çıktısının bir
-kopyasında Türkçe HTML dosyası eksik olacak. Diğerinde Türkçe adreste
-İngilizce içerik gösterilecek. Sağlık kontrolü ile doğrudan sayfa isteklerinin
-yanıtları karşılaştırılacak. Ardından önceki sürüme dönülüp sürüm kimliği ve
-iki sayfa kontrol edilecek. Bu sunucu yanıtları ve geri dönüş adımları henüz
-doğrulanmadı.
+Ayrı bir Nginx konteynerinde iki hatayı bilerek eklediğim bir kopyayı
+denedim. Sağlık kontrolü 200 döndü. Bir Türkçe sayfanın HTML dosyası
+eksikti. Boş klasör hâlâ durduğu için Nginx ilk denemede 403 döndürdü.
+Yönlendirmeyi doğrudan dizindeki HTML dosyasını kontrol edecek şekilde
+değiştirip deneyi tekrarladım. Eksik sayfa bu kez 404 döndürdü. İkinci
+Türkçe adreste ise 200 yanıtıyla İngilizce bir belge geldi. Bu hatayı
+sayfanın dil etiketini kontrol ederek yakaladım.
+
+## Çalışan sürüme dönüş
+
+Test, ilk Docker imajını yeniden derlemeden başlattı. Sürüm kimliğini,
+iki dildeki sayfaları, bir stil dosyasını ve özgeçmiş indirmelerini
+doğruladı. Bu deneyi yerel ortamda yaptım. Canlı sunucuda geri dönüş
+için ayrıca yönlendirme, TLS ve sunucudaki sürüm geçmişi de önemli.

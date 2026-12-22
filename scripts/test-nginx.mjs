@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { cpSync, copyFileSync, mkdtempDisposableSync, readFileSync } from 'node:fs'
+import { cpSync, copyFileSync, mkdtempDisposableSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { stdout } from 'node:process'
@@ -83,6 +83,20 @@ async function inspect(image, damaged) {
     assert.equal(redirect.headers.get('location'), '/en/')
     assert.equal(await report(turkish), 'tr')
     assert.equal(await report(other), 'tr')
+    // A different article in the right language would pass a language-only check.
+    let pages = 0
+    const site = join(root, 'site')
+    for (const file of readdirSync(site, { recursive: true, encoding: 'utf8' })) {
+      const relative = file.replaceAll('\\', '/')
+      if (!/^(en|tr)\/.*index\.html$/.test(relative)) continue
+      const path = '/' + relative.slice(0, -'index.html'.length)
+      const html = await read(path)
+      assert.ok(html === readFileSync(join(site, file), 'utf8'), 'Unexpected document at ' + path)
+      assert.equal(html.match(/<html[^>]* lang="([a-z]+)"/)?.[1], relative.split('/')[0], path)
+      pages++
+    }
+    assert.ok(pages > 0)
+    stdout.write(`Compared ${pages} localized responses to the staged HTML.\n`)
     for (const path of ['/missing/', '/_astro/missing.abcdefgh.js', '/.env', '/.git/config']) {
       const response = await get(path)
       assert.equal(response.status, 404, path)

@@ -23,7 +23,21 @@ data or unapproved performance figure belongs in a case.
 | [API permissions](../../src/content/case-studies/en/api-permissions.md) | Work on citizen portals, large datasets, permission checks, parameterized queries and tracing. | The applicant, assigned reviewer, field selection and cursor policy illustrate a proposed contract. Counts remain private. |
 | [Job ownership](../../src/content/case-studies/en/job-ownership.md) | Work with Coravel and PostgreSQL leases. A separate SQLite experiment exercises a conditional write. | The experiment models an ordering in one process. It cannot establish how a distributed scheduler behaves in production. |
 | [File intake](../../src/content/case-studies/en/file-intake.md) | Work on a shared file service, application permissions and format checks. | The receipt, sample file types and expected decisions are illustrative. No employer system was probed. |
-| [Portfolio release](../../src/content/case-studies/en/portfolio-release.md) | An isolated translation build test, browser checks and a React simulation. | The response examples are synthetic. Host recovery still needs the [planned rehearsal](../case-studies/portfolio.md). |
+| [Portfolio release](../../src/content/case-studies/en/portfolio-release.md) | An isolated translation build test, browser checks and an Nginx rehearsal in Docker. | The React simulation uses synthetic responses. The [container test](0007-delivery.md) covers local recovery only. |
+
+## Reproduce the payment and portal decisions
+
+Run `node --test tests/unit/decisions.test.ts` with the pinned Node version.
+The [tests](../../tests/unit/decisions.test.ts) use SQLite in memory. A
+partial unique index keeps the first payment open across a second click.
+A late response after confirmation changes zero rows. A separate bill can
+be retried after a definitive decline.
+
+The portal test inserts five applications. Three share a timestamp. The
+citizen sees four distinct records on two pages with no internal notes.
+Only the assigned reviewer can read the example note. This small fixture
+checks access and ordering. Provider behavior, concurrent writers and
+large-dataset performance require separate tests.
 
 ## Personal work
 

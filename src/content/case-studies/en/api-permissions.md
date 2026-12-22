@@ -43,6 +43,15 @@ The next page would start after that pair of values. This makes it easy
 to continue reading a long list, at the cost of giving up arbitrary jumps
 to numbered pages.
 
+## A page boundary in a local test
+
+I created five fictional applications in SQLite for this portfolio.
+Three had the same submission time and one belonged to another citizen.
+The two pages returned all four permitted records exactly once, without
+internal notes. A separate query returned the review note only to the
+assigned reviewer. This fixture checks the rules. Performance at scale
+needs its own measurement.
+
 ## How I would check the migration
 
 I would compare the old and new responses using fictional applications.

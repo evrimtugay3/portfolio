@@ -1,17 +1,17 @@
 # Development plan
 
-Last reviewed 2026-12-21 · **06 ready for editorial review · 07 verification next**
+Last reviewed 2026-12-22 · **07 lab checks complete · 08 package verified**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
 | 01 · Discovery | Complete | Review available evidence, rank projects, flag missing permissions and separate private notes from public history. |
 | 02 · Strategy and architecture | Framework accepted | The owner chose Astro with React. Bilingual routing, proposed delivery and the first engineering case are documented. |
 | 03 · Design | Complete | Owner selected Modern Professional with the technical detail of Architect’s Portfolio. |
-| 04 · Foundation | Complete locally | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. Remote CI has not run. |
+| 04 · Foundation | Complete | Static Astro with React and Tailwind, strict types, content validation, local checks and a verification workflow. |
 | 05 · Implementation | Complete locally | Bilingual routes, themes, navigation, article templates, SEO metadata, a bilingual 404 and printable résumés are available for review. |
 | 06 · Content | Drafts complete locally | English and Turkish cases, diagrams, personal work, experience and downloads are ready for owner review. Publication permissions remain open. |
-| 07 · Verification | Planned | Test a production build, interactions, links, metadata, accessibility, responsive behavior and performance. |
-| 08 · Deployment | Planned | Inspect infrastructure, rehearse delivery and rollback outside production, then obtain approval for each live change. |
+| 07 · Verification | Lab checks complete | Desktop and mobile browser tests, automated accessibility checks and local performance samples recorded. Manual accessibility review remains open. |
+| 08 · Deployment | Package verified | Infrastructure inspected. CI packaging and Docker recovery tested. Live changes require separate approval and verification. |
 | 09 · Review | Planned | Review from recruiting, architecture and accessibility perspectives and record follow-up work. |
 
 ## Phase 02 outcomes
@@ -104,21 +104,22 @@ Production accessibility, content and browser tests remain in phase 07.
   locally for owner review. Private project interfaces, account data,
   production measurements and employer diagrams are excluded.
 
-## Phase 07 entry point
+## Phase 07 and 08 evidence
 
-Run cross-browser, accessibility and performance checks on the static
-output. Review the language switcher, diagram reading order, case tables,
-PDFs and the example SQL disclosure. Keep live changes outside this work.
-Before release, confirm the real payment response policy, permissions
-example, professional attribution and publication rights with the owner.
+The [release record](docs/decisions/0007-delivery.md) covers four browser
+profiles, automated accessibility checks, Lighthouse measurements, two
+deliberate HTTP faults and recovery in Docker. The private GitHub workflow
+produced a verified runtime archive. The publisher accepted the package
+format locally. The payment and portal examples now include [executable
+fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
 
 ## Open decisions
 
 1. Verify the employment timeline, headline, project ownership and public
    evidence permissions before finalizing the copy.
 2. Review imagery, licensing and résumé fields before including public assets.
-3. Confirm how the existing homepage will coexist with the portfolio. Recheck
-   the actual publisher limits and live ingress before choosing a hostname.
+3. Preserve the current homepage. Approve the proposed subdomain, DNS,
+   production change and publication separately from repository visibility.
 
 ## Learning outcomes and release evidence
 
@@ -132,5 +133,5 @@ example, professional attribution and publication rights with the owner.
 | Docker, Nginx and Linux | Rehearse static serving, cache headers, deep links, logs and recovery in isolation. Preserve the existing ingress and other workloads. |
 | GitHub Actions and delivery | Check pull requests, build an identifiable artifact, approve deployment, check health and demonstrate rollback to the previous artifact. |
 
-The local application and verification workflow are ready. Publishing,
-production access, Docker packaging and release automation remain separate work.
+Before the first live release, follow the [operator handoff](docs/delivery.md#operator-handoff)
+and record the actual serving and recovery results.

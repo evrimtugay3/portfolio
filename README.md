@@ -5,7 +5,7 @@ enterprise integrations, reliable payment flows and legacy modernization.
 
 ![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
 
-**Phase 06 · Local preview.** Astro generates 16 pages in each language
+**Delivery status · Verified in GitHub Actions.** Astro generates 16 pages in each language
 from typed profile data and Markdown. Three personal projects explore
 offline synchronization, PDF generation and safe deletion. The engineering
 collection connects four professional challenges with an experiment on
@@ -23,7 +23,8 @@ releasing this portfolio.
 
 The professional examples use fictional data. The [evidence record](docs/decisions/0006-case-studies.md)
 separates reported work, local experiments and proposed checks. To reproduce
-the late-write example, run `node --test tests/unit/ownership.test.ts`.
+the payment and citizen portal examples, run `node --test tests/unit/decisions.test.ts`.
+For the late-write example, run `node --test tests/unit/ownership.test.ts`.
 The same [SQL statement](src/examples/save-availability.sql) appears in
 both language versions and runs against an in-memory test database.
 
@@ -65,7 +66,7 @@ npm run verify
 | `npm run format` | Format application code, configuration, workflows and Markdown entries. |
 | `npm run lint` | Run ESLint, including Astro templates and React Hooks. |
 | `npm run typecheck` | Check strict TypeScript and Astro templates. |
-| `npm test` | Exercise translation pairing, duplicate routes, URL generation, simulated responses and the SQLite write condition. |
+| `npm test` | Exercise translation pairing, duplicate routes, URL generation, simulated responses and the SQLite examples. |
 | `npm run test:content` | Build an isolated copy with a missing translation, then repair it and rebuild. |
 | `npm run check` | Check formatting without writing, lint, type-check and run unit and integration tests. |
 | `npm run build` | Write static HTML and assets under `dist/`. |
@@ -73,9 +74,29 @@ npm run verify
 | `npm run preview` | Serve the latest build locally. |
 | `npm run test:e2e` | Start a separate preview on port 4327 and test the existing build in Chromium. |
 | `npm run verify` | Run checks, build and run browser tests in order. |
+| `npm run release:pack` | Stage the verified build and Nginx inputs under `artifacts/portfolio/`. |
+| `npm run test:nginx` | Use Docker to check the original image, catch two faulty pages and restart the retained image. |
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) runs verification
-on pull requests and pushes to `main`. It does not publish the site.
+### Rehearse the release
+
+Start with a clean checkout, a running Docker engine with Compose and a
+successful `npm run verify`. Run these commands against that same revision.
+
+```sh
+npm run release:pack
+npm run test:nginx
+```
+
+The packer refuses to overwrite an earlier staging directory. Move it aside
+before repeating the exercise. The test uses temporary loopback ports. A
+passing health probe masks a missing page and a wrong-language response.
+The [release record](docs/decisions/0007-delivery.md) explains how the
+test detects each fault.
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests,
+pushes to `main` and manual runs. Successful trusted runs on `main` retain
+the runtime archive and checksum for 14 days. An operator reviews the
+verified package before production deployment. CI has no server credentials.
 
 ## Repository map
 
@@ -90,6 +111,7 @@ on pull requests and pushes to `main`. It does not publish the site.
 | [public](public) | Favicon, social images and bilingual PDF exports copied into every build. |
 | [src/styles](src/styles) | Tailwind theme, typography, color preferences and keyboard focus. |
 | [tests](tests) | Node unit tests, the isolated build exercise and Playwright journeys. |
+| [deploy](deploy) | Runtime Dockerfile, private-network Compose service and Nginx configuration. |
 | [docs](docs) | Architecture decisions, case study protocol and delivery constraints. |
 
 ## Content lifecycle
@@ -109,14 +131,17 @@ Run `npm run assets`, review the two PDFs and both PNG files, then run
 
 ### Optional build settings
 
-Both settings default to empty. Pass them in the build process environment.
+Pass these optional settings in the process environment for both the build
+and packaging steps. [Example values](.env.example) document the defaults.
 
 | Variable | When supplied |
 | --- | --- |
 | `SITE_ORIGIN` | A bare HTTPS origin enables canonical links, language alternates and sitemap entries. Use `https://portfolio.example` in an isolated test. |
+| `SITE_INDEXABLE` | Only `true` enables indexing. This requires a valid `SITE_ORIGIN`. Defaults to `false`. |
 | `PORTFOLIO_PUBLIC_EMAIL` | Adds a public email address, mail link and optional clipboard control on both contact pages. Use only an address approved for publication. |
 
-The preview requests no indexing even when an origin is configured.
+An origin alone leaves indexing disabled. The workflow reads only
+`SITE_ORIGIN` and `SITE_INDEXABLE` from Actions variables on `main`.
 The build includes all files in `public/`. Keep unreviewed personal
 documents and operational data outside that directory.
 
@@ -137,7 +162,7 @@ documents and operational data outside that directory.
 - [Architecture and editorial strategy](docs/architecture.md) maps the two reader journeys to bilingual content.
 - [Framework comparison](docs/decisions/0002-rendering.md) evaluates Astro, Next.js export and Next.js with Node.
 - [Visual direction](docs/decisions/0003-visual-direction.md) explains the chosen hybrid and links to the three alternatives.
-- [Delivery and recovery](docs/delivery.md) defines the proposed artifact, approval and rollback boundaries.
+- [Delivery and recovery](docs/delivery.md) explains package verification, approval and rollback.
 - [Engineering case study](docs/case-studies/portfolio.md) describes the controlled failure and measurement plan.
 - [Development plan](DEVELOPMENT_PLAN.md) tracks the next decision and release criteria.
 - [Discovery boundaries](docs/decisions/0001-discovery.md) explains evidence and publication rules.

@@ -42,7 +42,15 @@ status checks. If the outcome remained unclear, I would keep the payment
 pending and flag it for reconciliation. The customer has to wait for an
 answer, but can leave the page and check back without paying again.
 
-## How I would test it
+## A repeat click in a local test
+
+I modeled a single bill in an in-memory SQLite database for this portfolio.
+A unique index allowed one pending or paid attempt per bill. With the first
+reply missing, a second click produced no additional dispatch in the model.
+After a status inquiry confirmed the payment, a late confirmation changed
+zero rows. A separate bill could be retried after a final decline.
+
+## What I would test with a provider
 
 I would have a test provider record a charge and withhold its reply. Then
 I would submit the same payment again, return a successful inquiry and

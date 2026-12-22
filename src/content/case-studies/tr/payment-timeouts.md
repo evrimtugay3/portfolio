@@ -45,7 +45,15 @@ sorgudan sonra sonuç hâlâ belirsizse işlemi beklemede tutar ve mutabakat
 için işaretlerdim. Kullanıcı biraz bekler ama yeniden ödeme yapıp
 yapmayacağına karar vermek zorunda kalmadan sayfadan ayrılabilir.
 
-## Nasıl sınardım?
+## Yerel testte ikinci tıklama
+
+Portföy için bellekte çalışan küçük bir SQLite örneği hazırladım. Benzersiz
+indeks, aynı borç için bekleyen veya onaylanan tek bir ödeme girişimine
+izin verdi. İlk yanıt kaybolduğunda ikinci tıklama modelde yeni bir gönderim
+oluşturmadı. Sorguyla ödeme onaylandıktan sonra gecikmiş yanıt hiçbir
+satırı değiştirmedi. Ayrı bir borçta kesin ret sonrası yeni deneme yapılabildi.
+
+## Sağlayıcıyla nasıl sınardım?
 
 Test ortamındaki sağlayıcının tahsilatı kaydedip yanıtı bekletmesini
 sağlardım. Aynı ödeme isteğini tekrar gönderir, durum sorgusuna onay
