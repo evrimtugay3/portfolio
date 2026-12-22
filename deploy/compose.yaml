@@ -1,0 +1,26 @@
+name: portfolio
+services:
+  portfolio-web:
+    build: .
+    init: true
+    restart: unless-stopped
+    user: '101:101'
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 64m
+    cpus: 0.50
+    pids_limit: 64
+    networks: [edge]
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/healthz']
+      interval: 20s
+      timeout: 3s
+      start_period: 4s
+      retries: 3
+networks:
+  edge:
+    external: true
+    name: edge-portfolio

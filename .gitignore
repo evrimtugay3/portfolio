@@ -12,6 +12,7 @@
 /node_modules/
 /.astro/
 /dist/
+/artifacts/
 /.vite/
 *.tsbuildinfo
 *.log

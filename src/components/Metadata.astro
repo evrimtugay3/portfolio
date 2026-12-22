@@ -3,6 +3,7 @@ import { profile, profileLinks, profileName } from '../data/profile'
 import type { Locale } from '../lib/content'
 import { pagePath } from '../lib/routes'
 import { pageUrls } from '../lib/seo'
+import { isIndexable } from '../lib/publication'
 
 interface Props {
   locale: Locale
@@ -50,7 +51,7 @@ const jsonLd = JSON.stringify(structuredData).replaceAll('<', '\\u003c')
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="noindex,nofollow" />
+<meta name="robots" content={!is404 && isIndexable(site) ? 'index,follow' : 'noindex,nofollow'} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {urls && (
   <>

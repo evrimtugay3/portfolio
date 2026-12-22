@@ -2,6 +2,7 @@ node_modules/
 .local/
 .astro/
 dist/
+artifacts/
 coverage/
 playwright-report/
 test-results/

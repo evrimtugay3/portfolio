@@ -10,6 +10,7 @@ export default defineConfig(
     '.local/**',
     '.astro/**',
     'dist/**',
+    'artifacts/**',
     'coverage/**',
     'playwright-report/**',
     'test-results/**',

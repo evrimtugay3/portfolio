@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,5 +33,31 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+        env:
+          SITE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.SITE_ORIGIN || '' }}
+          SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && vars.SITE_INDEXABLE || 'false' }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Stage the tested output
+        run: npm run release:pack
+        env:
+          SITE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.SITE_ORIGIN || '' }}
+          SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && vars.SITE_INDEXABLE || 'false' }}
+      - name: Rehearse release rejection and recovery in Docker
+        run: npm run test:nginx
+      - name: Archive the verified runtime
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: artifacts
+        run: |
+          tar czf portfolio.tar.gz portfolio
+          sha256sum portfolio.tar.gz | tee portfolio.tar.gz.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: portfolio-${{ github.sha }}
+          path: |
+            artifacts/portfolio.tar.gz
+            artifacts/portfolio.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

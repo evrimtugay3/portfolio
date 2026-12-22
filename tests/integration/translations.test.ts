@@ -45,6 +45,7 @@ Fixture.
         ...process.env,
         ASTRO_TELEMETRY_DISABLED: '1',
         SITE_ORIGIN: 'https://portfolio.example',
+        SITE_INDEXABLE: 'false',
         PORTFOLIO_PUBLIC_EMAIL: '',
       },
     })
