@@ -3,59 +3,61 @@ caseId: api-permissions
 locale: tr
 slug: api-yetkileri
 status: published
-order: 2
-title: Tek uç nokta, farklı yetkiler
+order: 3
+title: Eski API istemcisi çalışmaya devam eder mi?
 category: API modernizasyonu
-summary: Vatandaş kendi başvurusunun durumunu görmek istiyor. Kayıt sayısı arttıkça ortak bir REST servisi hangi kayıtları ve alanları döndüreceğini nasıl belirlemeli?
+summary: Bir kütüphane kataloğunda API yanıtındaki küçük bir değişiklik, yılı yanlış yazan okurun “Kitap bulunamadı” mesajıyla karşılaşmasına yol açabilir.
 tech: [.NET, REST, API Gateway, SQL]
 ---
 
-## Bu başvuruyu kim görebilir?
+## Yenilediğim entegrasyonlar
 
-Bir vatandaşın ruhsat başvurusunu takip ettiğini düşünelim. Başvurusunun
-hangi aşamada olduğunu öğrenmek istiyor. Dosyayı incelemekle görevli
-uzmanın ise ek belgelere de ihtiyacı var. İki istekte başvuru numarası
-aynı olabilir. Servis, o kayıt üzerinde kimin hangi işlemi yapabileceğini
-ayrıca belirlemeli.
+Eski entegrasyon servislerini bir araya getiren, parametre alan ve yetki
+denetimi yapan REST uç noktaları tasarlayıp geliştirdim. Vatandaş
+portallarında parametreli SQL sorguları, API ağ geçidi entegrasyonu,
+denetim kayıtları ve istekleri servisler arasında takip etmeye yarayan
+izleme kimlikleri üzerinde de çalıştım.
 
-## Benim katkım
+## Boş liste ne anlama geliyor?
 
-Vatandaş portalları geliştiriyor, büyük veri kümeleriyle çalışıyorum. Eski entegrasyon servislerini parametre alan ve yetki denetimi
-yapan REST uç noktalarında birleştirdim. API ağ geçidi entegrasyonu,
-parametreli sorgular, denetim kayıtları ve istekleri servisler arasında
-takip etmeyi sağlayan izleme kimlikleri üzerinde de çalıştım.
+Kurgusal bir kütüphane kataloğunda eski istemci kitap listesini dizi
+olarak bekliyor. Yayın yılı olarak 1984 girildiğinde tek kitap bulunuyor.
+1985 de geçerli bir yıl ama katalogda o yıl yayımlanmış kitap yok. Servis
+HTTP 200 ile boş bir dizi (`[]`) döndürüyor. Ekranda “Kitap bulunamadı”
+yazıyor. Yeni API aynı diziyi `{"items":[]}` biçiminde döndürürse durum
+kodu değişmese bile eski istemci listeyi okuyamıyor.
 
-## Erişimi nasıl sınırlandırırdım?
+## Okur yılı yanlış yazarsa
 
-Bu örnekte oturum açan kişinin talep ettiği işlem için yetkisini kontrol
-eder, veritabanı sorgusunu erişebildiği kayıtlarla sınırlandırırdım.
-Vatandaş kendi başvurusunun durumunu görebilir. Uzman ise kendisine
-atanan dosyada inceleme için gereken alanlara erişebilir. Her işlem için
-yanıta girecek alanları önceden seçerdim. Böylece dosyaya bir kurum içi
-not eklendiğinde vatandaşın gördüğü bilgiler değişmez.
+Okur yıl alanına `19x4` yazıyor. Mevcut sözleşmeye göre servis HTTP 400
+döndürüyor ve ekranda “Yılı dört rakamla girin” yazıyor. Bu durumda
+HTTP 200 ile boş dizi döndürmek, okura aradığı yılda yayımlanmış bir
+kitap olmadığı izlenimini verir. Okur, tek bir karakteri düzelterek
+bulabileceği kitabı aramaktan vazgeçebilir.
 
-## Uzun başvuru listeleri
+## Geçişi nasıl planlardım?
 
-Başvuru geçmişinin her sayfasında kayıtları aynı vatandaşa göre süzer,
-yalnızca özet alanlarını getirir ve sayfa boyutuna üst sınır koyardım.
-Başvuruları gönderim zamanına göre sıralar, aynı anda gelenleri benzersiz
-kayıt numarasıyla ayırırdım. Sonraki sayfa, son kaydın zamanı ve numarası
-kullanılarak açılır. Uzun bir listede kaldığınız yerden ilerlemek kolaylaşır.
-Bunun karşılığında istediğiniz sayfa numarasına doğrudan atlayamazsınız.
+İstemci ve servis farklı tarihlerde güncelleniyorsa eski uç noktaya
+geçici bir uyarlayıcı eklerdim. Uyarlayıcı, `items` alanındaki listeyi
+çıkarıp doğrudan döndürür, doğrulama hatalarını olduğu gibi iletirdi.
+Son istemci de yeni sürüme geçtiğinde uyarlayıcıyı kaldırırdım. İki
+tarafı birlikte güncellemek ve gerekirse birlikte geri almak mümkünse
+tek seferde geçiş yapardım. Böylece ekibin iki farklı yanıt biçimini
+desteklemesi gerekmezdi.
 
-## Yerel testte sayfa geçişi
+## Örnek istemcide ne değişti?
 
-Portföy için SQLite’ta beş kurgusal başvuru oluşturdum. Üçünün gönderim
-zamanı aynıydı ve bunlardan biri başka bir vatandaşa aitti. İki sayfada
-kişinin kendi dört başvurusu birer kez göründü. Kurum içi notlar listeye
-girmedi. Ayrı bir sorguda inceleme notuna yalnızca dosyanın atandığı uzman
-erişebildi. Bu test erişim ve sıralama kurallarını sınadı. Büyük veri
-kümelerinde performansı ayrıca ölçmek gerekir.
+Üç aramayı bu portföy için hazırladığım yerel bir TypeScript testinde
+modelledim. Örnek istemci, HTTP 200 dönmesine rağmen yeni yanıt biçimini
+okuyamadı. Uyarlayıcıyı ekleyince 1984 için kitabın adını, 1985 için
+boş sonuç mesajını, `19x4` içinse yılı düzeltme uyarısını aldı.
+Geçişten önce aynı adımları gerçek istemcide de denerdim.
 
-## Geçişi nasıl sınardım?
+## Yetki ve sayfalama için ayrı bir test
 
-Kurgusal başvurularla eski ve yeni servislerin yanıtlarını karşılaştırırdım.
-Başkasının kaydına erişimin reddedildiğini, kurum içi notların yanıta
-girmediğini ve aynı anda yapılan başvuruların sayfa geçişinde kaybolmadığını
-kontrol ederdim. Bir fark görürsem vatandaşın bilgilerini kopyalamadan
-isteğin izleme kimliğiyle denetim kaydındaki yetki kararına ulaşırdım.
+Bağlantısını paylaştığım SQLite testinde bir vatandaş portalı için beş
+kurgusal başvuru oluşturdum. Sorgu, her sayfada kayıtları oturum açan kişiye
+göre süzüyor. Gönderim zamanı aynı olanları kayıt numarasıyla sıralıyor.
+İki sayfada kişinin dört başvurusu birer kez görünüyor. Kurum içi notlar
+listeye girmiyor. Vatandaş başkasının başvuru durumunu göremiyor. İnceleme
+notunu yalnızca dosyanın atandığı uzman okuyabiliyor.

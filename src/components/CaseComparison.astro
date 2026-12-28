@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../lib/content'
+import { applicationPage, compareRows, printed, register } from '../examples/portal-and-report'
+
+interface Props {
+  id: 'portal-modernization' | 'report-generation'
+  locale: Locale
+}
+const { id, locale } = Astro.props
+const en = locale === 'en'
+const applications = (filter: 'all' | 'review', page: 1 | 2) =>
+  applicationPage(filter, page)
+    .map((number) => '#' + number)
+    .join(' · ') || (en ? 'No results' : 'Sonuç yok')
+const sessions = (rows: typeof register) =>
+  rows.map(({ id, count }) => `${id} (${count})`).join(' · ')
+const { missing, extra } = compareRows(register, printed)
+const total = register.reduce((sum, row) => sum + row.count, 0)
+const portal = id === 'portal-modernization'
+const comparison = portal
+  ? {
+      title: en
+        ? 'Which records reappear on page one?'
+        : 'İlk sayfaya dönünce hangi kayıtlar geliyor?',
+      samples: [
+        [en ? 'All · page 2' : 'Tümü · 2. sayfa', applications('all', 2)],
+        [en ? 'In review · page 2' : 'İncelemede · 2. sayfa', applications('review', 2)],
+        [en ? 'In review · page 1' : 'İncelemede · 1. sayfa', applications('review', 1)],
+      ],
+      result: en
+        ? 'The two matches were on different pages before filtering. Together they fit on the first page.'
+        : 'Aranan iki kayıt filtreden önce farklı sayfalardaydı. Filtre uygulandığında ikisi de ilk sayfaya sığıyor.',
+    }
+  : {
+      title: en ? 'Which session is missing?' : 'Hangi oturum eksik?',
+      samples: [
+        [en ? 'Register' : 'Katılım listesi', sessions(register)],
+        [en ? 'Report' : 'Rapor', sessions(printed)],
+      ],
+      result: en
+        ? `The report omits ${sessions(missing)} and repeats ${sessions(extra)}. Both lists still add up to ${total}.`
+        : `Raporda ${sessions(missing)} eksik, ${sessions(extra)} ise iki kez yer alıyor. İki listede de toplam ${total}.`,
+    }
+---
+
+<details class="mt-6 rounded-2xl border border-rule bg-canvas px-5">
+  <summary class="cursor-pointer py-4 font-semibold text-accent">{comparison.title}</summary>
+  <dl
+    class:list={[
+      'grid gap-4 border-t border-rule py-5',
+      portal ? 'md:grid-cols-3' : 'md:grid-cols-2',
+    ]}
+  >
+    {comparison.samples.map(([label, values]) => (
+      <div>
+        <dt class="text-sm text-muted">{label}</dt>
+        <dd class="mt-1 font-mono font-medium text-technical">{values}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mb-5 max-w-[70ch] leading-relaxed">{comparison.result}</p>
+</details>

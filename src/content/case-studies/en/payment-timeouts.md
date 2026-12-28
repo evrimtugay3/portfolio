@@ -3,56 +3,64 @@ caseId: payment-timeouts
 locale: en
 slug: payment-timeouts
 status: published
-order: 1
+order: 2
 title: Did the payment go through?
 category: Payment integration
-summary: A customer presses Pay and gets no confirmation. Should the application offer another attempt or check the first one?
+summary: A customer clicks Pay and the request times out. How can the service check the first payment without risking a second charge?
 tech: [ASP.NET Core, PostgreSQL, REST, SOAP]
 ---
 
-## The reply never arrives
+## The service I built
 
-A customer pays a bill. The request times out. The provider might never
-have seen it, or it might have collected the money and lost the reply.
-The screen looks the same in both cases. A second payment could charge the
-customer twice.
+I designed and built a .NET 9 service for billing, payments, status inquiries
+and cancellations. It connected systems over REST and SOAP. I worked on
+transaction tracking and idempotency to reduce the risk of charging a customer
+twice when the same request arrived again.
 
-## My contribution
+## A missing reply
 
-I built a .NET 9 service for billing, payment, transaction inquiries and
-cancellations. I worked on tracking payments and handling repeat requests
-across REST and SOAP integrations. The difficult part was deciding how to
-respond while a provider’s answer was still uncertain.
+Imagine a customer paying a bill. The request times out. The provider may
+never have received it, or it may have collected the money and lost the
+reply. In this example I would show “Checking payment” and use the original
+reference to ask the provider for the transaction status. A confirmation
+would take the customer to the receipt.
 
-## My proposed rule for retries
+## What happens on a second click?
 
-Two bills can have the same amount. I would identify each bill separately
-and allow only one pending payment per bill. Before contacting the provider,
-I would reserve that attempt and store its reference in a single database
-transaction. A second click would return the pending status. I would only
-retry the provider call if its contract supports idempotent retries, using
-the original key within the documented retry window.
+Two bills can have the same amount, so I would track each bill by ID.
+Before contacting the provider, I would reserve one payment attempt per
+bill and save its reference in a single database transaction. Another
+click would return the status of that attempt. I would limit the number
+of status checks and flag unresolved payments for reconciliation while
+keeping them pending.
 
-## What the customer sees
+## When to retry
 
-After a timeout I would show “Checking payment” and query the provider
-using the original reference. A confirmed payment leads to the receipt.
-A final decline may allow a fresh attempt. I would limit the number of
-status checks. If the outcome remained unclear, I would keep the payment
-pending and flag it for reconciliation. The customer has to wait for an
-answer, but can leave the page and check back without paying again.
+I would resend the original request only if the provider guarantees
+idempotency, using the same key within the agreed time window. A fresh
+attempt gets a new reference and could trigger another charge. I would
+offer that option after a definitive decline if the bill was still payable.
 
-## A repeat click in a local test
+## If the customer asks to cancel
 
-I modeled a single bill in an in-memory SQLite database for this portfolio.
-A unique index allowed one pending or paid attempt per bill. With the first
-reply missing, a second click produced no additional dispatch in the model.
-After a status inquiry confirmed the payment, a late confirmation changed
-zero rows. A separate bill could be retried after a final decline.
+Suppose the inquiry confirms payment and the customer wants to cancel.
+If the provider allows cancellation, I would link the request to the
+confirmed payment and track its outcome separately. If that request
+also timed out, I would keep the cancellation pending until the provider
+confirmed its outcome.
 
-## What I would test with a provider
+## A repeat click in SQLite
 
-I would have a test provider record a charge and withhold its reply. Then
-I would submit the same payment again, return a successful inquiry and
-deliver the original reply late. The provider should have recorded a
-single charge. Reopening the bill should show the original receipt.
+For this portfolio I modeled the sequence in memory. A unique index
+allowed one pending or paid attempt per bill. The model recorded a single
+outgoing request across two clicks. After an inquiry confirmed payment,
+a late confirmation changed zero rows. On a separate bill, a final decline
+allowed a fresh attempt.
+
+## What I would check with a provider
+
+In a test environment I would have the provider record the charge and
+delay its reply. I would click Pay again, confirm the charge by inquiry,
+then release the delayed reply. I would check for a single charge in
+the provider’s records and the same receipt when the customer reopened
+the bill.

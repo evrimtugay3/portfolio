@@ -9,6 +9,12 @@ const source = `${repository}/blob/${firstRelease}/`
 type Reference = { href: string } & Record<Locale, string>
 type Work = CaseId | 'portfolio-release' | 'inkstone'
 
+const historyTest: Reference = {
+  en: 'Access and pagination test',
+  tr: 'Yetki ve sayfalama testi',
+  href: source + 'tests/unit/decisions.test.ts#L41',
+}
+
 // Pin the examples to the reviewed code. A private project has no implicit public URL.
 export const evidence: Partial<Record<Work, Reference[]>> = {
   'payment-timeouts': [
@@ -18,13 +24,8 @@ export const evidence: Partial<Record<Work, Reference[]>> = {
       href: source + 'tests/unit/decisions.test.ts#L7',
     },
   ],
-  'api-permissions': [
-    {
-      en: 'Access and pagination test',
-      tr: 'Yetki ve sayfalama testi',
-      href: source + 'tests/unit/decisions.test.ts#L41',
-    },
-  ],
+  'portal-modernization': [historyTest],
+  'api-permissions': [historyTest],
   'job-ownership': [
     {
       en: 'Ownership test',

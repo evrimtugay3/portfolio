@@ -3,7 +3,7 @@ caseId: file-intake
 locale: en
 slug: file-intake
 status: published
-order: 4
+order: 6
 title: When a file’s name and contents disagree
 category: File management
 summary: A shared upload service needs to check what arrived and whether the calling application may store it. A mislabeled document illustrates both decisions.

@@ -3,7 +3,7 @@ caseId: portfolio-release
 locale: en
 slug: portfolio-release
 status: published
-order: 5
+order: 7
 title: What can a health check miss?
 category: Release engineering
 summary: This portfolio tests English and Turkish pages together. Try a missing file and a successful response that delivers the wrong language.

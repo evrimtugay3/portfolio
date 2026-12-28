@@ -52,6 +52,22 @@ const { id } = Astro.props
       <path d="m204 93 13 14 25-30" stroke="#00463f" stroke-width="6" />
     </>
   )}
+  {id === 'portal-modernization' && (
+    <>
+      <rect x="57" y="40" width="180" height="116" rx="14" class="deep" />
+      <rect x="57" y="34" width="180" height="116" rx="14" class="blue" />
+      <path d="M58 61h178" stroke="#afccff" />
+      <path d="M75 48h.1m11 0h.1m11 0h.1" stroke="#d5e2ff" stroke-width="6" />
+      <rect x="70" y="93" width="144" height="24" rx="6" fill="#d5e2ff" stroke="none" />
+      <path d="M84 80h.1M84 130h.1" stroke="white" stroke-width="8" />
+      <path d="M100 80h59m-59 50h40" stroke="white" stroke-width="5" />
+      <path d="m79 105 4 4 7-8m10 4h48" stroke="#132b85" stroke-width="4" />
+      <g transform="rotate(8 217 125)">
+        <path class="mint" d="M182 87h70q7 0 7 7v9l-31 33v23l-22 11v-34l-31-33v-9q0-7 7-7Z" />
+        <path d="M176 103h82" stroke="#00463f" stroke-width="4" />
+      </g>
+    </>
+  )}
   {id === 'job-ownership' && (
     <>
       <rect x="71" y="44" width="157" height="114" rx="16" class="deep" />
@@ -81,6 +97,33 @@ const { id } = Astro.props
       <path d="m222 136 25 23" stroke="#04564b" stroke-width="12" />
       <circle cx="200" cy="114" r="33" class="mint" />
       <path d="m189 103 22 22m0-22-22 22" stroke="#00463f" stroke-width="5" />
+    </>
+  )}
+  {id === 'report-generation' && (
+    <>
+      <rect
+        x="108"
+        y="30"
+        width="111"
+        height="132"
+        rx="9"
+        class="deep"
+        transform="rotate(10 164 96)"
+      />
+      <g transform="rotate(-7 139 94)">
+        <rect x="83" y="28" width="112" height="132" rx="9" class="blue" />
+        <path d="M102 48h45" stroke="white" stroke-width="6" />
+        <path d="M102 123h60m-60 15h39" stroke="#d5e2ff" stroke-width="4" />
+        <g fill="#d5e2ff" stroke="none">
+          <rect x="102" y="85" width="13" height="20" rx="3" />
+          <rect x="122" y="66" width="13" height="39" rx="3" />
+          <rect x="142" y="77" width="13" height="28" rx="3" />
+          <rect x="162" y="58" width="13" height="47" rx="3" fill="white" />
+        </g>
+      </g>
+      <circle cx="214" cy="125" r="38" class="deep" />
+      <circle cx="214" cy="121" r="38" class="mint" />
+      <path d="m196 121 12 13 24-27" stroke="#00463f" stroke-width="6" />
     </>
   )}
 </svg>

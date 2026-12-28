@@ -33,6 +33,38 @@ export const studyLabels = {
 } satisfies Record<Locale, Record<string, string>>
 
 const scenarios = {
+  'portal-modernization': {
+    en: {
+      steps: [
+        'Open page two of the history',
+        'Filter by “In review”',
+        'Restart at the first match',
+      ],
+      labels: ['Action', 'Page requested', 'Visible applications'],
+      rows: [
+        ['Browse all four records', '2 of 2', 'Two older applications.'],
+        ['Filter, keep the page', '2 of 1', 'An empty list despite two matches.'],
+        ['Filter, reset the page', '1 of 1', 'Both applications in review.'],
+      ],
+      takeaway:
+        'Changing the filter starts a new search. Returning from a detail view should restore the search you left.',
+    },
+    tr: {
+      steps: [
+        'Başvuruların ikinci sayfasını aç',
+        '“İncelemede” filtresini seç',
+        'İlk eşleşmeden başla',
+      ],
+      labels: ['İşlem', 'İstenen sayfa', 'Görünen başvurular'],
+      rows: [
+        ['Dört kaydın tümüne bak', '2 / 2', 'Daha önce gönderilmiş iki başvuru.'],
+        ['Filtrele, aynı sayfada kal', '2 / 1', 'İki eşleşme var ama liste boş.'],
+        ['Filtrele, ilk sayfaya dön', '1 / 1', 'İncelemedeki iki başvuru da görünüyor.'],
+      ],
+      takeaway:
+        'Filtre değişince yeni bir arama başlar. Ayrıntıdan listeye dönünce ise kişi aramaya kaldığı yerden devam edebilmeli.',
+    },
+  },
   'payment-timeouts': {
     en: {
       steps: [
@@ -76,45 +108,77 @@ const scenarios = {
   'api-permissions': {
     en: {
       steps: [
-        'Check permission for the operation',
-        'Limit the query to permitted records',
-        'Return only the allowed fields',
+        'Send the same search to both APIs',
+        'Compare status and response shape',
+        'Check what the old client displays',
       ],
-      labels: ['Caller', 'Request', 'Expected response'],
+      labels: ['Year entered', 'Expected response', 'What the reader sees'],
       rows: [
-        ['Citizen', 'Status of own application', 'Return the current status.'],
-        [
-          'Same citizen',
-          'Status of another person’s application',
-          'Deny access without disclosing any details.',
-        ],
-        [
-          'Assigned reviewer',
-          'Review an assigned case',
-          'Return only the fields required for review.',
-        ],
+        ['1984', '200 · Array with one book', 'One matching title.'],
+        ['1985', '200 · Empty array', 'No books found.'],
+        ['19x4', '400 · Invalid year', 'Enter a four-digit year.'],
       ],
       takeaway:
-        'The first two requests ask for the same operation. Changing the application number changes which record the service must authorize.',
+        'A successful status alone cannot tell us whether the client can still read a list. A validation error should give the reader a way to fix the search.',
     },
     tr: {
       steps: [
-        'İşlem yetkisini denetle',
-        'Sorguyu izin verilen kayıtlarla sınırla',
-        'Yalnızca izin verilen alanları döndür',
+        'Aynı aramayı iki API’de yap',
+        'Durum kodunu ve yanıt biçimini karşılaştır',
+        'Eski istemcide görünen sonucu kontrol et',
       ],
-      labels: ['İsteyen', 'Talep', 'Beklenen yanıt'],
+      labels: ['Girilen yıl', 'Beklenen yanıt', 'Okurun gördüğü'],
       rows: [
-        ['Vatandaş', 'Kendi başvurusunun durumu', 'Güncel durumu döndür.'],
-        ['Aynı vatandaş', 'Başka birinin başvuru durumu', 'Bilgi paylaşmadan erişimi reddet.'],
-        [
-          'Görevli uzman',
-          'Atandığı dosyayı inceleme',
-          'Yalnızca inceleme için gereken alanları döndür.',
-        ],
+        ['1984', '200 · Tek kitaplık dizi', 'Aramayla eşleşen bir kitap.'],
+        ['1985', '200 · Boş dizi', 'Kitap bulunamadı.'],
+        ['19x4', '400 · Geçersiz yıl', 'Yılı dört rakamla girin.'],
       ],
       takeaway:
-        'İlk iki istekte kişi ve işlem aynı. Başvuru numarası değiştiğinde yeni kayıt için de erişim yetkisi denetlenmeli.',
+        'Başarılı durum kodu, istemcinin listeyi hâlâ okuyabildiğini göstermez. Doğrulama hatası, okura aramayı nasıl düzelteceğini anlatmalı.',
+    },
+  },
+  'report-generation': {
+    en: {
+      steps: ['Check the reference list', 'Compare rows and totals', 'Inspect the printed page'],
+      labels: ['Check', 'Example input', 'What to verify'],
+      rows: [
+        [
+          'Data',
+          'Two sessions with equal attendance',
+          'Each session appears once with the right count.',
+        ],
+        [
+          'Layout',
+          'A long title at a page break',
+          'The last row and the next heading are readable.',
+        ],
+        ['Barcode', 'A fictional session ID', 'The decoded value matches the original ID.'],
+      ],
+      takeaway:
+        'Check the data and the rendered page independently. A correct total can hide a missing session.',
+    },
+    tr: {
+      steps: [
+        'Referans listeyi doğrula',
+        'Satırları ve toplamı karşılaştır',
+        'Basılı sayfayı incele',
+      ],
+      labels: ['Kontrol', 'Örnek girdi', 'Beklenen sonuç'],
+      rows: [
+        [
+          'Veri',
+          'Katılımcı sayıları eşit iki oturum',
+          'Her oturum doğru sayıyla bir kez yer alır.',
+        ],
+        [
+          'Sayfa düzeni',
+          'Sayfa sonunda uzun bir başlık',
+          'Son satır ve sonraki başlık okunabilir.',
+        ],
+        ['Barkod', 'Kurgusal bir oturum numarası', 'Okutulan değer ilk numarayla eşleşir.'],
+      ],
+      takeaway:
+        'Veriyi ve sayfa düzenini ayrı ayrı denetlemek gerekir. Toplamın tutması eksik bir oturumu gizleyebilir.',
     },
   },
   'job-ownership': {
@@ -186,7 +250,7 @@ const scenarios = {
 export type CaseId = keyof typeof scenarios
 export const projectReading: Readonly<Partial<Record<string, CaseId>>> = {
   inkstone: 'payment-timeouts',
-  questpdf: 'file-intake',
+  questpdf: 'report-generation',
   'campaign-archive': 'job-ownership',
 }
 

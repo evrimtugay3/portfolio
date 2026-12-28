@@ -1,7 +1,7 @@
 ---
 import ProfileIntro from '../../components/ProfileIntro.astro'
 import Icon from '../../components/Icon.astro'
-import { getArticles } from '../../lib/articles'
+import { caseLinksFor, getArticles } from '../../lib/articles'
 import { studyLabels } from '../../data/studies'
 import { contributions, profile } from '../../data/profile'
 import SiteLayout from '../../layouts/SiteLayout.astro'
@@ -14,11 +14,7 @@ interface Props {
 }
 const { locale } = Astro.props
 const { title, lead, earlier, earlierLabel } = profile[locale].experience
-const cases = new Map<string, { path: string; title: string }>()
-for (const { entry, path } of await getArticles()) {
-  if (entry.collection === 'case-studies' && entry.data.locale === locale)
-    cases.set(entry.data.caseId, { path, title: entry.data.title })
-}
+const cases = caseLinksFor(await getArticles(), locale)
 ---
 
 <SiteLayout locale={locale} section="experience" title={title} description={lead}>
