@@ -17,7 +17,7 @@ interface HomeCopy {
 export const home = {
   en: {
     intro:
-      'I build citizen portals, modernize .NET APIs and integrate payment services for public institutions.',
+      'I build citizen portals, design payment and document services, and modernize legacy .NET applications.',
     years: '6+ years of experience',
     work: 'View projects',
     more: 'All projects',
@@ -46,11 +46,11 @@ export const home = {
     projectLead:
       'A phone goes offline as a notebook syncs. A PDF service reaches capacity. A shared record disappears. Each project explores what happens next.',
     caseLead:
-      'From a missing application to a late payment reply, I explain decisions from my work with fictional examples. The final case shows how I test this portfolio before release.',
+      'From a late payment reply to an outdated appointment list, I explain decisions from my work with fictional examples. The final case shows how I test this portfolio before release.',
   },
   tr: {
     intro:
-      'Kamu kurumları için vatandaş portalları geliştiriyor, .NET API’lerini yeniliyor ve ödeme sistemlerini entegre ediyorum.',
+      'Vatandaş portalları geliştiriyor, ödeme ve belge servisleri tasarlıyorum. Eski .NET uygulamalarını yeni API’lerle çalışacak şekilde yeniliyorum.',
     years: '6+ yıl deneyim',
     work: 'Projelerim',
     more: 'Tüm projeler',
@@ -79,6 +79,6 @@ export const home = {
     projectLead:
       'Defter eşitlenirken telefonun bağlantısı kopuyor. Belge servisi kapasitesine ulaşıyor. Ortak bir kayıt siliniyor. Üç kişisel projemde bundan sonra ne olduğunu anlatıyorum.',
     caseLead:
-      'Başvuru listesinden geciken ödeme yanıtına kadar, işimde aldığım kararları kurgusal örneklerle anlatıyorum. Son vakada bu sitenin yayın kontrollerini deneyebilirsiniz.',
+      'Geciken ödeme yanıtından güncelliğini yitiren randevu listesine kadar, işimde aldığım kararları kurgusal örneklerle anlatıyorum. Son vakada bu sitenin yayın kontrollerini deneyebilirsiniz.',
   },
 } satisfies Record<Locale, HomeCopy>

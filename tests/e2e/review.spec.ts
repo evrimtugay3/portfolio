@@ -9,9 +9,7 @@ test('featured work leads to a runnable example and keeps the section across loc
   await expect(featured).toBeInViewport()
   await expect(featured.getByRole('heading', { level: 3 })).toHaveCount(3)
   await expect(page.locator('#work h3')).toHaveCount(2)
-  const payment = featured.getByRole('link').filter({
-    has: page.getByRole('heading', { name: 'Did the payment go through?', exact: true }),
-  })
+  const payment = featured.getByRole('link', { name: 'Did the payment go through?', exact: true })
   await expect(payment).toHaveAttribute('href', '/en/case-studies/payment-timeouts/')
   await payment.click()
   await expect(page.locator('main a[href*="/tests/unit/decisions.test.ts#L7"]')).toBeVisible()

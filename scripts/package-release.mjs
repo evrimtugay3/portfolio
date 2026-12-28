@@ -15,7 +15,7 @@ import { validateReleaseSeo } from './validate-release-seo.mjs'
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 const files = readdirSync('dist', { recursive: true, encoding: 'utf8' })
 const allowed =
-  /^(?:_astro\/[\w.-]+|(?:en|tr)\/(?:[\w-]+\/)*index\.html|(?:index|404)\.html|favicon\.svg|robots\.txt|sitemap\.xml|social-(?:en|tr)\.png|resume\/evrim-tugay-mutlu-(?:en|tr)\.pdf|licenses\/[\w-]+\.txt)$/
+  /^(?:_astro\/[\w.-]+|(?:en|tr)\/(?:[\w-]+\/)*index\.html|(?:index|404)\.html|favicon\.svg|robots\.txt|sitemap\.xml|social-(?:en|tr)\.png|examples\/workshop-(?:en|tr)\.pdf|resume\/evrim-tugay-mutlu-(?:en|tr)\.pdf|licenses\/[\w-]+\.txt)$/
 let bytes = 0
 let count = 0
 for (const file of files) {

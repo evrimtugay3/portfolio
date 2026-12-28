@@ -1,4 +1,5 @@
 ---
+import { careerFor } from '../../data/career'
 import ProfileIntro from '../../components/ProfileIntro.astro'
 import Icon from '../../components/Icon.astro'
 import { caseLinksFor, getArticles } from '../../lib/articles'
@@ -13,7 +14,8 @@ interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
-const { title, lead, earlier, earlierLabel } = profile[locale].experience
+const { title, lead, earlierLabel } = profile[locale].experience
+const [current, ...earlier] = careerFor(locale)
 const cases = caseLinksFor(await getArticles(), locale)
 ---
 
@@ -21,11 +23,14 @@ const cases = caseLinksFor(await getArticles(), locale)
   <ProfileIntro locale={locale} section="experience" />
   <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface px-6 py-5 mb-7">
     <div>
-      <p class="font-display text-xl tracking-tight font-bold">{profile[locale].role}</p>
+      <p class="font-display text-xl tracking-tight font-bold">
+        {current.role} · {current.field}
+      </p>
       <p class="mt-1 text-muted">{profile[locale].location}</p>
     </div>
-    <p class="font-mono text-sm text-technical">{profile[locale].period}</p>
+    <p class="font-mono text-sm text-technical">{current.period}</p>
   </div>
+  <p class="mb-8 max-w-[72ch] text-lg leading-relaxed text-muted">{current.scope}</p>
   {contributions.map((item, index) => {
     const study = item.caseId && cases.get(item.caseId)
     return (
@@ -67,7 +72,17 @@ const cases = caseLinksFor(await getArticles(), locale)
   })}
   <section class="grid gap-4 border-t border-rule py-8 lg:grid-cols-[40%_1fr] lg:gap-[10%]">
     <h2 class="font-display text-2xl font-bold tracking-tight">{earlierLabel}</h2>
-    <p class="text-lg leading-relaxed text-muted">{earlier}</p>
+    <ol class="divide-y divide-rule">
+      {earlier.map((job) => (
+        <li class="py-5 first:pt-0 last:pb-0">
+          <p class="font-mono text-sm text-technical">{job.period}</p>
+          <h3 class="mt-1 text-lg font-bold">
+            {job.role} · {job.field}
+          </h3>
+          <p class="mt-2 leading-relaxed text-muted">{job.scope}</p>
+        </li>
+      ))}
+    </ol>
   </section>
   <div class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule py-9">
     <h2 class="font-display text-2xl font-bold tracking-tight">{profile[locale].educationLabel}</h2>

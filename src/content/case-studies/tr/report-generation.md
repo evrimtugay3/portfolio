@@ -3,7 +3,7 @@ caseId: report-generation
 locale: tr
 slug: rapor-uretimi
 status: published
-order: 4
+order: 5
 title: PDF açılıyor. Rapor doğru mu?
 category: Raporlama ve belge üretimi
 summary: Atölyenin katılım raporunda hem satır sayısı hem toplam doğru. Yine de bir oturum eksik. Rapor üreten servisi yenilerken bunu nasıl yakalarız?

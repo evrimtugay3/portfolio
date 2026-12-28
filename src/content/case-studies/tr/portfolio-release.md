@@ -73,3 +73,11 @@ HTTPS üzerinden açtığım Türkçe ve İngilizce 32 sayfanın tamamı derleme
 tarayıcı profilinin her birinde 11 Playwright testi geçti. Diğer sitelerim
 de beklenen durum kodlarını döndürdü. İlk yayında geri dönebileceğim eski
 bir canlı sürüm yoktu. Geri dönüşü yalnızca yukarıdaki deneyde sınadım.
+
+## 36 sayfalık sonraki sürüm
+
+28 Aralık 2026’da yayımlanan `26e5ce5` sürümüne iki dilde ikişer vaka
+eklendi. Canlı sürüm kimliği ana daldaki derlemeyle eşleşti. Sunucudan
+HTTPS ile alınan 36 yerelleştirilmiş sayfa ve diğer 40 dosya yayın
+paketiyle birebir aynıydı. Masaüstü ve mobil Playwright kontrolleri
+paket üzerinde çalıştı. Canlı ortamda geri dönüş yapılmadı.

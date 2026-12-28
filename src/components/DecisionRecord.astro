@@ -1,0 +1,79 @@
+---
+import ReportHandoff from './ReportHandoff.astro'
+import type { Locale } from '../lib/content'
+
+interface Props {
+  locale: Locale
+  kind: 'api-permissions' | 'report-generation'
+}
+const { locale, kind } = Astro.props
+const en = locale === 'en'
+const api = kind === 'api-permissions'
+const caption = en ? 'Architecture decision' : 'Mimari karar'
+const [title, work, alternative, boundary, rollout] = api
+  ? en
+    ? [
+        'Keeping older clients in service',
+        'I built .NET APIs alongside existing .NET Framework and WCF applications. The new services still had to work with Oracle and the workflows already in use.',
+        'In the fictional catalog below, a coordinated release would leave one response format. An adapter buys independent deployment dates but leaves two contracts to maintain.',
+        'The catalog owns book data and validation. The adapter owns the old response shape. The reader app owns the message shown for an empty list or a mistyped year.',
+        'I would switch one client first. If a bad year produces an empty list, I would route that client back to the previous version. I would remove the adapter only after every supported client passes all three searches.',
+      ]
+    : [
+        'Eski istemciler çalışırken API’yi yenilemek',
+        'Mevcut .NET Framework ve WCF uygulamalarının yanında yeni .NET API’leri geliştirdim. Oracle ile uyumu ve kullanımda olan iş akışlarını korumam gerekiyordu.',
+        'Aşağıdaki kurgusal katalogda istemci ve servisi birlikte yayımlamak tek yanıt biçimiyle çalışmayı sağlardı. Uyarlayıcı ise ayrı tarihlerde yayına çıkmayı mümkün kılar ama iki sözleşmenin bakımını gerektirir.',
+        'Kitap verisi ve doğrulama katalog servisinin sorumluluğunda. Uyarlayıcı eski yanıt biçimini korur. Sonuç bulunamadığında veya yıl hatalıysa hangi mesajın gösterileceğine istemci karar verir.',
+        'Önce tek istemciyi geçirirdim. Hatalı yıl boş listeye dönüşürse o istemciyi eski sürüme yönlendirirdim. Desteklenen her istemci üç aramayı da geçince uyarlayıcıyı kaldırırdım.',
+      ]
+  : en
+    ? [
+        'One place to render a document',
+        'I designed and built a shared .NET reporting service. Applications could generate documents from Word templates through the same service. I also built the separate file service for storing and retrieving generated documents.',
+        'For the workshop example, each application could bundle its own renderer. That removes a network call, but every application would have to reproduce the same font and page-break behavior.',
+        'I would keep attendance records in the workshop application. The renderer would take a snapshot and return the PDF. Storage would own the file and its identifier. A failed upload should not change any attendance record.',
+        'I would run both renderers on the same fictional register. A missing row would keep the old renderer in service. If only line wrapping changes, I would compare the final pages before deciding.',
+      ]
+    : [
+        'Belgeyi tek bir yerde üretmek',
+        'Ortak .NET raporlama servisini tasarlayıp geliştirdim. Uygulamalar Word şablonlarından aynı servis üzerinden belge üretebiliyor. Üretilen belgeleri saklayıp geri getiren ayrı dosya servisini de geliştirdim.',
+        'Atölye örneğinde her uygulama kendi PDF aracını kullanabilir. Böylece bir ağ çağrısı ortadan kalkar ama yazı tipi ve sayfa sonu davranışını her uygulamada aynı tutmak gerekir.',
+        'Katılım kayıtlarını atölye uygulamasında tutardım. Rapor servisi kayıtların o anki kopyasından PDF üretir. Dosyayı ve kimliğini depolama servisi yönetir. Yükleme hatası katılım kaydını değiştirmemeli.',
+        'İki sürüme de aynı kurgusal listeyi verirdim. Bir satır kaybolursa eski sürümle devam ederdim. Yalnızca metin farklı bir yerden bölünüyorsa karar vermeden önce son sayfaları karşılaştırırdım.',
+      ]
+const labels = en
+  ? ['Alternative and cost', 'Data ownership', 'Rollout and rollback']
+  : ['Alternatif ve maliyeti', 'Veri sorumluluğu', 'Geçiş ve geri dönüş']
+---
+
+<section
+  id="decision"
+  data-shared-anchor
+  aria-labelledby="decision-title"
+  class="mb-10 rounded-3xl border border-rule px-5 py-6 sm:p-8"
+>
+  <p class="font-mono text-xs uppercase tracking-widest text-technical">{caption}</p>
+  <h2
+    id="decision-title"
+    class="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl"
+  >
+    {title}
+  </h2>
+  <p class="mt-3 max-w-[78ch] leading-relaxed">{work}</p>
+  {!api && <ReportHandoff {locale} />}
+  <details class="mt-4 border-t border-rule">
+    <summary class="cursor-pointer pt-4 font-semibold text-accent">
+      {en
+        ? 'How I would evaluate the fictional example'
+        : 'Kurgusal örnekte kararı nasıl verirdim?'}
+    </summary>
+    <dl class="mt-5 grid gap-5 lg:grid-cols-3">
+      {[alternative, boundary, rollout].map((v, i) => (
+        <div>
+          <dt class="font-bold">{labels[i]}</dt>
+          <dd class="mt-2 leading-relaxed text-muted">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+</section>

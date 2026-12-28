@@ -72,3 +72,11 @@ on each of five browser profiles, including two emulated phones. The
 existing sites still returned their expected status codes. This first
 release had no earlier live image to restore, so the recovery result
 above applies only to the isolated test.
+
+## A later release with 36 pages
+
+On 28 December 2026 the release of `26e5ce5` added two cases in both
+languages. The published revision matched the main build. All 36 localized
+HTML responses and 40 other files matched the package over HTTPS from
+the host. The desktop and mobile Playwright checks ran against the package.
+I did not perform a live rollback.

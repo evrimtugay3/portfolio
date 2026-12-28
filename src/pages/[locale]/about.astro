@@ -17,12 +17,13 @@ const facts = [
   [text.locationLabel, text.location],
   [text.experienceLabel, text.years],
   [text.educationLabel, text.education],
+  [text.languagesLabel, text.languages],
 ]
 ---
 
 <SiteLayout locale={locale} section="about" title={about.title} description={about.lead}>
   <ProfileIntro locale={locale} section="about" />
-  <dl class="grid gap-6 rounded-3xl bg-surface p-6 sm:grid-cols-[1fr_1fr_1.4fr] sm:p-8 lg:p-10">
+  <dl class="grid gap-6 rounded-3xl bg-surface p-6 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.8fr_1fr] sm:p-8 lg:p-10">
     {facts.map(([label, value]) => (
       <div>
         <dt class="font-mono text-xs tracking-widest text-technical uppercase">{label}</dt>

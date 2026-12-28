@@ -3,7 +3,7 @@ caseId: report-generation
 locale: en
 slug: report-generation
 status: published
-order: 4
+order: 5
 title: The PDF opens. Is the report correct?
 category: Report and document generation
 summary: A workshop report has the right number of rows and the right total, yet one session is missing. What should a replacement report generator have to prove?

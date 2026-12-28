@@ -1,0 +1,111 @@
+---
+import type { Locale } from '../lib/content'
+import Icon from './Icon.astro'
+
+interface Props {
+  locale: Locale
+}
+const en = Astro.props.locale === 'en'
+const services = en
+  ? ['Workshop app', 'Report service', 'File service']
+  : ['Atölye uygulaması', 'Rapor servisi', 'Dosya servisi']
+const options = en
+  ? [
+      [
+        'Saved',
+        'List A frozen',
+        'PDF ready',
+        'File F1 confirmed',
+        'Link F1 to version A of the list. Later edits to attendance belong in a new report.',
+      ],
+      [
+        'Rendering failed',
+        'List A frozen',
+        'No PDF',
+        'No upload',
+        'Retry with the same copy of list A. Reading the live list again could change the report.',
+      ],
+      [
+        'Upload timed out',
+        'List A frozen',
+        'PDF ready',
+        'Save unconfirmed',
+        'Look up the upload by its request ID. If the service finds the file, link it. Otherwise retry with the same ID only if storage can deduplicate it.',
+      ],
+    ]
+  : [
+      [
+        'Kayıt başarılı',
+        'A listesi sabitlendi',
+        'PDF hazır',
+        'F1 kaydedildi',
+        'F1 dosyasını listenin A sürümüne bağla. Katılım bilgileri değişirse yeni bir rapor üret.',
+      ],
+      [
+        'PDF üretilemedi',
+        'A listesi sabitlendi',
+        'PDF yok',
+        'Yükleme başlamadı',
+        'A listesinin aynı kopyasıyla yeniden dene. Güncel listeyi tekrar okursan raporun içeriği değişebilir.',
+      ],
+      [
+        'Yükleme yanıtı gecikti',
+        'A listesi sabitlendi',
+        'PDF hazır',
+        'Kayıt belirsiz',
+        'Yüklemeyi istek kimliğiyle sorgula. Dosya varsa bağlantısını kur. Dosya bulunamazsa aynı kimlikle tekrar denemeden önce servisin yinelenen kayıtları önleyebildiğinden emin ol.',
+      ],
+    ]
+---
+
+<fieldset class="mt-5 min-w-0">
+  <legend class="font-bold">
+    {en
+      ? 'Fictional workshop · What can the app safely retry?'
+      : 'Kurgusal atölye · Hangi işlem güvenle tekrarlanabilir?'}
+  </legend>
+  <div class="mt-2 flex flex-wrap gap-x-5">
+    {options.map(([choice], index) => (
+      <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+        <input
+          type="radio"
+          name="handoff"
+          value={index}
+          checked={index === 0}
+          class="size-4 accent-action"
+        />
+        {choice}
+      </label>
+    ))}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {options.map(([choice, app, render, storage, action]) => (
+      <div class="outcome" aria-label={choice} role="group">
+        <ol class="mt-2 grid gap-8 md:grid-cols-3">
+          {[app, render, storage].map((state, index) => (
+            <li class="relative rounded-xl border border-rule bg-surface px-4 py-3">
+              <strong class="block text-sm text-technical">{services[index]}</strong>
+              {state}
+              {index < 2 && (
+                <span
+                  aria-hidden="true"
+                  class="absolute -bottom-7 left-1/2 -translate-x-1/2 rotate-90 text-technical md:top-1/2 md:-right-7 md:bottom-auto md:left-auto md:translate-x-0 md:-translate-y-1/2 md:rotate-0"
+                >
+                  <Icon name="arrow-right" class="size-5" />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p class="mt-4 max-w-[80ch] leading-relaxed">{action}</p>
+      </div>
+    ))}
+  </div>
+</fieldset>
+<style>
+  fieldset:has([value='0']:checked) .outcome:not(:nth-child(1)),
+  fieldset:has([value='1']:checked) .outcome:not(:nth-child(2)),
+  fieldset:has([value='2']:checked) .outcome:not(:nth-child(3)) {
+    display: none;
+  }
+</style>

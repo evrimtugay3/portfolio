@@ -110,10 +110,15 @@ async function inspect(image, damaged) {
     assert.equal(css.status, 200)
     assert.match(css.headers.get('cache-control'), /immutable/)
     for (const locale of ['en', 'tr']) {
-      const pdf = await get(`/resume/evrim-tugay-mutlu-${locale}.pdf`)
-      assert.equal(pdf.status, 200)
-      assert.equal(pdf.headers.get('content-type'), 'application/pdf')
-      assert.equal(pdf.headers.get('cache-control'), 'no-cache')
+      for (const path of [
+        `/resume/evrim-tugay-mutlu-${locale}.pdf`,
+        `/examples/workshop-${locale}.pdf`,
+      ]) {
+        const pdf = await get(path)
+        assert.equal(pdf.status, 200)
+        assert.equal(pdf.headers.get('content-type'), 'application/pdf')
+        assert.equal(pdf.headers.get('cache-control'), 'no-cache')
+      }
     }
     await read('/robots.txt')
     await read('/sitemap.xml')

@@ -1,0 +1,303 @@
+---
+import type { Locale } from '../lib/content'
+import { applicationPage } from '../examples/portal-and-report'
+import { portalCopy } from './PortalLabCopy'
+import Icon from './Icon.astro'
+
+interface Props {
+  locale: Locale
+}
+const t = portalCopy[Astro.props.locale]
+const inReview = applicationPage('review', 1)
+const records = [...applicationPage('all', 1), ...applicationPage('all', 2)].map((id) => ({
+  id,
+  name: t.records[id],
+  status: inReview.includes(id) ? t.review : t.received,
+  note: inReview.includes(id) ? t.reviewing : t.waiting,
+}))
+---
+
+<section
+  id="portal-lab"
+  data-shared-anchor
+  aria-labelledby="portal-title"
+  class="mb-12 scroll-mt-6"
+>
+  <h2
+    id="portal-title"
+    class="font-display text-2xl font-extrabold tracking-[-0.045em] sm:text-3xl"
+  >
+    {t.heading}
+  </h2>
+  <p class="mt-2 text-muted">{t.scope}</p>
+  <div data-fallback class="mt-5 max-w-[72ch] space-y-3 leading-relaxed">
+    <p>{t.fallback}</p>
+    <p>
+      {t.setup} {t.progress} {t.result}
+    </p>
+  </div>
+  <div data-interactive hidden class="mt-6 grid gap-6 lg:grid-cols-2">
+    <div class="rounded-2xl border border-rule p-4 sm:p-6">
+      <h3 class="font-display text-xl font-bold tracking-tight">{t.list}</h3>
+      <fieldset class="mt-2 min-w-0" aria-label={t.list}>
+        <p class="text-muted">{t.guide}</p>
+        <div
+          role="group"
+          aria-label={t.filter}
+          class="my-4 grid grid-cols-2 gap-1 rounded-full bg-surface p-1"
+        >
+          {(['all', 'review'] as const).map((key) => (
+            <button
+              type="button"
+              data-filter={key}
+              class="min-h-11 rounded-full text-sm font-semibold text-muted hover:text-accent aria-pressed:bg-action aria-pressed:text-white"
+            >
+              {t[key]}
+            </button>
+          ))}
+        </div>
+        <ul aria-label={t.list} class="border-b border-rule">
+          {records.map(({ id, name, status }) => (
+            <li data-record={id} class="border-t border-rule">
+              <button
+                type="button"
+                class="flex w-full items-center gap-3 rounded-lg py-3 text-left hover:bg-surface"
+              >
+                <span class="font-mono text-sm text-technical">#{id}</span>
+                <span class="flex-1 font-semibold">
+                  {name}
+                  <span class="block text-sm font-normal text-muted">{status}</span>
+                </span>
+                <Icon name="arrow-right" class="size-5 shrink-0 text-accent" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-3 flex items-center justify-between">
+          <button type="button" data-previous aria-label={t.previous} class="pager">
+            <Icon name="arrow-left" />
+          </button>
+          <p role="status" class="font-mono text-sm text-muted">
+            {t.page} <span data-page></span>
+          </p>
+          <button type="button" data-next aria-label={t.next} class="pager">
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+      </fieldset>
+      {records.map(({ id, name, status, note }) => (
+        <div hidden data-detail={id} class="mt-6 border-t border-rule pt-6">
+          <h4 tabindex="-1" class="font-display text-xl font-bold">
+            #{id} · {name}
+          </h4>
+          <p class="mt-3 font-mono text-sm text-technical">{status}</p>
+          <p class="mt-3 leading-relaxed text-muted">{note}</p>
+          <button
+            type="button"
+            class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 font-semibold text-accent hover:text-ink"
+          >
+            <Icon name="arrow-left" /> {t.back}
+          </button>
+        </div>
+      ))}
+    </div>
+    <div class="rounded-2xl bg-surface p-4 sm:p-6">
+      <h3 class="font-display text-xl font-bold tracking-tight">{t.race}</h3>
+      <p class="mt-2 text-muted">{t.setup}</p>
+      <div class="my-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+        <button
+          data-run
+          type="button"
+          data-again={t.replay}
+          data-running={t.running}
+          class="min-h-11 rounded-full bg-action px-4 text-white hover:bg-ink hover:text-canvas"
+        >
+          {t.run}
+        </button>
+        <button data-reset type="button" class="min-h-11 text-accent hover:text-ink">
+          {t.reset}
+        </button>
+      </div>
+      <dl data-trace data-pending={t.pending} class="border-b border-rule text-sm">
+        <div class="trace-row">
+          <dt>
+            <span>A</span> {t.all} · {t.page} 2
+          </dt>
+          <dd data-first data-outcome={t.ignored} data-ready={t.first}>
+            {t.first}
+          </dd>
+        </div>
+        <div class="trace-row">
+          <dt>
+            <span>B</span> {t.review} · {t.page} 1
+          </dt>
+          <dd data-second data-outcome={t.accepted} data-ready={t.second}>
+            {t.second}
+          </dd>
+        </div>
+      </dl>
+      <p
+        role="status"
+        data-outcome-text
+        data-progress={t.progress}
+        data-result={t.result}
+        class="mt-4 text-pretty"
+      ></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    initialPage,
+    readApplications,
+    reviewPage,
+    runPortalRace,
+    type ListView,
+  } from '../examples/portal-lifecycle'
+
+  document.querySelectorAll('#portal-lab').forEach((lab) => {
+    const element = (selector: string) => lab.querySelector<HTMLElement>(selector)!
+    const browser = lab.querySelector('fieldset')!
+    const rows = browser.querySelectorAll<HTMLElement>('[data-record]')
+    const all = element('[data-filter="all"]')
+    const review = element('[data-filter="review"]')
+    const previous = element('[data-previous]')
+    const next = element('[data-next]')
+    const run = element('[data-run]')
+    const startLabel = run.textContent
+    const first = element('[data-first]')
+    const second = element('[data-second]')
+    const result = element('[data-outcome-text]')
+    const pending = element('[data-trace]').dataset['pending']!
+    let cancel: (() => void) | undefined
+
+    function showList({ filter, page, ids }: ReturnType<typeof readApplications>) {
+      const filtered = filter === 'review'
+      all.setAttribute('aria-pressed', String(!filtered))
+      review.setAttribute('aria-pressed', String(filtered))
+      previous.setAttribute('aria-disabled', String(page === 1))
+      next.setAttribute('aria-disabled', String(filtered || page === 2))
+      element('[data-page]').textContent = page + ' / ' + (filtered ? 1 : 2)
+      for (const row of rows) row.hidden = !ids.some((id) => String(id) === row.dataset['record'])
+      for (const detail of lab.querySelectorAll<HTMLElement>('[data-detail]')) detail.hidden = true
+      browser.hidden = false
+    }
+
+    for (const row of rows) {
+      const open = row.querySelector('button')!
+      const detail = element('[data-detail="' + row.dataset['record'] + '"]')
+      open.onclick = () => {
+        browser.hidden = true
+        detail.hidden = false
+        detail.querySelector('h4')!.focus()
+      }
+      detail.querySelector('button')!.onclick = () => {
+        detail.hidden = true
+        browser.hidden = false
+        open.focus()
+      }
+    }
+
+    function reset(view: ListView = initialPage) {
+      cancel?.()
+      cancel = undefined
+      browser.disabled = false
+      run.removeAttribute('aria-disabled')
+      run.textContent = startLabel
+      first.textContent = first.dataset['ready']!
+      second.textContent = second.dataset['ready']!
+      first.classList.remove('text-warning')
+      second.classList.remove('text-technical')
+      result.textContent = ''
+      showList(readApplications(view))
+    }
+
+    function navigate(button: HTMLElement, view: ListView) {
+      button.onclick = () => {
+        if (button.matches('[aria-pressed="true"], [aria-disabled="true"]')) return
+        reset(view)
+      }
+    }
+    navigate(all, { filter: 'all', page: 1 })
+    navigate(review, reviewPage)
+    navigate(previous, { filter: 'all', page: 1 })
+    navigate(next, initialPage)
+    element('[data-reset]').onclick = () => reset()
+    run.onclick = () => {
+      if (cancel) return
+      reset()
+      browser.disabled = true
+      run.setAttribute('aria-disabled', 'true')
+      run.textContent = run.dataset['running']!
+      first.textContent = second.textContent = pending
+      cancel = runPortalRace((list, current) => {
+        if (current) {
+          showList(list)
+          second.textContent = second.dataset['outcome']!
+          second.classList.add('text-technical')
+          result.textContent = result.dataset['progress']!
+        } else {
+          first.textContent = first.dataset['outcome']!
+          first.classList.add('text-warning')
+          result.textContent = result.dataset['result']!
+          browser.disabled = false
+          run.removeAttribute('aria-disabled')
+          run.textContent = run.dataset['again']!
+          cancel = undefined
+        }
+      })
+    }
+    reset()
+    element('[data-fallback]').hidden = true
+    element('[data-interactive]').hidden = false
+  })
+</script>
+
+<style>
+  button {
+    cursor: pointer;
+  }
+  button[aria-disabled='true'],
+  button:disabled {
+    cursor: default;
+  }
+  .pager {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+  .pager[aria-disabled='true'] {
+    color: var(--color-muted);
+    background: transparent;
+  }
+  .pager[aria-disabled='false']:hover {
+    background: var(--color-action);
+    color: white;
+  }
+  .trace-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 0.75rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--color-rule);
+    font-weight: 600;
+  }
+  .trace-row span {
+    font-family: var(--font-mono);
+    margin-right: 0.5rem;
+    color: var(--color-muted);
+  }
+  @media (forced-colors: active) {
+    button[aria-pressed='true'] {
+      outline: 3px solid Highlight;
+      outline-offset: -4px;
+    }
+  }
+</style>

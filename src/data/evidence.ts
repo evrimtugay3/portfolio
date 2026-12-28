@@ -4,6 +4,7 @@ import { profileLinks } from './profile'
 
 export const repository = profileLinks.github + '/portfolio'
 const firstRelease = '7d0d84c92f556c64592791e0fdb07a59e45f22d1'
+const phaseTen = `${repository}/blob/26e5ce5a41405926118cd6295681debc843aa028/tests/unit/`
 const source = `${repository}/blob/${firstRelease}/`
 
 type Reference = { href: string } & Record<Locale, string>
@@ -24,8 +25,29 @@ export const evidence: Partial<Record<Work, Reference[]>> = {
       href: source + 'tests/unit/decisions.test.ts#L7',
     },
   ],
-  'portal-modernization': [historyTest],
-  'api-permissions': [historyTest],
+  'portal-modernization': [
+    {
+      en: 'Filter reset test',
+      tr: 'Filtre ve sayfa testi',
+      href: phaseTen + 'portal-and-report.test.ts#L10',
+    },
+    historyTest,
+  ],
+  'api-permissions': [
+    {
+      en: 'Client compatibility test',
+      tr: 'İstemci uyumluluk testi',
+      href: phaseTen + 'catalog.test.ts#L22',
+    },
+    historyTest,
+  ],
+  'report-generation': [
+    {
+      en: 'Missing row test',
+      tr: 'Eksik satır testi',
+      href: phaseTen + 'portal-and-report.test.ts#L17',
+    },
+  ],
   'job-ownership': [
     {
       en: 'Ownership test',
@@ -35,6 +57,11 @@ export const evidence: Partial<Record<Work, Reference[]>> = {
     { en: 'SQL statement', tr: 'SQL sorgusu', href: source + 'src/examples/save-availability.sql' },
   ],
   'portfolio-release': [
+    {
+      en: 'Bilingual release checks',
+      tr: 'İki dilde yayın kontrolleri',
+      href: repository + '/actions/runs/52300839733',
+    },
     { en: 'Portfolio source', tr: 'Portföyün kaynak kodu', href: repository },
     {
       en: 'Nginx recovery test',

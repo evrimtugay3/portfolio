@@ -3,7 +3,7 @@ caseId: api-permissions
 locale: en
 slug: api-permissions
 status: published
-order: 3
+order: 4
 title: Will the old API client still work?
 category: API modernization
 summary: In a library catalog, a small change to an API response can turn “Enter a four-digit year” into “No books found.”
@@ -34,13 +34,12 @@ an empty array with HTTP 200 would tell the reader that the library had no
 matching books. The reader might give up on a search that one keystroke
 could fix.
 
-## How I would plan the switch
+## What the adapter changes
 
-If the client and service had separate release schedules, I would use a
-temporary adapter at the old endpoint. It would extract the list from
-`items` and preserve validation errors. I would retire it once the last
-client migrated. If both sides could ship and roll back together, a joint
-release would spare the team a second response format to maintain.
+In this example the new endpoint returns an object with an `items` field.
+An adapter unwraps it for the old client on a successful search and keeps
+the validation error on a bad year. Hiding every failure behind an empty
+array would avoid a client error but give readers the wrong instruction.
 
 ## What the reader sees
 

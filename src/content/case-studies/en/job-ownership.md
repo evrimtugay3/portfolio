@@ -3,7 +3,7 @@ caseId: job-ownership
 locale: en
 slug: job-ownership
 status: published
-order: 5
+order: 2
 title: Which worker can save the result?
 category: Distributed systems
 summary: A background job changes hands. The first worker wakes up with an old list of appointments. Can it put a booked slot back on the list?
@@ -13,8 +13,8 @@ tech: [ASP.NET Core, Coravel, PostgreSQL, xUnit]
 ## My part in scheduling
 
 I helped modernize an appointment system for staff and the public.
-I worked with the team on coordinating scheduled jobs across service
-instances using Coravel and PostgreSQL. A lease gives one worker
+I used Coravel to schedule work and PostgreSQL leases to decide
+which service instance could take a job. A lease gives one worker
 responsibility for a job for a limited time.
 
 ## Two workers, two results

@@ -46,7 +46,8 @@ Fixture.
         ASTRO_TELEMETRY_DISABLED: '1',
         SITE_ORIGIN: 'https://portfolio.example',
         SITE_INDEXABLE: 'false',
-        PORTFOLIO_PUBLIC_EMAIL: '',
+        // Even a legacy environment setting must never publish application contact data.
+        PORTFOLIO_PUBLIC_EMAIL: 'private@example.invalid',
       },
     })
     if (result.error) throw result.error
@@ -79,7 +80,7 @@ Fixture.
     assert.ok(html.includes(`hreflang="tr" href="${tr}"`))
     assert.ok(html.includes(`hreflang="x-default" href="${en}"`))
     assert.match(html, /noindex,nofollow/)
-    assert.doesNotMatch(read(`${locale}/contact/index.html`), /mailto:/)
+    assert.doesNotMatch(read(`${locale}/contact/index.html`), /mailto:|private@example\.invalid/)
   }
   assert.doesNotMatch(sitemap, /404\.html|sample-catalog/)
   assert.match(read('robots.txt'), /Disallow: \//)
