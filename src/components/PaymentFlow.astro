@@ -1,0 +1,331 @@
+---
+import { paymentFlow } from '../examples/payment-flow'
+import type { Locale } from '../lib/content'
+import Icon from './Icon.astro'
+
+interface Props {
+  locale: Locale
+}
+const flow = paymentFlow(Astro.props.locale)
+const symbols = {
+  client: 'M3 4h18v16H3zM3 9h18M7 13h5m-5 3h9',
+  service: 'M3 5c0-4 18-4 18 0s-18 4-18 0v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0',
+  provider: 'M2 6h20v13H2zM2 10h20m-6 5h2',
+}
+const actors = Object.keys(symbols) as (keyof typeof symbols)[]
+---
+
+<section
+  id="payment-flow"
+  data-shared-anchor
+  aria-labelledby="flow-title"
+  class="mb-12 scroll-mt-6"
+>
+  <h2 id="flow-title" class="font-display text-2xl font-extrabold tracking-[-0.045em] sm:text-3xl">
+    {flow.title}
+  </h2>
+  <p class="mt-2 text-muted">{flow.scope}</p>
+  <fieldset class="mt-6">
+    <legend class="mb-3 font-semibold">{flow.branch}</legend>
+    <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      {Object.entries(flow.outcomes).map(([key, name]) => (
+        <label class="option">
+          <input
+            class="sr-only"
+            type="radio"
+            name="payment-outcome"
+            value={key}
+            checked={key === 'confirmed'}
+          />
+          {name}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="mt-5 grid items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
+    <div class="sequence" role="group" aria-label={flow.diagram}>
+      <dl class="grid grid-cols-3">
+        {actors.map((key) => (
+          <div class="mx-0.5 rounded-xl border border-rule bg-canvas px-1 py-3 sm:mx-1.5">
+            <dt class="font-display text-sm font-extrabold sm:text-base">
+              <svg
+                class="mx-auto mb-1.5 size-6 text-technical"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d={symbols[key]} />
+              </svg>
+              {flow.actors[key][0]}
+            </dt>
+            <dd class="mt-0.5 text-xs text-muted sm:text-sm">{flow.actors[key][1]}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="relative py-2">
+        <div aria-hidden="true" class="lifelines">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        {flow.steps.map(({ from, to, paths, message, lost }, index) => (
+          <label
+            class="message"
+            data-paths={paths?.join(' ')}
+            data-left={from === 'client' || to === 'client'}
+            data-back={to === 'client' || from === 'provider'}
+            data-lost={lost}
+          >
+            <input hidden type="radio" class="sr-only" name="payment-step" value={index} />
+            <span class="sr-only">
+              {flow.actors[from][0]} → {flow.actors[to][0]} ·{' '}
+            </span>
+            <span class="wire">{message}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+    <div class="rounded-2xl bg-surface p-3 min-[375px]:p-5 sm:p-7">
+      <div
+        hidden
+        data-controls
+        class="mb-5 flex flex-wrap justify-between gap-2 border-b border-rule pb-4"
+      >
+        <button type="button" data-prev>
+          <Icon name="arrow-left" class="size-4" />
+          {flow.previous}
+        </button>
+        <button type="button" data-next>
+          {flow.next}
+          <Icon name="arrow-right" class="size-4" />
+        </button>
+      </div>
+      <div data-live-step>
+        <p hidden data-position class="mb-2 font-mono text-sm text-technical">
+          {flow.step} <span></span>
+        </p>
+        {flow.steps.map(({ from, to, paths, message, detail, state }) => (
+          <div class="explanation" data-paths={paths?.join(' ')}>
+            <p class="text-sm text-muted">
+              {flow.actors[from][0]} → {flow.actors[to][0]}
+            </p>
+            <h3 class="mt-1 font-display text-xl font-extrabold tracking-tight">{message}</h3>
+            <p class="mt-2 leading-relaxed text-pretty">{detail}</p>
+            <p class="mt-5 text-sm text-muted">{flow.state}</p>
+            <p class="mt-1 font-mono text-sm text-technical">{state}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('#payment-flow')
+  if (root) {
+    const choices = root.querySelectorAll<HTMLInputElement>('[name="payment-outcome"]')
+    const messages = Array.from(root.querySelectorAll<HTMLInputElement>('[name="payment-step"]'))
+    const explanations = root.querySelectorAll<HTMLElement>('.explanation')
+    const previous = root.querySelector<HTMLButtonElement>('[data-prev]')!
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!
+    const position = root.querySelector<HTMLElement>('[data-position]')!
+    let active: HTMLInputElement[] = []
+    let current = 0
+
+    function show(index: number) {
+      const selected = active[index]
+      if (!selected) return
+      current = index
+      selected.checked = true
+      previous.setAttribute('aria-disabled', String(index === 0))
+      next.setAttribute('aria-disabled', String(index === active.length - 1))
+      position.querySelector('span')!.textContent = `${index + 1} / ${active.length}`
+      explanations.forEach((item, i) => (item.hidden = i !== Number(selected.value)))
+    }
+
+    function selectPath(outcome: string, initial = false) {
+      active = messages.filter((input) => {
+        const paths = input.parentElement!.dataset['paths']
+        return !paths || paths.split(' ').includes(outcome)
+      })
+      // Switch directly to the provider's answer when comparing outcomes.
+      show(
+        initial ? 0 : active.findIndex((input) => input.parentElement!.hasAttribute('data-paths')),
+      )
+    }
+
+    choices.forEach((choice) => {
+      choice.addEventListener('change', () => selectPath(choice.value))
+      if (choice.checked) selectPath(choice.value, true)
+    })
+    messages.forEach((input) => {
+      input.addEventListener('change', () => show(active.indexOf(input)))
+      input.hidden = false
+    })
+    previous.addEventListener('click', () => show(current - 1))
+    next.addEventListener('click', () => show(current + 1))
+    root.querySelector<HTMLElement>('[data-controls]')!.hidden = false
+    const live = root.querySelector('[data-live-step]')!
+    live.setAttribute('role', 'status')
+    live.setAttribute('aria-atomic', 'true')
+    position.hidden = false
+    root.setAttribute('data-interactive', '')
+  }
+</script>
+
+<style>
+  /* Native radios keep the diagram and all matching notes readable without scripts. */
+  #payment-flow:has([value='confirmed']:checked) [data-paths]:not([data-paths~='confirmed']),
+  #payment-flow:has([value='review']:checked) [data-paths]:not([data-paths~='review']),
+  #payment-flow:has([value='declined']:checked) [data-paths]:not([data-paths~='declined']),
+  #payment-flow:has([value='cancel']:checked) [data-paths]:not([data-paths~='cancel']),
+  [hidden] {
+    display: none;
+  }
+  #payment-flow:not([data-interactive]) .explanation + .explanation {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .option,
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.5rem clamp(0.5rem, 1.25vw, 1rem);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 99px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-canvas);
+  }
+  .option:hover,
+  button:hover {
+    border-color: var(--color-accent);
+  }
+  .option:has(:checked),
+  button[data-next] {
+    border-color: var(--color-action);
+    background: var(--color-action);
+    color: white;
+  }
+  button[aria-disabled='true'] {
+    color: var(--color-muted);
+    background: transparent;
+    border-color: var(--color-rule);
+    cursor: default;
+  }
+  @media (max-width: 374px) {
+    button {
+      font-size: 0.8125rem;
+      gap: 0.25rem;
+    }
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .sequence {
+    padding: clamp(0.5rem, 1.5vw, 1.5rem);
+    border: 1px solid color-mix(in srgb, var(--color-technical) 24%, transparent);
+    border-radius: 1.25rem;
+    background: light-dark(#f0f7f6, #0d2027);
+    text-align: center;
+    counter-reset: message;
+  }
+  .lifelines {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+  }
+  .lifelines i {
+    border-left: 1px dashed var(--color-muted);
+    opacity: 0.65;
+  }
+  .message {
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-height: 46px;
+    border-radius: 0.5rem;
+    counter-increment: message;
+    color: var(--color-technical);
+  }
+  .message::before {
+    content: counter(message, decimal-leading-zero);
+    position: absolute;
+    left: 3%;
+    font: 400 0.75rem var(--font-mono);
+    color: var(--color-muted);
+  }
+  [data-interactive] .message {
+    cursor: pointer;
+  }
+  [data-interactive] .message:hover {
+    background: color-mix(in srgb, var(--color-canvas) 60%, transparent);
+  }
+  .message:has(:checked) {
+    background: var(--color-canvas);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+    color: var(--color-accent);
+  }
+  .wire {
+    position: relative;
+    width: calc(100% / 3);
+    margin-left: 50%;
+    border-bottom: 2px solid;
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+    font-weight: 700;
+    padding-bottom: 2px;
+    margin-bottom: 0.45rem;
+  }
+  [data-left='true'] .wire {
+    margin-left: calc(100% / 6);
+  }
+  .wire::after {
+    content: '';
+    position: absolute;
+    right: 1px;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+  }
+  [data-back='true'] .wire::after {
+    right: auto;
+    left: 1px;
+    transform: rotate(-135deg);
+  }
+  [data-lost='true'] .wire {
+    color: var(--color-warning);
+    border-bottom-style: dashed;
+  }
+  [data-lost='true'] .wire::after {
+    content: '×' / '';
+    border: none;
+    width: auto;
+    height: auto;
+    bottom: -0.58em;
+    left: -0.3em;
+    font: 700 1.125rem/1 var(--font-mono);
+    transform: none;
+  }
+  @media (forced-colors: active) {
+    .option:has(:checked),
+    .message:has(:checked) {
+      outline: 3px solid Highlight;
+      outline-offset: -4px;
+    }
+  }
+</style>

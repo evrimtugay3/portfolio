@@ -3,7 +3,7 @@ caseId: portal-modernization
 locale: en
 slug: portal-modernization
 status: published
-order: 1
+order: 3
 title: Where did my application go?
 category: Citizen portal modernization
 summary: A new status filter makes a submitted application disappear. I trace the problem from the page controls to the query that supplies the list.
@@ -44,5 +44,6 @@ record could appear on two pages even when the data hasn’t changed.
 I’d compare the record IDs and available actions on the old and new
 screens for the same fictional account. I’d also delay an earlier
 request to check that its response can’t replace a newer result.
-The example below isolates the page reset. The linked SQLite test checks
-record access and ordering separately.
+Try the two filters below, open a record and go back. You can also release
+a delayed reply after a new search. The SQLite test checks record access
+and ordering separately.

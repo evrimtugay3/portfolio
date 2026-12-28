@@ -2,26 +2,26 @@
 
 [English](https://portfolio.evrimmutlu.io/en/) · [Türkçe](https://portfolio.evrimmutlu.io/tr/) · [Release case study](https://portfolio.evrimmutlu.io/en/case-studies/portfolio-release/) · [CI](https://github.com/evrimtugay3/portfolio/actions/workflows/ci.yml)
 
-I build citizen portals, integrate payment services and modernize .NET
-APIs for public institutions. This bilingual portfolio explains the
+I’m a senior full-stack .NET engineer. I build citizen portals, integrate
+payment services and modernize legacy applications for public services. This bilingual portfolio explains the
 decisions behind that work through independent examples with invented data.
 
-![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
+![Evrim Tugay Mutlu, Senior Full-Stack .NET Engineer](public/social-en.png)
 
 Astro generates 18 pages in each language. Five featured studies follow a
-portal search, payment uncertainty, a legacy API client, a report and a
-scheduled job. A separate file intake case, a release rehearsal and three
+payment through a timeout, a job handoff, a portal filter, an older API
+client and an incorrect report. A separate file intake case, a release rehearsal and three
 personal projects round out the collection.
 
 ## Engineering cases
 
 | Question | English | Türkçe |
 | --- | --- | --- |
-| Why did a status filter hide an application? | [Citizen portals](src/content/case-studies/en/portal-modernization.md) | [Vatandaş portalları](src/content/case-studies/tr/portal-modernization.md) |
 | Did the payment go through? | [Payment timeouts](src/content/case-studies/en/payment-timeouts.md) | [Ödeme zaman aşımı](src/content/case-studies/tr/payment-timeouts.md) |
+| Can the former owner overwrite a result? | [Job ownership](src/content/case-studies/en/job-ownership.md) | [Görev devri](src/content/case-studies/tr/job-ownership.md) |
+| Why did a status filter hide an application? | [Citizen portals](src/content/case-studies/en/portal-modernization.md) | [Vatandaş portalları](src/content/case-studies/tr/portal-modernization.md) |
 | Will an older client understand the response? | [API compatibility](src/content/case-studies/en/api-permissions.md) | [API uyumluluğu](src/content/case-studies/tr/api-permissions.md) |
 | Can a correct total hide a missing row? | [Report generation](src/content/case-studies/en/report-generation.md) | [Rapor üretimi](src/content/case-studies/tr/report-generation.md) |
-| Can the former owner overwrite a result? | [Job ownership](src/content/case-studies/en/job-ownership.md) | [Görev devri](src/content/case-studies/tr/job-ownership.md) |
 | What if file type signals disagree? | [File intake](src/content/case-studies/en/file-intake.md) | [Dosya kabulü](src/content/case-studies/tr/file-intake.md) |
 | Can a healthy site have a missing page? | [Release checks](src/content/case-studies/en/portfolio-release.md) | [Yayın kontrolleri](src/content/case-studies/tr/portfolio-release.md) |
 
@@ -35,6 +35,11 @@ checks run with `node --test tests/unit/decisions.test.ts`.
 For the late-write example, run `node --test tests/unit/ownership.test.ts`.
 The same [SQL statement](src/examples/save-availability.sql) appears in
 both language versions and runs against an in-memory test database.
+
+The [career and evidence decision](docs/decisions/0010-career-and-experiments.md)
+explains the two résumé outputs. The [PostgreSQL lab](docs/experiments/postgres.md)
+documents two competing sessions and a separate timing exercise. The
+measurements describe synthetic rows only.
 
 ## Run locally
 
@@ -79,7 +84,9 @@ npm run verify
 | `npm run test:content` | Build an isolated copy with a missing translation, then repair it and rebuild. |
 | `npm run check` | Check formatting without writing, lint, type-check and run unit and integration tests. |
 | `npm run build` | Write static HTML and assets under `dist/`. |
-| `npm run assets` | Regenerate the checked-in résumé PDFs and social images with Chromium. Rebuild afterward. |
+| `npm run assets` | Regenerate the public résumé PDFs, workshop samples and social images with Chromium. Rebuild afterward. |
+| `npm run test:postgres` | Run the optional isolated lab after the separate setup described above. |
+| `npm run assets:application` | Read one email from standard input and export only local application PDFs. |
 | `npm run preview` | Serve the latest build locally. |
 | `npm run test:e2e` | Start a separate preview on port 4327 and test the existing build in Chromium. |
 | `npm run verify` | Run checks, build and run browser tests in order. |
@@ -147,7 +154,6 @@ and packaging steps. [Example values](.env.example) document the defaults.
 | --- | --- |
 | `SITE_ORIGIN` | A bare HTTPS origin enables canonical links, language alternates and sitemap entries. Use `https://portfolio.example` in an isolated test. |
 | `SITE_INDEXABLE` | Only `true` enables indexing. This requires a valid `SITE_ORIGIN`. Defaults to `false`. |
-| `PORTFOLIO_PUBLIC_EMAIL` | Adds a public email address, mail link and optional clipboard control on both contact pages. Use only an address approved for publication. |
 
 An origin alone leaves indexing disabled. The workflow reads only
 `SITE_ORIGIN` and `SITE_INDEXABLE` from Actions variables on `main`.

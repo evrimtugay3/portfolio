@@ -1,4 +1,5 @@
 ---
+import { careerFor } from '../../data/career'
 import Icon from '../../components/Icon.astro'
 import {
   contributions,
@@ -21,6 +22,7 @@ interface Props {
 const { locale } = Astro.props
 const text = profile[locale]
 const pdf = `/resume/evrim-tugay-mutlu-${locale}.pdf`
+const [current, ...previous] = careerFor(locale)
 const articles = await getArticles()
 const cases = caseLinksFor(articles, locale)
 const selected = articles
@@ -33,7 +35,7 @@ const selected = articles
     <h1 class="font-display text-4xl font-extrabold tracking-[-0.06em] after:text-accent after:content-['.'] sm:text-6xl">
       {text.resume}
     </h1>
-    <div class="flex flex-wrap gap-2 text-sm font-semibold sm:gap-3 sm:text-base">
+    <div class="resume-actions flex flex-wrap gap-2 text-sm font-semibold sm:gap-3 sm:text-base">
       <a
         download
         href={pdf}
@@ -90,11 +92,19 @@ const selected = articles
       {text.summary}
     </p>
     <section>
-      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2 print:mb-3">
-        <h3>{text.experienceLabel}</h3>
-        <p class="font-mono text-sm text-technical print:text-[10pt]">{text.period}</p>
+      <h3 class="mb-4">{text.experienceLabel}</h3>
+      <div class="job">
+        <h4>
+          {current.role} · {current.field}
+        </h4>
+        <span>{current.period}</span>
       </div>
-      <ul class="space-y-4 print:space-y-2.5">
+      <p class="job-focus text-muted">
+        {locale === 'en'
+          ? 'I designed shared reporting and file services, including file migrations that could resume after an interruption.'
+          : 'Ortak rapor ve dosya servislerini tasarladım. Dosya aktarımı kesintiden sonra kaldığı yerden devam edebiliyordu.'}
+      </p>
+      <ul class="decisions">
         {contributions
           .filter((item) => item.resume)
           .map((item) => {
@@ -113,11 +123,28 @@ const selected = articles
                     item[locale].title
                   )}
                 </h4>
-                <p class="text-pretty text-muted">{item[locale].summary}</p>
+                <p class="text-pretty text-muted">
+                  {item[locale].summary}{' '}
+                  {item.id === 'payments' &&
+                    (locale === 'en'
+                      ? 'I used transaction tracking and idempotency to address repeat requests after a timeout.'
+                      : 'Yanıt geciktiğinde yinelenen istekleri yönetmek için işlem takibi ve idempotans kullandım.')}
+                </p>
               </li>
             )
           })}
       </ul>
+      {previous.map((job) => (
+        <div class="past-role">
+          <div class="job">
+            <h4>
+              {job.role} · {job.field}
+            </h4>
+            <span>{job.period}</span>
+          </div>
+          <p class="text-muted">{job.scope}</p>
+        </div>
+      ))}
     </section>
     <section>
       <h3 class="mb-4 print:mb-3">{text.skills.title}</h3>
@@ -131,7 +158,7 @@ const selected = articles
       </dl>
     </section>
     {selected.length > 0 && (
-      <section>
+      <section class="selected">
         <h3 class="mb-4 print:mb-3">{text.projects}</h3>
         <ul class="space-y-4 print:space-y-2.5">
           {selected.map(({ entry, path }) => (
@@ -150,6 +177,9 @@ const selected = articles
     <section>
       <h3 class="mb-2 print:mb-1">{text.educationLabel}</h3>
       <p>{text.education}</p>
+      <p class="mt-2 print:mt-0">
+        <strong>{text.languagesLabel}</strong> · {text.languages}
+      </p>
     </section>
   </article>
 </SiteLayout>
@@ -168,6 +198,56 @@ const selected = articles
     font: 800 1.45rem/1.2 var(--font-display);
     letter-spacing: -0.045em;
   }
+
+  .job {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .job h4 {
+    font-size: 1.07em;
+    font-weight: 750;
+  }
+  .job span {
+    font: 0.9em var(--font-mono);
+    color: var(--color-technical);
+  }
+  .job-focus,
+  .past-role p {
+    margin-top: 0.45rem;
+  }
+  .decisions li {
+    margin-top: 0.8rem;
+  }
+  .past-role {
+    border-top: 1px solid var(--color-rule);
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+  }
+  @media screen and (max-width: 480px) {
+    .resume-actions {
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .resume-actions :is(a, button) {
+      font-size: 0.82rem;
+      padding-inline: 0.5rem;
+    }
+    .resume-actions [download] {
+      padding-inline: 0.8rem;
+    }
+    .resume-actions button {
+      border: none;
+      padding-inline: 0.1rem;
+    }
+    .resume-actions :is(button, a:not([download])) :global(svg) {
+      display: none;
+    }
+  }
   @media (scripting: none) {
     button {
       display: none;
@@ -176,7 +256,7 @@ const selected = articles
   @media print {
     @page {
       size: A4;
-      margin: 15mm;
+      margin: 12mm 14mm;
     }
     :global(body#top > header),
     :global(body#top > footer),
@@ -192,16 +272,78 @@ const selected = articles
       padding: 0;
       background: white;
     }
+    article,
+    article * {
+      font-family: Arial, 'Liberation Sans', sans-serif !important;
+      letter-spacing: normal !important;
+      font-kerning: none;
+      font-variant-ligatures: none;
+    }
     article {
-      font-size: 10.5pt;
-      line-height: 1.35;
+      font-size: 10.4pt;
+      line-height: 1.32;
+    }
+    article > div:first-child {
+      gap: 6pt;
+    }
+    article > div:first-child p {
+      font-size: 12pt;
+      margin-top: 3pt;
+    }
+    article address {
+      line-height: 1.23;
+      font-size: 9.5pt;
+    }
+    article > p {
+      margin: 7pt 0 0;
+      max-width: none;
+      font-size: 10.3pt;
+      line-height: 1.3;
     }
     section {
-      margin-top: 13pt;
-      padding-top: 11pt;
+      margin-top: 8pt;
+      padding-top: 6pt;
     }
     h3 {
-      font-size: 14pt;
+      font-size: 12pt;
+      margin-bottom: 4pt;
+    }
+    .job {
+      font-size: 10pt;
+    }
+    .job span {
+      font-size: 9.5pt;
+    }
+    .job-focus,
+    .past-role p {
+      margin-top: 1pt;
+    }
+    .past-role {
+      border: 0;
+      margin-top: 7pt;
+      padding: 0;
+      break-inside: avoid;
+    }
+    .decisions li {
+      margin-top: 4pt;
+      break-inside: avoid;
+    }
+    .decisions h4,
+    .decisions p,
+    .selected h4,
+    .selected p {
+      display: inline;
+    }
+    .decisions h4,
+    .selected h4 {
+      margin-right: 0.4em;
+    }
+    dl {
+      row-gap: 1pt;
+      column-gap: 9pt;
+    }
+    .selected li {
+      margin-block: 0 3pt;
     }
   }
 </style>

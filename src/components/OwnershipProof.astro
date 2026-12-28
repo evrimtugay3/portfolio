@@ -17,7 +17,7 @@ const text =
         after: 'B marked the slot as unavailable. A’s late update changed zero rows.',
         show: 'Inspect the statement used in the test',
         limit:
-          'The test checks the write condition in one process. PostgreSQL locking, lease acquisition and sending reminders are outside this example.',
+          'The test checks the write condition in one process. I tested locking and handoff separately in PostgreSQL below. Neither experiment sends reminders.',
       }
     : {
         title: 'Geciken güncellemeyi nasıl sınadım?',
@@ -30,7 +30,7 @@ const text =
           'B, randevu saatini dolu olarak işaretledi. A’nın geciken güncellemesi hiçbir satırı değiştirmedi.',
         show: 'Testte kullanılan SQL sorgusunu incele',
         limit:
-          'Bu deney tek süreçte yalnızca yazma koşulunu sınar. PostgreSQL kilitleri, görevin nasıl devralındığı ve hatırlatma gönderimi kapsam dışında.',
+          'Bu deney tek süreçte yalnızca yazma koşulunu sınar. Kilitlemeyi ve görev devrini aşağıdaki PostgreSQL deneyinde ayrıca sınadım. İki deney de hatırlatma göndermiyor.',
       }
 ---
 

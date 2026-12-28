@@ -3,7 +3,7 @@ caseId: api-permissions
 locale: tr
 slug: api-yetkileri
 status: published
-order: 3
+order: 4
 title: Eski API istemcisi çalışmaya devam eder mi?
 category: API modernizasyonu
 summary: Bir kütüphane kataloğunda API yanıtındaki küçük bir değişiklik, yılı yanlış yazan okurun “Kitap bulunamadı” mesajıyla karşılaşmasına yol açabilir.
@@ -35,15 +35,12 @@ HTTP 200 ile boş dizi döndürmek, okura aradığı yılda yayımlanmış bir
 kitap olmadığı izlenimini verir. Okur, tek bir karakteri düzelterek
 bulabileceği kitabı aramaktan vazgeçebilir.
 
-## Geçişi nasıl planlardım?
+## Uyarlayıcı neyi değiştiriyor?
 
-İstemci ve servis farklı tarihlerde güncelleniyorsa eski uç noktaya
-geçici bir uyarlayıcı eklerdim. Uyarlayıcı, `items` alanındaki listeyi
-çıkarıp doğrudan döndürür, doğrulama hatalarını olduğu gibi iletirdi.
-Son istemci de yeni sürüme geçtiğinde uyarlayıcıyı kaldırırdım. İki
-tarafı birlikte güncellemek ve gerekirse birlikte geri almak mümkünse
-tek seferde geçiş yapardım. Böylece ekibin iki farklı yanıt biçimini
-desteklemesi gerekmezdi.
+Kurgusal katalogdaki uyarlayıcı, başarılı yanıtta `items` alanını açıp
+eski istemcinin beklediği diziyi döndürüyor. Yıl hatalıysa doğrulama
+mesajını koruyor. Her hatayı boş diziye çevirmek istemciyi çalışır
+tutabilirdi ama okuru yanlış yönlendirirdi.
 
 ## Örnek istemcide ne değişti?
 

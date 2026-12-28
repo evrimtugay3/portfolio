@@ -132,8 +132,19 @@ fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
   selected résumé contribution to its localized article. Rebuild both
   PDFs and sharing images with the public portfolio origin.
 - Review the Git diff, evidence limits, bilingual copy, generated files and
-  local checks with the owner before public delivery. No release has been
-  made for this phase.
+  local checks with the owner before public delivery. Release `26e5ce5`
+  was published after CI and verified over HTTPS on 28 December 2026.
+
+## Phase 11 · Senior engineering evidence
+
+- [Decision 0010](docs/decisions/0010-career-and-experiments.md) records
+  bilingual role history, private application copies and print checks.
+- Keep the portal and payment exercises keyboard accessible. Compare the
+  real PostgreSQL snapshot with the synthetic SQL control, and the report
+  fixtures with the expected rows. Keep operational results separate.
+- Before publishing, review the anonymous timeline, the five case links,
+  the full diff and the release allowlist. Run the controlled delivery
+  checks for the approved revision. No Phase 11 release has been made.
 
 ## Learning outcomes and release evidence
 

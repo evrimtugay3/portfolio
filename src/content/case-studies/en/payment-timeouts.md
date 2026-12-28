@@ -3,7 +3,7 @@ caseId: payment-timeouts
 locale: en
 slug: payment-timeouts
 status: published
-order: 2
+order: 1
 title: Did the payment go through?
 category: Payment integration
 summary: A customer clicks Pay and the request times out. How can the service check the first payment without risking a second charge?

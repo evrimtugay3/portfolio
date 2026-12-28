@@ -248,6 +248,18 @@ const scenarios = {
 } satisfies Record<string, Record<Locale, Scenario>>
 
 export type CaseId = keyof typeof scenarios
+type Shortcut = { href: string; en: string; tr: string }
+export const shortcuts: Partial<Record<CaseId, Shortcut>> = {
+  'payment-timeouts': {
+    href: '#payment-flow',
+    en: 'Trace a payment',
+    tr: 'Ödemeyi adım adım izle',
+  },
+  'job-ownership': { href: '#postgres', en: 'PostgreSQL experiment', tr: 'PostgreSQL deneyi' },
+  'portal-modernization': { href: '#portal-lab', en: 'Try the portal', tr: 'Portalı dene' },
+  'api-permissions': { href: '#decision', en: 'Migration decision', tr: 'Geçiş kararı' },
+  'report-generation': { href: '#decision', en: 'Explore the services', tr: 'Servisleri incele' },
+}
 export const projectReading: Readonly<Partial<Record<string, CaseId>>> = {
   inkstone: 'payment-timeouts',
   questpdf: 'report-generation',

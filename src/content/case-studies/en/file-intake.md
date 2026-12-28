@@ -18,6 +18,14 @@ with S3-compatible object storage. For incoming files I worked on a list of
 allowed extensions, MIME type validation and checks against the signature bytes
 that help identify a format.
 
+## Moving existing files
+
+I designed file migrations that could resume after an interruption. That is
+a different problem from validating a new upload. To check a migration
+today, I would interrupt a synthetic batch after a file was stored but
+before progress was recorded. After restarting, I would compare the
+source and destination lists, including duplicate entries and file sizes.
+
 ## A fictional document upload
 
 Imagine a form that accepts PDF documents. An application submits a file

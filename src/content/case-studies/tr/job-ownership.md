@@ -3,7 +3,7 @@ caseId: job-ownership
 locale: tr
 slug: is-sahipligi
 status: published
-order: 5
+order: 2
 title: Hangi sürecin sonucu kaydedilmeli?
 category: Dağıtık sistemler
 summary: Bir arka plan işini başka bir süreç devralıyor. İlk süreç eski randevu listesiyle geri döndüğünde dolu bir saat yeniden boş görünebilir mi?
@@ -13,9 +13,9 @@ tech: [ASP.NET Core, Coravel, PostgreSQL, xUnit]
 ## Randevu sistemindeki katkım
 
 Vatandaşların ve personelin kullandığı bir randevu sisteminin
-yenilenmesine katkıda bulundum. Birden fazla servis örneği arasından
-zamanlanmış bir işi hangisinin üstleneceğini belirlemek için ekiple
-birlikte Coravel ve PostgreSQL üzerinde çalıştım. Bu düzende bir süreç
+yenilenmesine katkıda bulundum. İşleri Coravel ile zamanladım.
+Birden çok servis örneği çalışırken işi hangisinin üstleneceğini
+PostgreSQL üzerinden belirledim. Bu düzende bir süreç
 işi belirli bir süre için üstleniyor. Bu süreli sahipliğe “lease” deniyor.
 
 ## İki süreç, iki farklı sonuç

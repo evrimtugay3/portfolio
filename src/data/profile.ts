@@ -15,13 +15,14 @@ export function profileUrlLabel(url: string) {
 }
 
 const english = {
-  role: 'Full-Stack .NET Developer',
-  education: 'Computer Engineering',
+  role: 'Senior Full-Stack .NET Engineer',
+  education: 'B.Sc. in Computer Engineering, Çankaya University (2014 - 2020)',
+  languagesLabel: 'Languages',
+  languages: 'Turkish (native), English (C2)',
   educationLabel: 'Education',
   location: 'Ankara, Türkiye',
   experienceLabel: 'Professional experience',
   locationLabel: 'Location',
-  period: 'Since December 2020',
   years: '6+ years',
   projects: 'Selected work',
   cases: 'Engineering case studies',
@@ -30,10 +31,10 @@ const english = {
   download: 'Download PDF',
   resume: 'Résumé',
   summary:
-    'I’ve spent over six years building .NET software, from citizen portal forms and payment integrations to REST APIs and document services.',
+    'I build .NET software for public services and healthcare. In over six years I’ve built citizen portals, integrated payments and modernized legacy systems.',
   about: {
     title: 'About me',
-    lead: 'I’m Evrim, a full-stack .NET developer in Ankara. I work on the services behind payments and document processing, and on the screens people use to apply for public services.',
+    lead: 'I’m Evrim, a senior full-stack .NET engineer in Ankara. I previously developed queue software for hospitals. Today I build citizen portals, payment integrations and the services that generate and store documents.',
     workTitle: 'Working across the stack',
     work: 'A payment request times out. The person paying wants to know whether to try again. To answer that question, I have to know what the provider can confirm and what our service has already recorded. I enjoy following that decision all the way from the API contract to the wording on a button.',
     projectsTitle: 'After hours',
@@ -43,9 +44,7 @@ const english = {
   experience: {
     title: 'Experience',
     lead: 'I’ve designed application forms, integrated payment providers and modernized .NET APIs for public services. Here are the decisions I made and the systems I worked on with my teams.',
-    earlier:
-      'From December 2020 to September 2021, I worked on queue management with .NET and SQL Server and contributed to a React interface for a network monitoring product.',
-    earlierLabel: 'Earlier work',
+    earlierLabel: 'Previous roles',
   },
   skills: {
     title: 'Skills',
@@ -56,20 +55,18 @@ const english = {
     lead: 'I’m interested in senior full-stack roles where I can work on .NET services and the interfaces they support. Tell me about your team on LinkedIn.',
     linkedin: 'View my LinkedIn profile',
     github: 'Explore my code on GitHub',
-    copy: 'Copy email',
-    copied: 'Email copied',
-    manual: 'Select the email address to copy it manually.',
   },
 }
 
 const turkish: typeof english = {
-  role: 'Full-Stack .NET Geliştirici',
-  education: 'Bilgisayar Mühendisliği',
+  role: 'Kıdemli Full-Stack .NET Mühendisi',
+  education: 'Çankaya Üniversitesi, Bilgisayar Mühendisliği Lisans (2014 - 2020)',
+  languagesLabel: 'Diller',
+  languages: 'Türkçe (ana dil), İngilizce (C2)',
   educationLabel: 'Eğitim',
   location: 'Ankara, Türkiye',
   experienceLabel: 'Mesleki deneyim',
   locationLabel: 'Konum',
-  period: 'Aralık 2020’den beri',
   years: '6+ yıl',
   projects: 'Seçili projeler',
   cases: 'Mühendislik vakaları',
@@ -78,10 +75,10 @@ const turkish: typeof english = {
   download: 'PDF indir',
   resume: 'Özgeçmiş',
   summary:
-    'Altı yılı aşkın süredir .NET ile çalışıyorum. Vatandaş portallarında başvuru ekranları, ödeme entegrasyonları, REST API’leri ve belge servisleri geliştirdim.',
+    'Altı yılı aşkın süredir kamu ve sağlık alanında .NET ile çalışıyorum. Başvuru ekranları ve ödeme servisleri geliştiriyor, eski uygulamaları yeni API’lere taşıyorum.',
   about: {
     title: 'Hakkımda',
-    lead: 'Ben Evrim. Ankara’da full-stack .NET geliştiricisi olarak çalışıyorum. Ödeme ve belge işlemlerini yürüten servisler ile vatandaşların başvuru yaptığı ekranlar geliştiriyorum.',
+    lead: 'Ben Evrim. Ankara’da kıdemli full-stack .NET mühendisi olarak çalışıyorum. Daha önce hastaneler için sıra yönetimi yazılımı geliştirdim. Bugün vatandaş portalları, ödeme entegrasyonları ve belgeleri oluşturup saklayan servisler geliştiriyorum.',
     workTitle: 'Servisten ekrana',
     work: 'Ödeme isteği zaman aşımına uğradığında kullanıcı tekrar denemesi gerekip gerekmediğini bilmek istiyor. Bunu söyleyebilmek için sağlayıcının neyi doğrulayabildiğini ve bizim o ana kadar ne kaydettiğimizi bilmeliyim. İşimin en sevdiğim yanı, serviste aldığım bir kararın ekrandaki düğmeye kadar nasıl yansıdığını görmek.',
     projectsTitle: 'İş dışında',
@@ -91,8 +88,6 @@ const turkish: typeof english = {
   experience: {
     title: 'Deneyim',
     lead: 'Kamu hizmetlerinde başvuru ekranlarından ödeme entegrasyonlarına ve eski API’lerin yenilenmesine kadar farklı alanlarda çalıştım. Burada kendi kararlarımı ve ekiplerimle birlikte yürüttüğüm işleri anlatıyorum.',
-    earlier:
-      'Aralık 2020 ile Eylül 2021 arasında .NET ve SQL Server ile sıra ve banko yönetimi üzerine çalıştım. Bir ağ izleme ürününün React arayüzüne de katkıda bulundum.',
     earlierLabel: 'Önceki çalışmalarım',
   },
   skills: {
@@ -104,9 +99,6 @@ const turkish: typeof english = {
     lead: '.NET servisleriyle kullanıcı arayüzlerini birlikte ele alabileceğim kıdemli full-stack geliştirici pozisyonlarıyla ilgileniyorum. Bana LinkedIn’den ulaşabilirsiniz.',
     linkedin: 'LinkedIn profilimi açın',
     github: 'GitHub’daki çalışmalarımı inceleyin',
-    copy: 'E-postayı kopyala',
-    copied: 'E-posta kopyalandı',
-    manual: 'E-posta adresini seçip elle kopyalayabilirsiniz.',
   },
 }
 
@@ -115,26 +107,6 @@ export const profile: Record<Locale, typeof english> = { en: english, tr: turkis
 type Contribution = { title: string; summary: string; detail: string }
 
 export const contributions = [
-  {
-    id: 'applications',
-    caseId: 'portal-modernization',
-    resume: true,
-    tools: ['Razor', 'DevExtreme', 'Entity Framework Core', 'Oracle'],
-    en: {
-      title: 'Citizen portals',
-      summary:
-        'Designed and built registration and licensing forms for citizen portals and implemented server-side validation in .NET.',
-      detail:
-        'I worked across .NET Framework applications and newer ASP.NET Core services, connecting form submissions to business rules and integrations with other systems.',
-    },
-    tr: {
-      title: 'Vatandaş portalları',
-      summary:
-        'Vatandaş portallarında sicil ve ruhsat başvuru ekranlarını tasarlayıp geliştirdim. Sunucu tarafındaki doğrulama kurallarını .NET ile uyguladım.',
-      detail:
-        'Eski .NET Framework uygulamaları ve ASP.NET Core servisleri üzerinde çalıştım. Formlardan gelen bilgileri iş kurallarına göre işleyen ve diğer sistemlere aktaran akışlara katkıda bulundum.',
-    },
-  },
   {
     id: 'payments',
     caseId: 'payment-timeouts',
@@ -145,14 +117,53 @@ export const contributions = [
       summary:
         'Designed and built a .NET payment service for charges, status inquiries and cancellations across REST and SOAP integrations.',
       detail:
-        'I worked on idempotency and transaction tracking so a caller could check the original payment when a provider was slow to reply.',
+        'I designed the transaction tracking and idempotency logic so the caller could check an existing payment after a timeout.',
     },
     tr: {
       title: 'Ödeme entegrasyonu',
       summary:
         'Tahsilat, durum sorgulama ve iptal işlemleri için REST ve SOAP servisleriyle çalışan bir .NET ödeme servisi tasarlayıp geliştirdim.',
       detail:
-        'Sağlayıcıdan yanıt geciktiğinde ilk ödemenin durumunu sorgulayabilmek için işlem takibi üzerinde çalıştım. Yinelenen isteklerde mükerrer tahsilat riskini azaltmak için idempotansı ele aldım.',
+        'Yanıt geciktiğinde ilk işlemin sorgulanabilmesi için ödeme takibini tasarladım. Yinelenen isteklerde ikinci kez tahsilat riskini azaltmak için idempotans kullandım.',
+    },
+  },
+  {
+    id: 'scheduling',
+    caseId: 'job-ownership',
+    resume: true,
+    tools: ['ASP.NET Core', 'Coravel', 'PostgreSQL', 'xUnit'],
+    en: {
+      title: 'Appointment scheduling',
+      summary:
+        'Coordinated scheduled jobs across service instances with Coravel and PostgreSQL leases.',
+      detail:
+        'I contributed to the modernization of an appointment system for citizens and staff. One challenge was deciding which worker could run a scheduled task.',
+    },
+    tr: {
+      title: 'Randevu yönetimi',
+      summary: 'Zamanlanmış işleri hangi sürecin üstleneceğini Coravel ve PostgreSQL ile yönettim.',
+      detail:
+        'Vatandaşların ve personelin kullandığı randevu sisteminin yenilenmesine katkıda bulundum. Bir görevi hangi sürecin üstleneceğini belirlemek bu çalışmanın bir parçasıydı.',
+    },
+  },
+  {
+    id: 'applications',
+    caseId: 'portal-modernization',
+    resume: true,
+    tools: ['Razor', 'DevExtreme', 'Entity Framework Core', 'Oracle'],
+    en: {
+      title: 'Citizen portals',
+      summary:
+        'Built registration and licensing forms in Razor and JavaScript and validated submissions in .NET.',
+      detail:
+        'I worked across .NET Framework applications and newer ASP.NET Core services, connecting form submissions to business rules and integrations with other systems.',
+    },
+    tr: {
+      title: 'Vatandaş portalları',
+      summary:
+        'Razor ve JavaScript ile sicil ve ruhsat başvuru ekranlarını geliştirdim. Gönderilen bilgileri .NET ile sunucuda doğruladım.',
+      detail:
+        'Eski .NET Framework uygulamaları ve ASP.NET Core servisleri üzerinde çalıştım. Formlardan gelen bilgileri iş kurallarına göre işleyen ve diğer sistemlere aktaran akışlara katkıda bulundum.',
     },
   },
   {
@@ -163,14 +174,14 @@ export const contributions = [
     en: {
       title: 'API modernization',
       summary:
-        'Consolidated legacy integrations into REST endpoints with permission checks. Worked on trace IDs to help teams follow requests across services.',
+        'Built REST endpoints with permission checks and trace IDs alongside existing WCF services.',
       detail:
         'I worked on API gateway integration and audit logging. The service needed to distinguish the operation a caller could perform from the records they could access.',
     },
     tr: {
       title: 'API modernizasyonu',
       summary:
-        'Eski entegrasyonları yetki denetimi yapan REST uç noktalarında birleştirdim. Servisler arası istek takibi için izleme kimlikleri üzerinde çalıştım.',
+        'Mevcut WCF servisleriyle birlikte çalışan, yetki denetimi ve istek takibi sunan REST API’leri geliştirdim.',
       detail:
         'API ağ geçidi entegrasyonu ve denetim kayıtları üzerinde çalıştım. İşlem yetkisiyle o işlemde erişilebilecek kayıtların kapsamını ayrı ele almak gerekiyordu.',
     },
@@ -183,36 +194,16 @@ export const contributions = [
     en: {
       title: 'Report and document generation',
       summary:
-        'Developed shared .NET services that process Word documents, generate PDFs and render QR codes and barcodes on Linux.',
+        'Designed and built a shared .NET service to turn Word templates into PDFs on Linux.',
       detail:
-        'I also worked on masking sensitive fields in documents. My personal QuestPDF project explores a separate approach to PDF generation.',
+        'I implemented barcode and QR rendering, worked on field masking and investigated native rendering dependencies in Linux containers. My personal QuestPDF project explores a separate approach to PDF generation.',
     },
     tr: {
       title: 'Raporlama ve belge üretimi',
       summary:
-        'Linux üzerinde Word belgelerini işleyen, PDF çıktısı hazırlayan, karekod ve barkod üreten ortak .NET servisleri geliştirdim.',
+        'Word şablonlarından Linux üzerinde PDF üreten ortak .NET servisini tasarlayıp geliştirdim.',
       detail:
-        'Belgelerdeki hassas alanların maskelenmesi üzerinde de çalıştım. Kişisel QuestPDF projemde ise PDF üretimi için farklı bir yaklaşımı inceliyorum.',
-    },
-  },
-  {
-    id: 'scheduling',
-    caseId: 'job-ownership',
-    resume: true,
-    tools: ['ASP.NET Core', 'Coravel', 'PostgreSQL', 'xUnit'],
-    en: {
-      title: 'Appointment scheduling',
-      summary:
-        'Worked on coordinating scheduled jobs across service instances using Coravel and PostgreSQL leases.',
-      detail:
-        'I contributed to the modernization of an appointment system for citizens and staff. One challenge was deciding which worker could run a scheduled task.',
-    },
-    tr: {
-      title: 'Randevu yönetimi',
-      summary:
-        'Zamanlanmış görevleri servis örnekleri arasında koordine etmek için Coravel ve PostgreSQL’de süreli görev sahipliği üzerinde çalıştım.',
-      detail:
-        'Vatandaşların ve personelin kullandığı randevu sisteminin yenilenmesine katkıda bulundum. Bir görevi hangi sürecin üstleneceğini belirlemek bu çalışmanın bir parçasıydı.',
+        'Barkod ve karekod üretimini geliştirdim. Hassas alanların maskelenmesi üzerinde çalıştım ve Linux konteynerlerindeki çizim bağımlılıklarını inceledim. Kişisel QuestPDF projemde ise PDF üretimi için farklı bir yaklaşımı inceliyorum.',
     },
   },
   {
@@ -225,7 +216,7 @@ export const contributions = [
       summary:
         'Built a shared file service with application-level permissions and format checks. Designed migration jobs that could resume after interruptions.',
       detail:
-        'I integrated S3-compatible object storage and checked file signatures alongside extensions and MIME types. Migration jobs could resume after an interruption.',
+        'I integrated S3-compatible storage and checked file signatures alongside extensions and MIME types. I kept document generation and storage in separate services.',
     },
     tr: {
       title: 'Dosya ve belge servisleri',
@@ -265,19 +256,19 @@ export const contributions = [
 export const skillGroupsFor = (locale: Locale) =>
   [
     {
-      tools: ['C#', '.NET', 'ASP.NET Core', 'REST', 'SOAP'],
+      tools: ['C#', '.NET Framework', 'ASP.NET Core', 'WCF', 'REST', 'OData', 'SOAP'],
       en: 'Backend and integration',
       tr: 'Backend ve entegrasyon',
       example: 'payments',
     },
     {
-      tools: ['SQL', 'PostgreSQL', 'Oracle', 'Entity Framework Core', 'MinIO'],
+      tools: ['PostgreSQL', 'Oracle', 'SQL Server', 'EF6', 'EF Core', 'Dapper', 'MinIO'],
       en: 'Data and storage',
       tr: 'Veri ve depolama',
       example: 'applications',
     },
     {
-      tools: ['JavaScript', 'Razor', 'jQuery', 'DevExtreme'],
+      tools: ['Razor', 'JavaScript', 'DevExtreme', 'React', 'jQuery'],
       en: 'Web applications',
       tr: 'Web uygulamaları',
       example: 'applications',

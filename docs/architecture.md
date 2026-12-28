@@ -25,9 +25,9 @@ to `/en/`. Both `/en/` and `/tr/` offer the same sections.
   `/{locale}/skills/`.
 - **Profile** pages use `/{locale}/about/`, `/{locale}/resume/` and
   `/{locale}/contact/`. The résumé offers print and PDF actions. Contact
-  links open the owner's professional profiles. An explicitly supplied
-  `PORTFOLIO_PUBLIC_EMAIL` adds a mail link and a clipboard action when
-  the browser supports it. The address becomes part of the built HTML.
+  links open the owner's professional profiles. The site does not read an
+  email address from the build environment. Only a private résumé export
+  can add one, after building the site.
 - **Missing routes** have a shared bilingual `404.html` with links to both
   home pages. Nginx returns HTTP 404 for unknown paths.
 
@@ -90,6 +90,18 @@ with the [unit tests](../tests/unit/portal-and-report.test.ts).
 The scheduling article imports its example from a static SQL file. The Node
 test reads that file directly and runs the statement in memory. The build
 embeds the SQL as text. Deployed HTML needs no database connection.
+
+## Career history and independent experiments
+
+[Career records](../src/data/career.ts) keep dated job titles separate
+from the professional headline. [The print decision](decisions/0010-career-and-experiments.md)
+covers application-only contact details and the two public PDFs.
+
+Payment and portal examples use local browser state with HTML fallbacks.
+The PostgreSQL result is a static snapshot checked by unit tests. A
+separate disposable server reproduces that example on demand. The
+two-page workshop samples use the same fictional rows as the comparison.
+No browser action sends a payment, changes a booking or calls a database.
 
 ## Metadata and release boundary
 

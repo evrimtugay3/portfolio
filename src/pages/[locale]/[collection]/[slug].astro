@@ -6,9 +6,14 @@ import EvidenceLinks from '../../../components/EvidenceLinks.astro'
 import ProjectArt from '../../../components/ProjectArt.astro'
 import ReleaseStudy from '../../../components/ReleaseStudy.astro'
 import CaseDiagram from '../../../components/CaseDiagram.astro'
+import DecisionRecord from '../../../components/DecisionRecord.astro'
+import LeaseExperiment from '../../../components/LeaseExperiment.astro'
+import PaymentFlow from '../../../components/PaymentFlow.astro'
+import PortalLab from '../../../components/PortalLab.astro'
+import { contributions } from '../../../data/profile'
 import CaseExample from '../../../components/CaseExample.astro'
 import OwnershipProof from '../../../components/OwnershipProof.astro'
-import { isProfessionalCase, projectReading, studyLabels } from '../../../data/studies'
+import { isProfessionalCase, projectReading, shortcuts, studyLabels } from '../../../data/studies'
 import { navigation } from '../../../data/navigation'
 import SiteLayout from '../../../layouts/SiteLayout.astro'
 import { getArticles } from '../../../lib/articles'
@@ -53,6 +58,8 @@ const professionalId =
   entry.collection === 'case-studies' && isProfessionalCase(entry.data.caseId)
     ? entry.data.caseId
     : undefined
+const contribution = contributions.find((item) => item.caseId === professionalId)?.[locale]
+const shortcut = professionalId && shortcuts[professionalId]
 const labels = studyLabels[locale]
 const { Content } = await render(entry)
 const listLabel = navigation[locale][entry.collection]
@@ -94,6 +101,15 @@ const listPath = pagePath(locale, entry.collection)
         <p class="mt-5 max-w-[44ch] leading-relaxed text-pretty text-muted sm:text-lg lg:text-xl">
           {summary}
         </p>
+        {contribution && (
+          <p
+            data-contribution
+            class="mt-4 max-w-[54ch] border-l-[3px] border-technical pl-4 text-pretty leading-relaxed"
+          >
+            <strong class="mr-1">{locale === 'en' ? 'My work' : 'Katkım'} ·</strong>
+            {contribution.summary}
+          </p>
+        )}
         {tech?.length ? (
           <ul
             aria-label={locale === 'en' ? 'Technologies' : 'Teknolojiler'}
@@ -105,12 +121,22 @@ const listPath = pagePath(locale, entry.collection)
           </ul>
         ) : null}
         {professionalId && (
-          <a
-            class="mt-5 inline-flex items-center gap-2 rounded-full bg-action px-5 py-3 font-semibold text-white hover:bg-ink hover:text-canvas"
-            href="#example"
-          >
-            {labels.detail} <Icon name="arrow-down" class="size-4" />
-          </a>
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a
+              class="inline-flex items-center gap-2 rounded-full bg-action px-5 py-3 font-semibold text-white hover:bg-ink hover:text-canvas"
+              href="#example"
+            >
+              {labels.detail} <Icon name="arrow-down" class="size-4" />
+            </a>
+            {shortcut && (
+              <a
+                href={shortcut.href}
+                class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline"
+              >
+                {shortcut[locale]} <Icon name="arrow-down" class="size-4" />
+              </a>
+            )}
+          </div>
         )}
         {professionalId && <EvidenceLinks {locale} work={professionalId} />}
         {entry.collection === 'projects' && entry.data.projectId === 'inkstone' && (
@@ -125,11 +151,40 @@ const listPath = pagePath(locale, entry.collection)
       {professionalId && <CaseDiagram id={professionalId} locale={locale} />}
     </header>
   )}
+  {(professionalId === 'api-permissions' || professionalId === 'report-generation') && (
+    <DecisionRecord {locale} kind={professionalId} />
+  )}
   <div class:list={['article-copy', { 'after-rehearsal': isRelease }]}>
     <Content />
   </div>
   {professionalId && <CaseExample id={professionalId} locale={locale} />}
-  {professionalId === 'job-ownership' && <OwnershipProof locale={locale} />}
+  {professionalId === 'payment-timeouts' && <PaymentFlow {locale} />}
+  {professionalId === 'portal-modernization' && <PortalLab {locale} />}
+  {professionalId === 'job-ownership' && (
+    <>
+      <OwnershipProof locale={locale} />
+      <LeaseExperiment {locale} />
+    </>
+  )}
+  {professionalId === 'report-generation' && (
+    <aside class="mb-12 rounded-2xl border border-rule p-6">
+      <h2 class="font-display text-xl font-bold">
+        {locale === 'en' ? 'Inspect the printed pages' : 'Basılı sayfaları inceleyin'}
+      </h2>
+      <p class="my-3 max-w-[72ch] leading-relaxed text-muted">
+        {locale === 'en'
+          ? 'I used Chromium to print both fictional lists. Look for Işık in the last row of the first page. The next page repeats Güneş instead, even though both totals are 28.'
+          : 'Kurgusal iki listeyi Chromium ile PDF’ye aktardım. İlk sayfanın son satırında Işık oturumunu arayın. İkinci sayfada onun yerine Güneş tekrarlanıyor. İki toplam da 28.'}
+      </p>
+      <a
+        href={`/examples/workshop-${locale}.pdf`}
+        class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline"
+      >
+        <Icon name="file" class="size-4" />
+        {locale === 'en' ? 'Open sample report (PDF, 2 pages)' : 'Örnek raporu aç (PDF, 2 sayfa)'}
+      </a>
+    </aside>
+  )}
   <div class="flex items-center justify-between gap-5 border-t border-rule py-6 text-sm font-semibold sm:text-base">
     <a class="back shrink-0" href={listPath}>
       <Icon name="arrow-left" class="size-4" />

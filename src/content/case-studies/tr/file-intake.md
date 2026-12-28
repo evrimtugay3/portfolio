@@ -18,6 +18,14 @@ uyumlu nesne depolama entegrasyonu üzerinde çalıştım. Gelen dosyaları
 değerlendirirken izin verilen uzantıları, bildirilen MIME türünü ve dosya
 biçimini tanımaya yardımcı olan başlangıç baytlarını kontrol ettim.
 
+## Mevcut dosyaların taşınması
+
+Dosya aktarımını kesinti sonrası kaldığı yerden devam edecek şekilde
+tasarladım. Bunu bugün sınamak için örnek bir dosya kaydedildikten sonra,
+ilerleme bilgisi yazılmadan aktarımı durdururdum. Yeniden başlattığımda
+kaynak ve hedef listelerini dosya boyutları ve yinelenen kayıtlar dahil
+karşılaştırırdım. Bu kontrol, yeni bir dosyayı kabul etme testinden ayrı.
+
 ## Kurgusal bir belge yükleme örneği
 
 Bir formun PDF biçiminde makbuz kabul ettiğini düşünelim. Uygulama

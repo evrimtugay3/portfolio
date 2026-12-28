@@ -1,0 +1,151 @@
+---
+import result from '../data/lease-benchmark.json'
+import type { Locale } from '../lib/content'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const en = locale === 'en'
+const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+const { handover, guarded, unguarded } = result
+const limit = Math.ceil(Math.max(guarded.maxMs, unguarded.maxMs) / 10) * 10
+const runs = [
+  [en ? 'New owner B' : 'Yeni sahip B', handover.ownerRows],
+  [en ? 'A at expiry' : 'Süre bittiğinde A', handover.expiredRows],
+  [en ? 'A after handoff' : 'Devirden sonra A', handover.staleRows],
+  [en ? 'A without checks' : 'Denetimsiz A', handover.controlRows],
+]
+const series = [
+  { label: en ? 'Ownership and expiry checked' : 'Sahiplik ve süre denetimli', stats: guarded },
+  { label: en ? 'Slot range only' : 'Yalnızca kayıt aralığı', stats: unguarded },
+]
+---
+
+<section
+  id="postgres"
+  data-shared-anchor
+  aria-labelledby="pg-title"
+  class="mb-12 rounded-3xl border border-rule p-5 sm:p-9"
+>
+  <p class="font-mono text-xs tracking-widest text-technical uppercase">
+    {en ? 'Independent experiment' : 'Bağımsız deney'} · PostgreSQL {result.postgres}
+  </p>
+  <h2 id="pg-title" class="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+    {en ? 'Two sessions, one appointment' : 'İki oturum, tek randevu'}
+  </h2>
+  <p class="mt-3 max-w-[76ch] leading-relaxed text-muted">
+    {en
+      ? 'I ran two connections against a disposable database with a fictional slot. I checked that A was waiting for B’s lock before B committed the booking. A then lost the race and could not reopen the slot. I rolled back the unguarded control write.'
+      : 'Geçici bir veritabanında kurgusal bir randevu saati için iki bağlantı açtım. B işlemi tamamlamadan önce A’nın gerçekten kilit beklediğini kontrol ettim. B saati dolu olarak kaydetti. A’nın eski sonucu saati yeniden açamadı. Denetimsiz denemedeki yazmayı geri aldım.'}
+  </p>
+  <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {runs.map(([label, count]) => (
+      <div class="flex flex-col justify-between rounded-2xl bg-surface p-4">
+        <dt class="text-sm font-semibold">{label}</dt>
+        <dd class="mt-2 text-sm text-technical">
+          <strong class="mr-1 font-display text-3xl">{count}</strong>
+          {en ? (count === 1 ? 'row' : 'rows') : 'satır'}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <h3 class="mt-8 font-display text-xl font-bold">
+    {en ? 'Measuring the write cost' : 'Güncellemenin süresini ölçmek'}
+  </h3>
+  <p class="mt-2 max-w-[76ch] leading-relaxed text-muted">
+    {en
+      ? `In a separate test with one writer and no lock contention I timed updates of ${fmt.format(result.rowsPerBatch)} synthetic rows. After ${result.warmupPairs} warm-up pairs I recorded ${result.measuredPairs} pairs, alternating which query ran first. The ranges overlap. These measurements do not establish a speedup or predict production latency.`
+      : `Ayrı bir testte kilit beklemeden tek bir bağlantı üzerinden ${fmt.format(result.rowsPerBatch)} sentetik satırı güncelledim. ${result.warmupPairs} ısınma turundan sonra ilk çalışan sorguyu sırayla değiştirerek ${result.measuredPairs} ölçüm çifti kaydettim. Süre aralıkları örtüşüyor. Bu sonuçlardan hızlanma ya da canlı sistemdeki gecikme hakkında çıkarım yapamam.`}
+  </p>
+  <div class="my-6 space-y-6">
+    {series.map(({ label, stats }) => (
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <strong>{label}</strong>
+          <span class="font-mono text-sm text-technical">
+            {en ? 'Median' : 'Medyan'} {fmt.format(stats.medianMs)} ms
+          </span>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div
+            class="range"
+            style={{
+              left: (stats.minMs / limit) * 100 + '%',
+              width: ((stats.maxMs - stats.minMs) / limit) * 100 + '%',
+            }}
+          ></div>
+          {stats.samplesMs.map((v) => (
+            <i style={{ left: (v / limit) * 100 + '%' }}></i>
+          ))}
+          <b style={{ left: (stats.medianMs / limit) * 100 + '%' }}></b>
+        </div>
+        <p class="text-sm text-muted">
+          {en ? 'Observed range' : 'Ölçülen aralık'} {fmt.format(stats.minMs)} –{' '}
+          {fmt.format(stats.maxMs)} ms
+        </p>
+      </div>
+    ))}
+  </div>
+  <p class="text-sm text-muted">
+    {en ? 'Both scales run from' : 'İki grafiğin ölçeği'} 0 – {limit} ms ·{' '}
+    {en
+      ? 'Each dot is one batch. The blue marker is the median.'
+      : 'Her nokta bir ölçüm. Mavi çizgi medyanı gösterir.'}
+  </p>
+  <details class="mt-4 border-t border-rule">
+    <summary class="cursor-pointer pt-4 font-semibold text-accent">
+      {en ? 'Inspect individual runs' : 'Ölçümleri tek tek incele'}
+    </summary>
+    <p class="my-3 font-mono text-sm text-technical">
+      PostgreSQL {result.postgres} · Node {result.node} · {result.platform}
+    </p>
+    {series.map(({ label, stats }) => (
+      <p class="my-2 text-sm leading-relaxed text-muted">
+        <strong>{label} (ms)</strong> · {stats.samplesMs.map((n) => fmt.format(n)).join(' · ')}
+      </p>
+    ))}
+    <p class="mt-3 text-sm">
+      {en ? 'For setup, see' : 'Kurulum için'}{' '}
+      <code class="break-all">docs/experiments/postgres.md</code>
+      {en
+        ? ' in the repository. Then run'
+        : ' dosyasına bakın. Ardından şu komutu çalıştırın.'}{' '}
+      <code>npm run test:postgres</code>
+    </p>
+  </details>
+</section>
+<style>
+  .scale {
+    position: relative;
+    height: 6px;
+    margin: 18px 5px;
+    background: var(--color-rule);
+    border-radius: 99px;
+  }
+  .range,
+  .scale b,
+  .scale i {
+    position: absolute;
+    background: var(--color-technical);
+    border-radius: 99px;
+  }
+  .range {
+    height: 100%;
+    opacity: 0.3;
+  }
+  .scale i {
+    width: 8px;
+    height: 8px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.78;
+  }
+  .scale b {
+    width: 4px;
+    height: 25px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-accent);
+    outline: 2px solid var(--color-canvas);
+  }
+</style>

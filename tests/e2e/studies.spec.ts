@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
 
 const cases = [
-  ['applications', 'portal-modernization', 'vatandas-portali'],
   ['payments', 'payment-timeouts', 'odeme-zaman-asimi'],
+  ['scheduling', 'job-ownership', 'is-sahipligi'],
+  ['applications', 'portal-modernization', 'vatandas-portali'],
   ['modernization', 'api-permissions', 'api-yetkileri'],
   ['reporting', 'report-generation', 'rapor-uretimi'],
-  ['scheduling', 'job-ownership', 'is-sahipligi'],
   ['documents', 'file-intake', 'dosya-kabulu'],
 ] as const
 
@@ -18,7 +18,7 @@ test.describe('engineering stories without JavaScript', () => {
       await page.goto('/tr/experience/')
       await page.locator('#' + experience + ' a').click()
       await expect(page).toHaveURL('/tr/case-studies/' + turkish + '/')
-      await expect(page.locator('main figure figcaption')).toContainText('Temsili akış')
+      await expect(page.locator('main figure.diagram figcaption')).toContainText('Temsili akış')
       await page.getByRole('link', { name: 'Örneğe geç' }).click()
       await expect(page.locator('#example')).toBeInViewport()
       await expect(page.locator('#example-scope')).toContainText('kurgusal')
@@ -29,11 +29,12 @@ test.describe('engineering stories without JavaScript', () => {
         await expect(comparison).toContainText(experience === 'applications' ? '#5 · #2' : 'C (8)')
       }
       if (experience === 'scheduling') {
-        await page.locator('main details summary').click()
-        await expect(page.locator('main details code')).toContainText('lease_id = :lease')
-        await expect(page.locator('main details code')).toContainText('expires_at > :tick')
+        const proof = page.locator('section[aria-labelledby="proof"]')
+        await proof.locator('details summary').click()
+        await expect(proof.locator('details code')).toContainText('lease_id = :lease')
+        await expect(proof.locator('details code')).toContainText('expires_at > :tick')
       }
-      await expect(page.getByRole('table').getByRole('row')).toHaveCount(4)
+      await expect(page.locator('#example').getByRole('table').getByRole('row')).toHaveCount(4)
       await page.getByRole('link', { name: 'EN', exact: true }).click()
       await expect(page).toHaveURL('/en/case-studies/' + english + '/')
       await expect(page.locator('#example-scope')).toContainText('fictional')
@@ -44,8 +45,8 @@ test.describe('engineering stories without JavaScript', () => {
   test('the home and project lists lead to different kinds of evidence', async ({ page }) => {
     await page.goto('/en/')
     await page.locator('main a.study').click()
-    await expect(page).toHaveURL('/en/case-studies/portal-modernization/')
-    await expect(page.locator('main a[href*="decisions.test.ts#L41"]')).toBeVisible()
+    await expect(page).toHaveURL('/en/case-studies/payment-timeouts/')
+    await expect(page.locator('main a[href*="decisions.test.ts#L7"]')).toBeVisible()
     await page.goto('/en/projects/')
     await page.locator('.project a[href="/en/projects/campaign-archive/"]').click()
     await expect(page.locator('main')).toContainText('SQLite')

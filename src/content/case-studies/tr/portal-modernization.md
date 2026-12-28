@@ -3,7 +3,7 @@ caseId: portal-modernization
 locale: tr
 slug: vatandas-portali
 status: published
-order: 1
+order: 3
 title: Başvurum listede neden yok?
 category: Vatandaş portalının yenilenmesi
 summary: Durum filtresini değiştirince başvuru listeden kayboluyor. Sorunun izini ekrandaki sayfa seçiminden kayıtları getiren sorguya kadar sürüyorum.
@@ -44,6 +44,6 @@ Yoksa veriler hiç değişmese bile aynı kayıt iki sayfada görünebilir.
 
 Eski ve yeni ekranda aynı örnek hesabın görebildiği kayıtları ve yapabildiği
 işlemleri karşılaştırırdım. Önceki sorgunun yanıtını geciktirip yeni
-sonucu ekrandan silip silmediğine de bakardım. Aşağıdaki örnekte sayfa
-seçimini, bağlantıdaki SQLite testinde ise kayıt erişimini ve sıralamayı
-ayrı ayrı ele aldım.
+sonucu ekrandan silip silmediğine de bakardım. Aşağıda filtreyi değiştirip bir kaydı açabilir,
+listeye geri dönebilir ve önceki isteğin yanıtını geciktirebilirsiniz.
+SQLite testi ise kayıt erişimini ve sıralamayı ayrı ele alıyor.

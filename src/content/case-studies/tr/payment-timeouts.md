@@ -3,7 +3,7 @@ caseId: payment-timeouts
 locale: tr
 slug: odeme-zaman-asimi
 status: published
-order: 2
+order: 1
 title: Ödeme gerçekleşti mi?
 category: Ödeme entegrasyonu
 summary: Kullanıcı ödeme düğmesine bastı, istek zaman aşımına uğradı. Aynı borcu iki kez tahsil etme riskine girmeden ilk işlemin sonucunu nasıl öğrenebiliriz?
