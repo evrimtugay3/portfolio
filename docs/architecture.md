@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Phase 09 · Static site and production review
+Phase 10 · Bilingual engineering portfolio
 
 The [selected design](decisions/0003-visual-direction.md) gives a recruiter
 a short path from the role to selected work and a résumé. An engineer can
@@ -13,8 +13,8 @@ which parts run in the browser and which run at build time.
 Astro generates directory URLs with trailing slashes. The local root redirects
 to `/en/`. Both `/en/` and `/tr/` offer the same sections.
 
-- **Home** leads with payment uncertainty, links to portal access and the
-  production release, then shows personal projects and selected work
+- **Home** leads with the citizen portal, links to payment uncertainty and
+  API compatibility, then shows personal projects and selected work
   experience. The project and case indexes list the full
   selection for the current language.
 - **Work** uses `/{locale}/projects/{slug}/` and
@@ -73,13 +73,19 @@ remains a separate experiment.
 ## Professional examples and evidence
 
 [Study data](../src/data/studies.ts) provides the diagram steps and scenario
-tables for the four professional cases. A shared ID connects each article
-to the matching [experience entry](../src/data/profile.ts). The experience
-page resolves the actual localized path through the article index. The same
+tables for the six professional cases. A shared ID connects each article
+to the matching [experience entry](../src/data/profile.ts). The experience and résumé
+pages resolve localized paths through the article index. The résumé
+uses the public origin so the links work outside the site. The same
 index drives suggested reading from personal projects and between cases.
 Professional examples and the expandable SQL statement work without browser
 scripts. The [evidence record](decisions/0006-case-studies.md) distinguishes
 the developer's account from the separate local tests.
+
+The [portal and report comparisons](../src/examples/portal-and-report.ts)
+run on fictional rows at build time. The case pages reveal the resulting
+lists in native HTML disclosures. They share the same inputs and functions
+with the [unit tests](../tests/unit/portal-and-report.test.ts).
 
 The scheduling article imports its example from a static SQL file. The Node
 test reads that file directly and runs the statement in memory. The build

@@ -3,7 +3,7 @@ caseId: portfolio-release
 locale: tr
 slug: portfoy-yayini
 status: published
-order: 5
+order: 7
 title: Sağlık kontrolü neyi gözden kaçırabilir?
 category: Yayın süreci
 summary: Bu portföyde İngilizce ve Türkçe sayfaları birlikte sınadım. Bir dosya eksik olduğunda veya sunucu yanlış dilde yanıt verdiğinde ne olduğunu deneyebilirsiniz.

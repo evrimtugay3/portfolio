@@ -3,37 +3,46 @@ caseId: job-ownership
 locale: en
 slug: job-ownership
 status: published
-order: 3
-title: When a background job outlives its lease
+order: 5
+title: Which worker can save the result?
 category: Distributed systems
-summary: A paused worker wakes up with an outdated appointment list. A small database experiment shows how a booked slot could reappear.
+summary: A background job changes hands. The first worker wakes up with an old list of appointments. Can it put a booked slot back on the list?
 tech: [ASP.NET Core, Coravel, PostgreSQL, xUnit]
 ---
 
-## My part in the scheduling work
+## My part in scheduling
 
-I helped modernize an appointment system used by staff and the public. I worked
-on coordinating background jobs across service instances using Coravel and
-PostgreSQL. A lease gives one worker responsibility for a job for a limited
-time. The tricky part is what happens when that time runs out.
+I helped modernize an appointment system for staff and the public.
+I worked with the team on coordinating scheduled jobs across service
+instances using Coravel and PostgreSQL. A lease gives one worker
+responsibility for a job for a limited time.
 
-## A fictional handover
+## Two workers, two results
 
-Imagine a job that refreshes a list of available appointments. Worker A reads
-the calendar and pauses. Someone books a slot. A’s lease expires, worker B
-takes over and publishes an updated list. A then resumes with an older result.
-If A can still publish it, the booked slot could appear available again.
+Imagine a job that refreshes the list of available appointments. Worker A
+sees a free morning slot and pauses. Its lease expires. Someone books the
+slot. Worker B takes over, reads the calendar and updates the list. A then
+resumes with its earlier result. If A saves that copy, the booked slot
+could appear available again.
 
-## Choosing the time limit
+## How long should the lease last?
 
 A short lease lets another worker take over sooner after a crash. It also
-leaves less room for a slow worker to renew its claim. A longer lease delays
-the handover. Either way, the lease alone cannot prevent a former owner from
-writing a stale result when it resumes.
+gives a slow worker less time to renew. A longer lease delays recovery.
+Either way, A can still resume after its lease expires. The service needs
+a way to decide whether it can accept A’s result at that point.
 
-## A rule for accepting results
+## Checking ownership when saving
 
-For this example, I would give each new lease a distinct identifier. A worker
-would present that identifier when saving the list. I would check that the
-lease is current and unexpired in the same database operation that accepts the
-write. A separate check leaves time for ownership to change before the save.
+For this example I would give each new lease a unique ID. The worker
+would submit that ID with its result. A single SQL `UPDATE` would check
+both the ID and the expiry time as it saves the slot’s availability.
+A separate check would leave time for another worker to take over
+between the check and the write.
+
+## Why both conditions matter
+
+At the instant A’s lease expires, the database may still hold A’s ID.
+The time check rules out a write even before B takes over. Once B has a
+new lease, the expiry time is in the future again. Now the ID check
+rejects A’s old result. In either case I would discard A’s copy.

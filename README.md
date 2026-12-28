@@ -2,31 +2,36 @@
 
 [English](https://portfolio.evrimmutlu.io/en/) · [Türkçe](https://portfolio.evrimmutlu.io/tr/) · [Release case study](https://portfolio.evrimmutlu.io/en/case-studies/portfolio-release/) · [CI](https://github.com/evrimtugay3/portfolio/actions/workflows/ci.yml)
 
-I build citizen portals, payment integrations and .NET services for public
-institutions. This portfolio connects the design decisions behind that work
-to executable examples using fictional records.
+I build citizen portals, integrate payment services and modernize .NET
+APIs for public institutions. This bilingual portfolio explains the
+decisions behind that work through independent examples with invented data.
 
 ![Evrim Tugay Mutlu, Full-Stack .NET Developer](public/social-en.png)
 
-**Live on a VPS.** Astro generates 16 pages in each language
-from typed profile data and Markdown. Three personal projects explore
-offline synchronization, PDF generation and safe deletion. The engineering
-collection connects four professional challenges with an experiment on
-releasing this portfolio.
+Astro generates 18 pages in each language. Five featured studies follow a
+portal search, payment uncertainty, a legacy API client, a report and a
+scheduled job. A separate file intake case, a release rehearsal and three
+personal projects round out the collection.
 
 ## Engineering cases
 
 | Question | English | Türkçe |
 | --- | --- | --- |
+| Why did a status filter hide an application? | [Citizen portals](src/content/case-studies/en/portal-modernization.md) | [Vatandaş portalları](src/content/case-studies/tr/portal-modernization.md) |
 | Did the payment go through? | [Payment timeouts](src/content/case-studies/en/payment-timeouts.md) | [Ödeme zaman aşımı](src/content/case-studies/tr/payment-timeouts.md) |
-| Who can see the full record? | [API permissions](src/content/case-studies/en/api-permissions.md) | [API yetkileri](src/content/case-studies/tr/api-permissions.md) |
+| Will an older client understand the response? | [API compatibility](src/content/case-studies/en/api-permissions.md) | [API uyumluluğu](src/content/case-studies/tr/api-permissions.md) |
+| Can a correct total hide a missing row? | [Report generation](src/content/case-studies/en/report-generation.md) | [Rapor üretimi](src/content/case-studies/tr/report-generation.md) |
 | Can the former owner overwrite a result? | [Job ownership](src/content/case-studies/en/job-ownership.md) | [Görev devri](src/content/case-studies/tr/job-ownership.md) |
 | What if file type signals disagree? | [File intake](src/content/case-studies/en/file-intake.md) | [Dosya kabulü](src/content/case-studies/tr/file-intake.md) |
 | Can a healthy site have a missing page? | [Release checks](src/content/case-studies/en/portfolio-release.md) | [Yayın kontrolleri](src/content/case-studies/tr/portfolio-release.md) |
 
-The professional examples use fictional data. The [evidence record](docs/decisions/0006-case-studies.md)
-separates reported work, local experiments and proposed checks. To reproduce
-the payment and citizen portal examples, run `node --test tests/unit/decisions.test.ts`.
+The [evidence record](docs/decisions/0009-professional-experience.md)
+distinguishes the developer’s reported work from local demonstrations.
+Run `node --test tests/unit/portal-and-report.test.ts` to reproduce the
+filter reset and report comparison. The [catalog test](tests/unit/catalog.test.ts)
+checks how a response adapter preserves the old client’s behavior.
+The payment and application access
+checks run with `node --test tests/unit/decisions.test.ts`.
 For the late-write example, run `node --test tests/unit/ownership.test.ts`.
 The same [SQL statement](src/examples/save-availability.sql) appears in
 both language versions and runs against an in-memory test database.
@@ -53,7 +58,8 @@ the system color scheme. Try these paths in the running site.
   Compare the Turkish response to the health endpoint. Disable JavaScript
   to read all three scenarios together.
 - [Résumé](http://localhost:4321/en/resume/) · View, download or print a
-  single-page résumé. Both languages share the same source as the profile.
+  single-page résumé. Each of the five experience headings links to a
+  case in the same language.
 
 ## Verify a change
 
@@ -148,7 +154,7 @@ An origin alone leaves indexing disabled. The workflow reads only
 The build includes all files in `public/`. Keep unreviewed personal
 documents and operational data outside that directory.
 
-## What the first release should demonstrate
+## Reader journeys
 
 - A recruiter can identify the role, experience and primary strengths on the
   first screen, then reach selected work and an approved résumé.
@@ -160,6 +166,7 @@ documents and operational data outside that directory.
 
 ## Project records
 
+- [Professional experience](docs/decisions/0009-professional-experience.md) covers the five featured studies, independent checks and résumé links.
 - [Production review](docs/decisions/0008-production-review.md) covers the first release, mobile reading order, evidence links, failure modes and follow-up work.
 - [Portfolio implementation](docs/decisions/0005-portfolio.md) covers localized routes, browser behavior and asset generation.
 - [Foundation decisions](docs/decisions/0004-foundation.md) explain the browser boundary, tooling choices and content test.

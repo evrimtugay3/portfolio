@@ -1,4 +1,5 @@
 ---
+import CaseComparison from './CaseComparison.astro'
 import { scenarioFor, studyLabels, type CaseId } from '../data/studies'
 import type { Locale } from '../lib/content'
 interface Props {
@@ -60,6 +61,9 @@ const labels = studyLabels[locale]
     </tbody>
   </table>
   <p class="max-w-[78ch] text-base text-pretty text-muted">{scenario.takeaway}</p>
+  {(id === 'portal-modernization' || id === 'report-generation') && (
+    <CaseComparison {id} {locale} />
+  )}
 </section>
 <style>
   @media (max-width: 767px) {

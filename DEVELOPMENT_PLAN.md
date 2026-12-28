@@ -1,6 +1,6 @@
 # Development plan
 
-Last reviewed 2026-12-22 · **First production release verified · Phase 09 review complete**
+Last reviewed 2026-12-28 · **Phase 10 under local review**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Last reviewed 2026-12-22 · **First production release verified · Phase 09 revi
 | 07 · Verification | Lab checks complete | Desktop and mobile browser tests, automated accessibility checks and local performance samples recorded. Manual accessibility review remains open. |
 | 08 · Deployment | Live | The first approved release passed HTTPS checks, package comparison and 55 Playwright tests across five profiles. |
 | 09 · Review | Reviewed | [Four perspectives and next steps](docs/decisions/0008-production-review.md). |
+| 10 · Professional experience | Local review | Five featured bilingual case studies, verified examples and two linked résumés. Push and deployment await owner approval. |
 
 ## Phase 02 outcomes
 
@@ -121,6 +122,18 @@ fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
    contrast over illustrated backgrounds.
 3. Rehearse upgrade recovery and old-tab asset handling on a disposable
    target before considering automated production promotion.
+
+## Phase 10 · Professional experience
+
+- [Editorial scope and evidence](docs/decisions/0009-professional-experience.md)
+  cover two new studies and three revised cases. The two additional
+  articles stay available at their original addresses.
+- Use the same featured order in English and Turkish and link each
+  selected résumé contribution to its localized article. Rebuild both
+  PDFs and sharing images with the public portfolio origin.
+- Review the Git diff, evidence limits, bilingual copy, generated files and
+  local checks with the owner before public delivery. No release has been
+  made for this phase.
 
 ## Learning outcomes and release evidence
 

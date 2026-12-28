@@ -3,60 +3,66 @@ caseId: payment-timeouts
 locale: tr
 slug: odeme-zaman-asimi
 status: published
-order: 1
+order: 2
 title: Ödeme gerçekleşti mi?
 category: Ödeme entegrasyonu
-summary: Ödeme isteği zaman aşımına uğradı. Kullanıcıya yeniden ödeme seçeneği mi sunmalı, yoksa ilk işlemin sonucunu mu sorgulamalıyız?
+summary: Kullanıcı ödeme düğmesine bastı, istek zaman aşımına uğradı. Aynı borcu iki kez tahsil etme riskine girmeden ilk işlemin sonucunu nasıl öğrenebiliriz?
 tech: [ASP.NET Core, PostgreSQL, REST, SOAP]
 ---
 
+## Geliştirdiğim ödeme servisi
+
+Borç oluşturma, ödeme, durum sorgulama ve iptal işlemleri için .NET 9 ile
+bir servis tasarlayıp geliştirdim. Servis, REST ve SOAP üzerinden çalışan
+sistemleri birbirine bağlıyordu. Aynı istek tekrar geldiğinde mükerrer
+tahsilat riskini azaltmak için işlem takibi ve idempotans üzerinde çalıştım.
+
 ## Yanıt gelmediğinde
 
-Kullanıcı bir borcu ödemek için düğmeye basıyor. Bekleme süresi doluyor.
-İstek sağlayıcıya hiç ulaşmamış olabilir. Sağlayıcı ödemeyi almış, yanıt
-dönüş yolunda kaybolmuş da olabilir. Kullanıcının gördüğü ekran aynı.
-İkinci durumda yeni bir ödeme talebi aynı borcun iki kez tahsil edilmesine
-yol açabilir.
+Bir kullanıcının borcunu ödemek istediğini düşünelim. Zaman aşımına uğrayan
+istek sağlayıcıya hiç ulaşmamış olabilir. Sağlayıcı parayı tahsil etmiş,
+yanıt yolda kaybolmuş da olabilir. Bu örnekte ekranda “Ödemeniz kontrol
+ediliyor” mesajını gösterir, ilk işlemin referansıyla durum sorgusu
+yapardım. Onay gelirse kullanıcıya makbuzu gösterirdim.
 
-## Benim katkım
+## Kullanıcı tekrar tıklarsa
 
-Borç oluşturma, ödeme, işlem sorgulama ve iptal süreçleri için .NET 9
-ile bir entegrasyon servisi geliştirdim. REST ve SOAP entegrasyonlarında
-işlemleri takip etme ve yinelenen isteklerde mükerrer tahsilat riskini
-azaltma üzerine çalıştım. En zor kararlardan biri, sağlayıcıdan kesin
-sonuç alınamadığında çağrıyı yapan uygulamaya hangi yanıtı vereceğimizdi.
+İki ayrı borcun tutarı aynı olabilir. Bu yüzden her borcu kendi
+kimliğiyle izlerdim. Sağlayıcıya istek göndermeden önce her borç için
+tek bir ödeme girişimi açar, referansını da aynı veritabanı işleminde
+kaydederdim. Kullanıcı ikinci kez tıkladığında ilk girişimin durumunu
+görürdü. Sınırlı sayıda sorgudan sonra sonuç hâlâ belirsizse ödemeyi
+beklemede tutar ve mutabakat için işaretlerdim.
 
-## Yeniden deneme için önerim
+## Ne zaman yeniden denenebilir?
 
-İki ayrı borcun tutarı aynı olabilir. Her borcu kendi kimliğiyle izler ve
-aynı borç için yalnızca bir ödemenin beklemede olmasına izin verirdim.
-Sağlayıcıya istek göndermeden önce ödeme girişimini ve referansını tek
-bir veritabanı işleminde kaydederdim. Kullanıcı tekrar düğmeye bastığında
-bekleyen işlemin durumunu görürdü. Sağlayıcı idempotans anahtarıyla
-tekrarı açıkça destekliyorsa aynı isteği yalnızca belirttiği süre içinde,
-ilk anahtarı koruyarak yinelerdim.
+Sağlayıcı idempotans garantisi veriyorsa ilk isteği aynı anahtarla,
+yalnızca bu garantinin geçerli olduğu süre içinde yinelerdim. Yeni bir
+ödeme girişimi ayrı bir referans alır ve ikinci bir tahsilata yol
+açabilir. Bu seçeneği ancak ilk işlem kesin olarak reddedilmişse ve
+borç hâlâ ödenebiliyorsa sunardım.
 
-## Kullanıcı ne görür?
+## Kullanıcı iptal isterse
 
-Zaman aşımında “Ödemeniz kontrol ediliyor” mesajını gösterir, ilk işlemin
-referansıyla durum sorgusu yapardım. Onay gelirse makbuzu gösterirdim.
-Kesin ret durumunda yeni bir denemeye izin verilebilir. Sınırlı sayıda
-sorgudan sonra sonuç hâlâ belirsizse işlemi beklemede tutar ve mutabakat
-için işaretlerdim. Kullanıcı biraz bekler ama yeniden ödeme yapıp
-yapmayacağına karar vermek zorunda kalmadan sayfadan ayrılabilir.
+Sorgu sonucunda ödemenin onaylandığını ve kullanıcının işlemi iptal
+etmek istediğini varsayalım. Sağlayıcı iptale izin veriyorsa iptal
+talebini onaylanan ödemeyle ilişkilendirir, sonucunu ayrıca izlerdim.
+Bu istek de zaman aşımına uğrarsa sağlayıcı sonucu doğrulayana kadar
+iptal talebini beklemede tutardım.
 
-## Yerel testte ikinci tıklama
+## SQLite deneyinde ikinci tıklama
 
-Portföy için bellekte çalışan küçük bir SQLite örneği hazırladım. Benzersiz
-indeks, aynı borç için bekleyen veya onaylanan tek bir ödeme girişimine
-izin verdi. İlk yanıt kaybolduğunda ikinci tıklama modelde yeni bir gönderim
-oluşturmadı. Sorguyla ödeme onaylandıktan sonra gecikmiş yanıt hiçbir
-satırı değiştirmedi. Ayrı bir borçta kesin ret sonrası yeni deneme yapılabildi.
+Bu portföy için akışı bellekte çalışan bir SQLite veritabanında
+modelledim. Benzersiz indeks, aynı borç için bekleyen veya onaylanmış
+tek bir ödeme girişimine izin verdi. Modelde iki tıklamaya karşılık tek
+bir ödeme isteği oluştu. Sorguyla ödeme onaylandıktan sonra geciken onay
+hiçbir satırı değiştirmedi. Ayrı bir borçta kesin ret sonrası yeni bir
+ödeme girişimi açılabildi.
 
-## Sağlayıcıyla nasıl sınardım?
+## Sağlayıcıyla neyi sınardım?
 
-Test ortamındaki sağlayıcının tahsilatı kaydedip yanıtı bekletmesini
-sağlardım. Aynı ödeme isteğini tekrar gönderir, durum sorgusuna onay
-geldikten sonra gecikmiş ilk yanıtı iletirdim. Sağlayıcının kayıtlarında
-tek tahsilat görünmeli. Kullanıcı borç ekranını yeniden açtığında ilk
-işlemin makbuzuna ulaşabilmeli.
+Test ortamında sağlayıcının tahsilatı kaydedip yanıtı bekletmesini
+sağlardım. Ödeme düğmesine tekrar basar, sorguyla tahsilatı doğrular,
+ardından bekleyen yanıtı iletirdim. Sağlayıcının kayıtlarında tek
+tahsilat olduğunu ve kullanıcının borç ekranını yeniden açtığında aynı
+makbuza ulaşabildiğini kontrol ederdim.

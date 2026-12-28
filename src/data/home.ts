@@ -16,7 +16,8 @@ interface HomeCopy {
 
 export const home = {
   en: {
-    intro: 'I build citizen portals, integrate payment systems and design APIs for large datasets.',
+    intro:
+      'I build citizen portals, modernize .NET APIs and integrate payment services for public institutions.',
     years: '6+ years of experience',
     work: 'View projects',
     more: 'All projects',
@@ -25,30 +26,31 @@ export const home = {
       {
         id: 'payments',
         title: 'Payment integrations',
-        summary: 'Tracking uncertain payment outcomes and reducing the risk of duplicate charges.',
+        summary:
+          'I built a .NET service to take payments, check their status and handle cancellations.',
       },
       {
         id: 'documents',
         title: 'Shared file storage',
-        summary: 'Checking upload formats and migrating files to object storage in resumable jobs.',
+        summary: 'I designed file migrations that could resume after an interruption.',
       },
       {
         id: 'modernization',
         title: 'API modernization',
-        summary: 'Consolidating legacy operations into permission-aware REST endpoints.',
+        summary: 'I brought legacy integrations into REST endpoints with permission checks.',
       },
     ],
     roleLink: 'Experience',
     about: 'About me',
-    bio: 'I work across .NET services and web interfaces in Ankara. I’m especially interested in what people see when a payment is delayed or an API stops responding.',
+    bio: 'I’m based in Ankara. When I design a service, I think about the next screen. If a payment reply is late, can the person at the keyboard tell whether to wait or try again?',
     projectLead:
       'A phone goes offline as a notebook syncs. A PDF service reaches capacity. A shared record disappears. Each project explores what happens next.',
     caseLead:
-      'Four engineering problems from my work on .NET services, illustrated with fictional examples. The final case takes you through the release checks I built for this portfolio.',
+      'From a missing application to a late payment reply, I explain decisions from my work with fictional examples. The final case shows how I test this portfolio before release.',
   },
   tr: {
     intro:
-      'Vatandaş portalları geliştiriyor, ödeme sistemlerini entegre ediyor ve büyük veri kümeleri için API’ler tasarlıyorum.',
+      'Kamu kurumları için vatandaş portalları geliştiriyor, .NET API’lerini yeniliyor ve ödeme sistemlerini entegre ediyorum.',
     years: '6+ yıl deneyim',
     work: 'Projelerim',
     more: 'Tüm projeler',
@@ -57,26 +59,26 @@ export const home = {
       {
         id: 'payments',
         title: 'Ödeme entegrasyonları',
-        summary: 'REST ve SOAP servislerinde zaman aşımı ve mükerrer işlem riskini yönetmek.',
+        summary:
+          'Ödeme almak, işlem durumunu sorgulamak ve iptalleri yönetmek için bir .NET servisi geliştirdim.',
       },
       {
         id: 'documents',
         title: 'Ortak dosya altyapısı',
-        summary:
-          'Dosya yüklemelerini doğrulamak, erişimi denetlemek ve eski dosyaları nesne depolamaya taşımak.',
+        summary: 'Dosya aktarımını kesinti sonrasında kaldığı yerden sürecek şekilde tasarladım.',
       },
       {
         id: 'modernization',
         title: 'API modernizasyonu',
-        summary: 'Eski servisleri yetki denetimli REST uç noktalarında birleştirmek.',
+        summary: 'Eski entegrasyonları yetki denetimi yapan REST uç noktalarında topladım.',
       },
     ],
     roleLink: 'Deneyim',
     about: 'Hakkımda',
-    bio: 'Ankara’da .NET servisleri ve web arayüzleri geliştiriyorum. Bir ödeme geciktiğinde veya bir API yanıt vermediğinde kullanıcının ne gördüğüyle özellikle ilgileniyorum.',
+    bio: 'Ankara’da yaşıyorum. Bir servis tasarlarken kullanıcının bir sonraki adımını da düşünüyorum. Ödeme yanıtı gecikirse ekrandaki mesajdan beklemesi mi, yeniden denemesi mi gerektiğini anlayabilir mi?',
     projectLead:
       'Defter eşitlenirken telefonun bağlantısı kopuyor. Belge servisi kapasitesine ulaşıyor. Ortak bir kayıt siliniyor. Üç kişisel projemde bundan sonra ne olduğunu anlatıyorum.',
     caseLead:
-      '.NET servisleri üzerinde çalışırken karşılaştığım dört mühendislik sorununu kurgusal örneklerle anlatıyorum. Son vakada bu portföy için geliştirdiğim yayın kontrollerini deneyebilirsiniz.',
+      'Başvuru listesinden geciken ödeme yanıtına kadar, işimde aldığım kararları kurgusal örneklerle anlatıyorum. Son vakada bu sitenin yayın kontrollerini deneyebilirsiniz.',
   },
 } satisfies Record<Locale, HomeCopy>

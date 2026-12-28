@@ -22,16 +22,9 @@ const copy = home[locale]
 const t = navigation[locale]
 const articles = (await getArticles()).filter(({ entry }) => entry.data.locale === locale)
 const projects = articles.filter(({ entry }) => entry.collection === 'projects').slice(0, 2)
-const studies = articles.filter(({ entry }) => entry.collection === 'case-studies')
-const study =
-  studies.find(
-    ({ entry }) => entry.collection === 'case-studies' && entry.data.caseId === 'payment-timeouts',
-  ) ?? studies[0]
-const moreStudies = studies.filter(
-  ({ entry }) =>
-    entry.collection === 'case-studies' &&
-    ['api-permissions', 'portfolio-release'].includes(entry.data.caseId),
-)
+const [study, ...moreStudies] = articles
+  .filter(({ entry }) => entry.collection === 'case-studies')
+  .slice(0, 3)
 ---
 
 <SiteLayout section="home" {locale} title={person.role} description={person.summary}>

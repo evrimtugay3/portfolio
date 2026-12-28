@@ -3,7 +3,7 @@ caseId: file-intake
 locale: tr
 slug: dosya-kabulu
 status: published
-order: 4
+order: 6
 title: Dosyanın adıyla içeriği uyuşmadığında
 category: Dosya yönetimi
 summary: Ortak dosya servisinde gelen belgenin türünü ve uygulamanın yükleme yetkisini nasıl değerlendiririm? Yanlış adlandırılmış bir belge üzerinden iki kararı inceliyorum.

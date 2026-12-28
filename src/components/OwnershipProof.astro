@@ -10,24 +10,24 @@ const text =
     ? {
         title: 'Reproducing the late write',
         scope:
-          'I reproduced the handover in a separate, in-memory SQLite example. A fixed clock lets the test pause A without sleeping.',
+          'For this portfolio I modeled a single appointment slot in SQLite. The test controls the clock and checks that a write from A fails at the exact moment its lease expires.',
         control: 'Without the condition',
         before: 'A overwrote the new result. The booked slot appeared open again.',
         guard: 'With the condition',
-        after: 'B saved the booking. A’s late update changed zero rows. The slot stayed closed.',
+        after: 'B marked the slot as unavailable. A’s late update changed zero rows.',
         show: 'Inspect the statement used in the test',
         limit:
           'The test checks the write condition in one process. PostgreSQL locking, lease acquisition and sending reminders are outside this example.',
       }
     : {
-        title: 'Geciken kaydı yeniden üretmek',
+        title: 'Geciken güncellemeyi nasıl sınadım?',
         scope:
-          'Görev devrini bu portföy için hazırladığım ayrı bir SQLite örneğinde sınadım. Veritabanı bellekte çalışıyor. Zamanı test belirlediği için A sürecini gerçekten bekletmek gerekmiyor.',
+          'Bu portföy için SQLite’ta tek bir randevu saatini modelledim. Test, zamanı kendisi belirliyor ve A’nın tam süresi dolduğu anda gönderdiği güncellemenin reddedildiğini kontrol ediyor.',
         control: 'Koşul olmadan',
-        before: 'A güncel listenin üzerine yazdı. Dolu saat yeniden boş göründü.',
+        before: 'A eski bilgiyi kaydetti. Dolu saat yeniden boş göründü.',
         guard: 'Koşul eklendiğinde',
         after:
-          'B güncel durumu kaydetti. A’nın geciken isteği hiçbir satırı değiştirmedi. Randevu saati dolu kaldı.',
+          'B, randevu saatini dolu olarak işaretledi. A’nın geciken güncellemesi hiçbir satırı değiştirmedi.',
         show: 'Testte kullanılan SQL sorgusunu incele',
         limit:
           'Bu deney tek süreçte yalnızca yazma koşulunu sınar. PostgreSQL kilitleri, görevin nasıl devralındığı ve hatırlatma gönderimi kapsam dışında.',
