@@ -8,7 +8,21 @@ decisions behind that work through independent examples with invented data.
 
 ![Evrim Tugay Mutlu, Senior Full-Stack .NET Engineer](public/social-en.png)
 
-Astro generates 18 pages in each language. Five featured studies follow a
+Astro generates 21 pages in each language. Three professional projects
+lead the home page and résumé. Each project explains a design choice
+and includes a small independent example that works without JavaScript.
+
+| Project | English | Türkçe |
+| --- | --- | --- |
+| Umurbey | [Citizen portal and appointment scheduling](src/content/projects/en/umurbey.md) | [Başvurular ve randevu yönetimi](src/content/projects/tr/umurbey.md) |
+| MinIO Fileserver | [Resumable file migration](src/content/projects/en/minio-fileserver.md) | [Kesintiden sonra dosya aktarımı](src/content/projects/tr/minio-fileserver.md) |
+| ReportServer V2 | [Document generation on Linux](src/content/projects/en/reportserver-v2.md) | [Linux üzerinde rapor üretimi](src/content/projects/tr/reportserver-v2.md) |
+
+Run `node --test tests/unit/project-checks.test.ts` to verify the three
+fictional scenarios. [Project selection](docs/decisions/0011-selected-projects.md)
+explains how work and personal examples are separated.
+
+Five featured studies follow a
 payment through a timeout, a job handoff, a portal filter, an older API
 client and an incorrect report. A separate file intake case, a release rehearsal and three
 personal projects round out the collection.
@@ -54,8 +68,8 @@ Open [English](http://localhost:4321/en/) or [Türkçe](http://localhost:4321/tr
 The root redirects to English. Use the header to change language or override
 the system color scheme. Try these paths in the running site.
 
-- [Project detail](http://localhost:4321/en/projects/questpdf-service/) · Switch
-  to Turkish and check that the same project opens under its local slug.
+- [Project detail](http://localhost:4321/en/projects/minio-fileserver/#solution) · Switch
+  to Turkish and compare the transfer decisions in both languages.
 - [Professional cases](http://localhost:4321/en/case-studies/) · Open a
   scenario, read the diagram and inspect the expected outcomes. The job
   ownership article also shows the result of a local SQLite experiment.

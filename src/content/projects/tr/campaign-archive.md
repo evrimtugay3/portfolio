@@ -3,7 +3,7 @@ projectId: campaign-archive
 locale: tr
 slug: oyun-arsivi
 status: published
-order: 3
+order: 6
 title: Oyun arşivi
 category: Ortak çalışma araçları
 summary: Masaüstü rol yapma oyununda ekip aynı haritayı ve karakter arşivini kullanır. Oyun yöneticisi bir yeri sildiğinde her oyuncunun özel notları kendi günlüğüne taşınır.

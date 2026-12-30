@@ -3,6 +3,7 @@ import type { InferGetStaticPropsType } from 'astro'
 import { render } from 'astro:content'
 import Icon from '../../../components/Icon.astro'
 import EvidenceLinks from '../../../components/EvidenceLinks.astro'
+import ProjectWalkthrough from '../../../components/ProjectWalkthrough.astro'
 import ProjectArt from '../../../components/ProjectArt.astro'
 import ReleaseStudy from '../../../components/ReleaseStudy.astro'
 import CaseDiagram from '../../../components/CaseDiagram.astro'
@@ -13,7 +14,13 @@ import PortalLab from '../../../components/PortalLab.astro'
 import { contributions } from '../../../data/profile'
 import CaseExample from '../../../components/CaseExample.astro'
 import OwnershipProof from '../../../components/OwnershipProof.astro'
-import { isProfessionalCase, projectReading, shortcuts, studyLabels } from '../../../data/studies'
+import {
+  isProfessionalCase,
+  isProfessionalProject,
+  projectReading,
+  shortcuts,
+  studyLabels,
+} from '../../../data/studies'
 import { navigation } from '../../../data/navigation'
 import SiteLayout from '../../../layouts/SiteLayout.astro'
 import { getArticles } from '../../../lib/articles'
@@ -27,7 +34,7 @@ export async function getStaticPaths() {
       ({ entry }) => entry.collection === 'case-studies' && entry.data.locale === data.locale,
     )
     const current = studies.indexOf(article)
-    // Personal projects lead to a related engineering question. Cases form a reading sequence.
+    // Projects lead to a related engineering question. Cases form a reading sequence.
     const suggestion = collection === 'projects' ? projectReading[data.projectId] : undefined
     const related =
       collection === 'projects'
@@ -54,6 +61,10 @@ const { article, next } = Astro.props
 const { entry, alternatePath } = article
 const { locale, title, summary, category, tech } = entry.data
 const isRelease = entry.collection === 'case-studies' && entry.data.caseId === 'portfolio-release'
+const projectId =
+  entry.collection === 'projects' && isProfessionalProject(entry.data.projectId)
+    ? entry.data.projectId
+    : undefined
 const professionalId =
   entry.collection === 'case-studies' && isProfessionalCase(entry.data.caseId)
     ? entry.data.caseId
@@ -84,14 +95,14 @@ const listPath = pagePath(locale, entry.collection)
       <div class="min-w-0">
         {category && (
           <p class="font-mono text-xs leading-relaxed tracking-widest text-technical uppercase">
-            {professionalId && labels.fromWork + ' · '}
+            {(professionalId || projectId) && labels.fromWork + ' · '}
             {category}
           </p>
         )}
         <h1
           class:list={[
             'mt-4 font-display text-[clamp(2.2rem,10vw,4rem)] leading-[1.09] font-extrabold tracking-[-0.064em] text-balance wrap-anywhere',
-            professionalId
+            professionalId || projectId
               ? 'md:text-[clamp(2.35rem,4.2vw,4rem)]'
               : 'md:text-[clamp(2.6rem,5.4vw,4.9rem)]',
           ]}
@@ -138,6 +149,15 @@ const listPath = pagePath(locale, entry.collection)
             )}
           </div>
         )}
+        {projectId && (
+          <a
+            class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline"
+            href="#solution"
+          >
+            {locale === 'en' ? 'Explore a worked example' : 'Örnek senaryoyu inceleyin'}
+            <Icon name="arrow-down" class="size-4" />
+          </a>
+        )}
         {professionalId && <EvidenceLinks {locale} work={professionalId} />}
         {entry.collection === 'projects' && entry.data.projectId === 'inkstone' && (
           <EvidenceLinks {locale} work="inkstone" />
@@ -157,6 +177,7 @@ const listPath = pagePath(locale, entry.collection)
   <div class:list={['article-copy', { 'after-rehearsal': isRelease }]}>
     <Content />
   </div>
+  {projectId && <ProjectWalkthrough {locale} {projectId} />}
   {professionalId && <CaseExample id={professionalId} locale={locale} />}
   {professionalId === 'payment-timeouts' && <PaymentFlow {locale} />}
   {professionalId === 'portal-modernization' && <PortalLab {locale} />}

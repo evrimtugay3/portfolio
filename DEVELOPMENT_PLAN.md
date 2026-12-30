@@ -1,6 +1,6 @@
 # Development plan
 
-Last reviewed 2026-12-28 · **Phase 10 under local review**
+Last reviewed 2026-12-30 · **Phase 12 under local review**
 
 | Phase | State | Exit criteria |
 | --- | --- | --- |
@@ -13,7 +13,9 @@ Last reviewed 2026-12-28 · **Phase 10 under local review**
 | 07 · Verification | Lab checks complete | Desktop and mobile browser tests, automated accessibility checks and local performance samples recorded. Manual accessibility review remains open. |
 | 08 · Deployment | Live | The first approved release passed HTTPS checks, package comparison and 55 Playwright tests across five profiles. |
 | 09 · Review | Reviewed | [Four perspectives and next steps](docs/decisions/0008-production-review.md). |
-| 10 · Professional experience | Local review | Five featured bilingual case studies, verified examples and two linked résumés. Push and deployment await owner approval. |
+| 10 · Professional experience | Published | Five featured bilingual case studies, verified examples and two linked résumés. |
+| 11 · Senior engineering evidence | Published | Dated roles, linked cases, isolated examples and separate public and private résumé exports. |
+| 12 · Selected projects | Local review | Three bilingual professional projects, a separate personal selection, tested examples and updated résumés. |
 
 ## Phase 02 outcomes
 
@@ -144,7 +146,14 @@ fixtures](tests/unit/decisions.test.ts) separate from professional outcomes.
   fixtures with the expected rows. Keep operational results separate.
 - Before publishing, review the anonymous timeline, the five case links,
   the full diff and the release allowlist. Run the controlled delivery
-  checks for the approved revision. No Phase 11 release has been made.
+  checks for the approved revision.
+
+## Phase 12 · Selected projects
+
+- [Decision 0011](docs/decisions/0011-selected-projects.md) records project
+  order, named work and independent example boundaries.
+- Verify the home, project and résumé journeys in both languages, inspect
+  both public PDF exports and review the patch before publication.
 
 ## Learning outcomes and release evidence
 

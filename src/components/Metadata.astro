@@ -18,8 +18,8 @@ const { site } = Astro
 const path = Astro.url.pathname
 const urls = is404 ? undefined : pageUrls(site, locale, path, alternatePath)
 const pageTitle = title.includes(profileName) ? title : `${title} · ${profileName}`
-const caseIndex = pagePath(locale, 'case-studies')
-const isArticle = !is404 && path.startsWith(caseIndex) && path !== caseIndex
+const articleIndexes = [pagePath(locale, 'case-studies'), pagePath(locale, 'projects')]
+const isArticle = !is404 && articleIndexes.some((index) => path.startsWith(index) && path !== index)
 const socialPath = `/social-${locale}.png`
 const image = site ? new URL(socialPath, site).href : socialPath
 const jobTitle = profile[locale].role

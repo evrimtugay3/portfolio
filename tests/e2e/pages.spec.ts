@@ -42,7 +42,9 @@ test('built pages have one title, valid internal destinations and localized meta
     expect(result.title, path).toContain('Evrim Tugay Mutlu')
     expect(result.description, path).toBeTruthy()
     expect(result.headings, path).toBe(1)
-    expect(result.schema, path).toBe(/\/case-studies\/.+\//.test(path) ? 'Article' : 'Person')
+    expect(result.schema, path).toBe(
+      /\/(case-studies|projects)\/.+\//.test(path) ? 'Article' : 'Person',
+    )
     expect(result.overflow, path).toBe(false)
     expect(new Set(result.ids).size, path).toBe(result.ids.length)
     ids.set(path, result.ids)

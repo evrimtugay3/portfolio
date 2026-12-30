@@ -11,7 +11,7 @@ import {
   skillGroupsFor,
 } from '../../data/profile'
 import SiteLayout from '../../layouts/SiteLayout.astro'
-import { caseLinksFor, getArticles } from '../../lib/articles'
+import { caseLinksFor, getArticles, projectsFor } from '../../lib/articles'
 import type { Locale } from '../../lib/content'
 import { localePaths, pagePath } from '../../lib/routes'
 
@@ -25,9 +25,7 @@ const pdf = `/resume/evrim-tugay-mutlu-${locale}.pdf`
 const [current, ...previous] = careerFor(locale)
 const articles = await getArticles()
 const cases = caseLinksFor(articles, locale)
-const selected = articles
-  .filter(({ entry }) => entry.collection === 'projects' && entry.data.locale === locale)
-  .slice(0, 2)
+const { selected } = projectsFor(articles, locale)
 ---
 
 <SiteLayout locale={locale} section="resume" title={text.resume} description={text.summary}>
@@ -99,11 +97,6 @@ const selected = articles
         </h4>
         <span>{current.period}</span>
       </div>
-      <p class="job-focus text-muted">
-        {locale === 'en'
-          ? 'I designed shared reporting and file services, including file migrations that could resume after an interruption.'
-          : 'Ortak rapor ve dosya servislerini tasarladım. Dosya aktarımı kesintiden sonra kaldığı yerden devam edebiliyordu.'}
-      </p>
       <ul class="decisions">
         {contributions
           .filter((item) => item.resume)
@@ -146,6 +139,23 @@ const selected = articles
         </div>
       ))}
     </section>
+    {selected.length > 0 && (
+      <section class="selected">
+        <h3 class="mb-4 print:mb-3">{text.projects}</h3>
+        <ul class="space-y-4 print:space-y-2.5">
+          {selected.map(({ entry, path }) => (
+            <li>
+              <h4 class="font-bold">
+                <a class="text-accent hover:underline" href={portfolioOrigin + path}>
+                  {entry.data.title}
+                </a>
+              </h4>
+              <p class="text-muted">{entry.data.resumeSummary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <section>
       <h3 class="mb-4 print:mb-3">{text.skills.title}</h3>
       <dl class="grid gap-3 sm:grid-cols-[minmax(12rem,auto)_1fr] sm:gap-x-7 print:grid-cols-[minmax(10rem,auto)_1fr] print:gap-x-4 print:gap-y-1.5">
@@ -157,23 +167,6 @@ const selected = articles
         ))}
       </dl>
     </section>
-    {selected.length > 0 && (
-      <section class="selected">
-        <h3 class="mb-4 print:mb-3">{text.projects}</h3>
-        <ul class="space-y-4 print:space-y-2.5">
-          {selected.map(({ entry, path }) => (
-            <li>
-              <h4 class="font-bold">
-                <a class="hover:underline" href={portfolioOrigin + path}>
-                  {entry.data.title}
-                </a>
-              </h4>
-              <p class="text-muted">{entry.data.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
     <section>
       <h3 class="mb-2 print:mb-1">{text.educationLabel}</h3>
       <p>{text.education}</p>
@@ -214,7 +207,6 @@ const selected = articles
     font: 0.9em var(--font-mono);
     color: var(--color-technical);
   }
-  .job-focus,
   .past-role p {
     margin-top: 0.45rem;
   }
@@ -314,7 +306,6 @@ const selected = articles
     .job span {
       font-size: 9.5pt;
     }
-    .job-focus,
     .past-role p {
       margin-top: 1pt;
     }

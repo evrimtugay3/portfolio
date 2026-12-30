@@ -33,16 +33,16 @@ const person = profile[locale]
     <p class="role">{person.role}</p>
     <p class="pitch">{copy.intro}</p>
     <div class="actions">
-      <a class="primary" href="#cases">
-        {navigation[locale]['case-studies']}
+      <a class="primary" href="#work">
+        {copy.work}
         <Icon name="arrow-down" class="size-[1.2em]" />
       </a>
       <a href={pagePath(locale, 'resume')}>
         <Icon name="file" class="size-[1.2em]" />
         {person.resume}
       </a>
-      <a class="projects-link" href="#work">
-        {copy.work}
+      <a class="projects-link" href="#cases">
+        {navigation[locale]['case-studies']}
         <Icon name="arrow-down" class="size-4" />
       </a>
     </div>

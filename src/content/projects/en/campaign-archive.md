@@ -3,7 +3,7 @@ projectId: campaign-archive
 locale: en
 slug: campaign-archive
 status: published
-order: 3
+order: 6
 title: Campaign archive
 category: Collaborative tools
 summary: A tabletop group shares a map and a cast of characters. When the game master deletes a place, players keep their private notes in their own journals.

@@ -1,6 +1,8 @@
 ---
 import type { Locale } from '../lib/content'
+import { isProfessionalProject } from '../data/studies'
 import Icon from './Icon.astro'
+import ProfessionalArt from './ProfessionalArt.astro'
 interface Props {
   projectId: string
   locale: Locale
@@ -9,10 +11,24 @@ const { projectId, locale } = Astro.props
 const isStudy = projectId === 'inkstone'
 const isDocument = projectId === 'questpdf'
 const isArchive = projectId === 'campaign-archive'
+const isProfessional = isProfessionalProject(projectId)
+const artworkLabels = {
+  umurbey: { en: 'Apply', tr: 'Başvuru' },
+  'minio-fileserver': { en: 'Move', tr: 'Taşıma' },
+  'reportserver-v2': { en: 'Print', tr: 'Baskı' },
+}
 ---
 
-<div class:list={['art', { paper: isDocument, archive: isArchive }]} aria-hidden="true">
-  {isStudy ? (
+<div
+  class:list={['art', { paper: isDocument, archive: isArchive }, isProfessional && projectId]}
+  aria-hidden="true"
+>
+  {isProfessional ? (
+    <>
+      <span>{artworkLabels[projectId][locale]}</span>
+      <ProfessionalArt {projectId} />
+    </>
+  ) : isStudy ? (
     <>
       <span>{locale === 'en' ? 'Study' : 'Çalışma'}</span>
       <div class="tile blue"></div>
@@ -82,6 +98,21 @@ const isArchive = projectId === 'campaign-archive'
     color: light-dark(#465ff51a, #6b8fff22);
     letter-spacing: -0.09em;
     white-space: nowrap;
+  }
+  .umurbey {
+    background: light-dark(#dceaff, #182e52);
+  }
+  .minio-fileserver {
+    background: light-dark(#d2f3ed, #0d343b);
+  }
+  .minio-fileserver > span {
+    color: light-dark(#0088721a, #45e4cb20);
+  }
+  .reportserver-v2 {
+    background: light-dark(#ffe6d9, #462438);
+  }
+  .reportserver-v2 > span {
+    color: light-dark(#de511c1a, #ff965a21);
   }
   .paper > span {
     color: light-dark(#00886b18, #32baa323);
