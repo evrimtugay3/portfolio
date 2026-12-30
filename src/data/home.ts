@@ -10,6 +10,8 @@ interface HomeCopy {
   roleLink: string
   about: string
   bio: string
+  professional: string
+  personal: string
   projectLead: string
   caseLead: string
 }
@@ -17,7 +19,7 @@ interface HomeCopy {
 export const home = {
   en: {
     intro:
-      'I build citizen portals, design payment and document services, and modernize legacy .NET applications.',
+      'I built application and appointment screens for Umurbey, resumable file transfers for MinIO Fileserver and PDF generation for ReportServer V2.',
     years: '6+ years of experience',
     work: 'View projects',
     more: 'All projects',
@@ -43,14 +45,16 @@ export const home = {
     roleLink: 'Experience',
     about: 'About me',
     bio: 'I’m based in Ankara. When I design a service, I think about the next screen. If a payment reply is late, can the person at the keyboard tell whether to wait or try again?',
+    professional: 'Professional projects',
+    personal: 'Personal projects',
     projectLead:
-      'A phone goes offline as a notebook syncs. A PDF service reaches capacity. A shared record disappears. Each project explores what happens next.',
+      'I worked on a citizen portal and two shared .NET services. Here’s how I handled competing jobs, interrupted file transfers and the gap between a Word template and a printed report.',
     caseLead:
       'From a late payment reply to an outdated appointment list, I explain decisions from my work with fictional examples. The final case shows how I test this portfolio before release.',
   },
   tr: {
     intro:
-      'Vatandaş portalları geliştiriyor, ödeme ve belge servisleri tasarlıyorum. Eski .NET uygulamalarını yeni API’lerle çalışacak şekilde yeniliyorum.',
+      'Umurbey’de başvuru ve randevu ekranlarını geliştirdim. MinIO Fileserver’da kesintiden sonra devam eden dosya aktarımı, ReportServer V2’de PDF üretimi üzerinde çalıştım.',
     years: '6+ yıl deneyim',
     work: 'Projelerim',
     more: 'Tüm projeler',
@@ -76,8 +80,10 @@ export const home = {
     roleLink: 'Deneyim',
     about: 'Hakkımda',
     bio: 'Ankara’da yaşıyorum. Bir servis tasarlarken kullanıcının bir sonraki adımını da düşünüyorum. Ödeme yanıtı gecikirse ekrandaki mesajdan beklemesi mi, yeniden denemesi mi gerektiğini anlayabilir mi?',
+    professional: 'Mesleki projeler',
+    personal: 'Kişisel projeler',
     projectLead:
-      'Defter eşitlenirken telefonun bağlantısı kopuyor. Belge servisi kapasitesine ulaşıyor. Ortak bir kayıt siliniyor. Üç kişisel projemde bundan sonra ne olduğunu anlatıyorum.',
+      'Bir vatandaş portalı ve iki ortak .NET servisinde aldığım teknik kararları anlatıyorum. Aynı işi birden fazla sunucu üstlenirse, aktarım yarıda kalırsa ya da raporun sayfa düzeni değişirse ne olur?',
     caseLead:
       'Geciken ödeme yanıtından güncelliğini yitiren randevu listesine kadar, işimde aldığım kararları kurgusal örneklerle anlatıyorum. Son vakada bu sitenin yayın kontrollerini deneyebilirsiniz.',
   },

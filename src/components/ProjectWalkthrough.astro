@@ -1,0 +1,163 @@
+---
+import type { Locale } from '../lib/content'
+import type { ProfessionalProject } from '../data/studies'
+import { canPublish, checkReference, examples, transferAction } from '../examples/project-checks'
+import Icon from './Icon.astro'
+interface Props {
+  projectId: ProfessionalProject
+  locale: Locale
+}
+const { projectId, locale } = Astro.props
+const tr = locale === 'tr'
+const scenarios = {
+  umurbey: {
+    title: tr
+      ? 'İşi devreden süreç sonucu yazabilir mi?'
+      : 'Can the previous worker still publish?',
+    context: tr
+      ? 'A sürecinin görev süresi 4. dakikada doluyor. B görevi devralıyor. A yeniden çalıştığında hangi sonuç kabul edilmeli?'
+      : 'Worker A loses its lease at minute 4. B takes over. Which update should be accepted when A wakes up?',
+    columns: tr
+      ? ['Dakika', 'Yazan süreç', 'Görevin sahibi', 'Karar']
+      : ['Minute', 'Writer', 'Lease holder', 'Decision'],
+    rows: examples.umurbey.map(({ minute, worker, lease }) => [
+      minute,
+      worker,
+      lease.owner,
+      canPublish(worker, lease, minute) ? (tr ? 'Kabul et' : 'Accept') : tr ? 'Reddet' : 'Reject',
+    ]),
+    question: tr ? 'Son yazma isteği neden reddedildi?' : 'Why reject the last write?',
+    answer: tr
+      ? 'A işe başladığında görev ondaydı. Altıncı dakikada ise görevin sahibi B. Örnekte yazma anında hem sahibi hem de süreyi denetliyorum. Gerçek bir veritabanında denetim ve güncelleme tek işlemde gerçekleşmeli.'
+      : 'A owned the job when it started. By minute 6, B owns it. This example checks both ownership and expiry at write time. In a database I would combine the check and update in a single conditional statement.',
+  },
+  'minio-fileserver': {
+    title: tr ? 'Hangisini yeniden göndermeli?' : 'Which files need another transfer?',
+    context: tr
+      ? 'Üç aktarımın sonucu belirsiz. İki harf, küçük bir örnek dosyanın tüm içeriğini temsil ediyor. Çizgi, hedefte dosya olmadığını gösteriyor.'
+      : 'Three transfers have an uncertain outcome. Each pair of letters represents the entire contents of a tiny file. A dash means no file exists at the destination.',
+    columns: tr ? ['Dosya', 'Kaynak', 'Hedef', 'Karar'] : ['File', 'Source', 'Target', 'Decision'],
+    rows: examples.files.map(({ source, target }, index) => [
+      index + 1,
+      source,
+      target ?? '–',
+      {
+        copy: tr ? 'Aktar' : 'Copy',
+        record: tr ? 'İşaretle' : 'Mark done',
+        review: tr ? 'İncele' : 'Review',
+      }[transferAction(source, target)],
+    ]),
+    question: tr ? 'Neden yalnızca boyutu denetlemiyoruz?' : 'Why is a size check insufficient?',
+    answer: tr
+      ? 'Üçüncü dosyada iki tarafta da iki karakter var ama sıraları farklı. Boyut karşılaştırması bu farkı kaçırır. İkinci dosyada ise içerik aynı. Onu yeniden göndermek yerine ilerleme kaydını düzeltebiliriz.'
+      : 'Both versions of file 3 contain two characters, in a different order. A size check would miss that difference. File 2 already matches, so we can update the progress record without transferring it again.',
+  },
+  'reportserver-v2': {
+    title: tr ? 'Karekod doğru rapora mı ait?' : 'Does the code belong to this report?',
+    context: tr
+      ? 'Üç örnekte de istenen belge R17. Karekod sütununda, bir okuyucudan gelmiş gibi hazırladığım örnek değerler var.'
+      : 'The requested report is R17 in all three examples. The QR column contains sample readings supplied as text.',
+    columns: tr
+      ? ['Kaynak', 'Basılı no.', 'Karekod', 'Sonuç']
+      : ['Source', 'Printed', 'QR value', 'Result'],
+    rows: examples.reports.map(({ source, printed, decoded }) => [
+      source,
+      printed,
+      decoded,
+      {
+        match: tr ? 'Eşleşti' : 'Match',
+        mismatch: tr ? 'Kod farklı' : 'Code differs',
+        wrongDocument: tr ? 'Yanlış belge' : 'Wrong report',
+      }[checkReference(source, printed, decoded)],
+    ]),
+    question: tr
+      ? 'Son satırdaki iki değer aynıysa sorun ne?'
+      : 'Why fail the last row if both values agree?',
+    answer: tr
+      ? 'Numara ve karekod R18’e ait. İstenen rapor ise R17. Bu nedenle karşılaştırmanın dayanağı, çıktıdan bağımsız bir kaynak olmalı. Bu örnek PDF üretmiyor veya karekod taramıyor.'
+      : 'Both the text and the code identify R18, but the request was for R17. The check needs an independent reference from the input. This example neither renders a PDF nor scans a physical code.',
+  },
+}
+const sample = scenarios[projectId]
+---
+
+<section
+  id="solution"
+  data-shared-anchor
+  aria-labelledby="solution-title"
+  class="mb-12 grid gap-6 rounded-3xl bg-surface p-5 sm:p-8 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:p-10"
+>
+  <div>
+    <p class="mb-3 font-mono text-xs tracking-wider text-technical uppercase">
+      {tr ? 'Bağımsız örnek · Kurgusal veriler' : 'Independent example · Fictional data'}
+    </p>
+    <h2
+      id="solution-title"
+      class="font-display text-2xl font-extrabold tracking-tight text-balance sm:text-3xl"
+    >
+      {sample.title}
+    </h2>
+    <p class="mt-3 leading-relaxed text-pretty text-muted">{sample.context}</p>
+  </div>
+  <div class="min-w-0">
+    <table aria-labelledby="solution-title" class="w-full text-left text-[0.8rem] sm:text-base">
+      <thead>
+        <tr>
+          {sample.columns.map((label) => (
+            <th scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {sample.rows.map(([key, ...rest]) => (
+          <tr>
+            <th scope="row">{key}</th>
+            {rest.map((value) => (
+              <td>{value}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <details class="mt-3">
+      <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 py-2 font-semibold text-accent">
+        {sample.question}
+        <Icon name="arrow-down" class="size-5 shrink-0" />
+      </summary>
+      <p class="pb-2 leading-relaxed text-pretty text-muted">{sample.answer}</p>
+    </details>
+  </div>
+</section>
+<style>
+  th,
+  td {
+    padding: 0.8em 0.25em;
+    border-bottom: 1px solid var(--color-rule);
+    overflow-wrap: anywhere;
+  }
+  thead th {
+    color: var(--color-muted);
+    font-weight: 550;
+  }
+  td:last-child {
+    color: var(--color-technical);
+    font-weight: 700;
+  }
+  tbody :is(th, td:not(:last-child)) {
+    font-family: var(--font-mono);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] :global(svg) {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 440px) {
+    table {
+      table-layout: fixed;
+    }
+    th:last-child {
+      width: 31%;
+    }
+  }
+</style>

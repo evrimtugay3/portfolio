@@ -1,0 +1,153 @@
+---
+import type { ProfessionalProject } from '../data/studies'
+interface Props {
+  projectId: ProfessionalProject
+}
+const { projectId } = Astro.props
+---
+
+<svg viewBox="0 0 240 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {projectId === 'umurbey' && (
+    <>
+      <g class="lift" transform="rotate(-12 88 98)">
+        <rect x="33" y="30" width="112" height="138" rx="12" fill="#1a3898" />
+        <rect x="33" y="26" width="112" height="138" rx="12" fill="#335be5" />
+        <path d="M45 27h88q11 0 11 11" stroke="#7794ff" stroke-width="2" />
+        <circle cx="63" cy="56" r="18" fill="#b2d6ff" />
+        <circle cx="63" cy="51" r="6" fill="#335be5" />
+        <path d="M52 66a11 9 0 0 1 22 0q-11 10-22 0" fill="#335be5" />
+        <path
+          d="M92 48h35m-35 11h20M49 89h72m-72 19h51m-51 19h45"
+          stroke="#aecaff"
+          stroke-width="5"
+        />
+        <path d="M49 146h20" stroke="#fff" stroke-width="6" />
+      </g>
+      <g class="lift" transform="rotate(7 140 111)">
+        <rect x="79" y="60" width="122" height="108" rx="13" fill="#b3caf3" />
+        <rect x="79" y="56" width="122" height="108" rx="13" fill="#fff" />
+        <path d="M79 87V69q0-13 13-13h96q13 0 13 13v18Z" fill="#172f80" />
+        {[103, 177].map((x) => (
+          <g>
+            <circle cx={x} cy="70" r="7" fill="#091c55" />
+            <rect x={x - 4} y="47" width="8" height="26" rx="4" fill="#a5bdf3" />
+            <rect x={x - 4} y="46" width="6" height="24" rx="3" fill="#ecf6ff" />
+          </g>
+        ))}
+        {[99, 119, 139].map((y) =>
+          [94, 120, 146, 172].map((x) => (
+            <rect x={x} y={y} width="14" height="12" rx="3" fill="#d4e2f9" />
+          )),
+        )}
+      </g>
+      <g class="lift">
+        <circle cx="183" cy="145" r="27" fill="#006b6a" />
+        <circle cx="183" cy="142" r="27" fill="#49dfc4" />
+        <path d="m171 142 8 8 16-17" stroke="#053d49" stroke-width="6" />
+      </g>
+    </>
+  )}
+  {projectId === 'minio-fileserver' && (
+    <>
+      <g class="lift" transform="translate(-8)">
+        {[116, 83, 50].map((y) => (
+          <g transform={'translate(157 ' + y + ')'}>
+            <path d="M-52 0v21q0 4 5 6L-5 47q5 2 10 0l42-20q5-2 5-6V0Z" fill="#096c6a" />
+            <path d="M0 24v24q3 0 5-1l42-20q5-2 5-6V0Z" fill="#074657" />
+            <path
+              d="M-49-4-5-25q5-2 10 0L49-4q7 4 0 8L5 25q-5 2-10 0L-49 4q-7-4 0-8"
+              fill="#43cbb8"
+            />
+            <path d="M-50 3-5 25q5 2 10 0L50 3" stroke="#9ff0df" stroke-width="2" />
+            <path d="m12 32 21-10" stroke="#388895" stroke-width="4" />
+            <circle cx="42" cy="18" r="3" fill="#78ffdb" />
+          </g>
+        ))}
+        <path d="m137 50 20-10 20 10-20 10Z" fill="#e1fff8" />
+        <path d="m137 50 20 10v7l-20-10Z" fill="#12978d" />
+        <path d="m177 50-20 10v7l20-10Z" fill="#067269" />
+      </g>
+      <path class="route" d="M46 83V64q0-17 17-17h27m-9-9 9 9-9 9" stroke-width="4" />
+      <g class="lift" transform="rotate(-8 80 131)">
+        <path d="M26 97q0-10 10-10h24l12 10h47q10 0 10 10v54q0 9-9 9H35q-9 0-9-9Z" fill="#ca701e" />
+        <rect
+          x="37"
+          y="91"
+          width="80"
+          height="54"
+          rx="5"
+          fill="#ffedc3"
+          transform="rotate(9 77 118)"
+        />
+        <rect x="34" y="100" width="89" height="50" rx="5" fill="#fff" />
+        <path d="M46 108h39" stroke="#a4b7c7" stroke-width="4" />
+        <path d="M26 161q0 9 9 9h85q9 0 9-9l7-38q1-9-8-9H43q-9 0-10 9Z" fill="#ffbe51" />
+        <path d="M34 123q1-8 9-8h85q8 0 7 8" stroke="#ffe599" stroke-width="2" />
+        <path d="M48 143h65" stroke="#fff1ce" stroke-width="7" />
+        <path d="M48 143h37" stroke="#096c6a" stroke-width="7" />
+        <circle cx="85" cy="143" r="7" fill="#fff" stroke="#096c6a" stroke-width="4" />
+      </g>
+    </>
+  )}
+  {projectId === 'reportserver-v2' && (
+    <g class="lift" transform="rotate(-7 120 100)">
+      <rect x="63" y="25" width="114" height="73" rx="7" fill="#da563e" />
+      <rect
+        x="73"
+        y="35"
+        width="94"
+        height="53"
+        rx="4"
+        stroke="#ffba96"
+        stroke-dasharray="4 4"
+        stroke-width="2"
+      />
+      <path
+        d="M92 44c-8 0 0 11-9 11 9 0 1 11 9 11m12-22c8 0 0 11 9 11-9 0-1 11-9 11"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <path d="M124 50h31m-31 10h19" stroke="#ffcbb4" stroke-width="4" />
+      <rect x="37" y="76" width="166" height="70" rx="15" fill="#331938" />
+      <rect x="37" y="71" width="166" height="69" rx="15" fill="#583460" />
+      <path d="M38 97h164" stroke="#734b7b" stroke-width="2" />
+      <path d="M53 85h14" stroke="#ffac85" stroke-width="4" />
+      <circle cx="186" cy="85" r="4" fill="#7df5d3" />
+      <rect x="53" y="106" width="134" height="19" rx="7" fill="#281536" />
+      <g class="lift">
+        <path d="M64 115h112v55q0 7-7 7H71q-7 0-7-7Z" fill="#fff" />
+        <path d="M64 115h112v5H64Z" fill="#eedee7" />
+        <g
+          transform="translate(77 128) scale(3)"
+          stroke="#482746"
+          stroke-linecap="butt"
+          stroke-linejoin="miter"
+        >
+          <path d="M0 0h4v4H0Zm8 0h4v4H8ZM0 8h4v4H0Z" />
+          <path d="M1.5 2h1m7 0h1m-9 8h1M6 0v2m0 1v3h3M0 6h3m3 2v3h2m0-4v2h2v3m2 0v-2m-2-4h2v2" />
+        </g>
+        <text x="122" y="142" fill="#c34531">
+          PDF
+        </text>
+        <path d="M124 153h38m-38 10h24" stroke="#dfc9cf" stroke-width="4" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    position: relative;
+    width: min(120cqh, 84cqw);
+    overflow: visible;
+  }
+  .lift {
+    filter: drop-shadow(0 8px 8px #10254a26) drop-shadow(0 2px 2px #10254a1a);
+  }
+  .route {
+    stroke: light-dark(#087366, #74ecda);
+  }
+  text {
+    font: 800 18px var(--font-display);
+  }
+</style>

@@ -33,7 +33,10 @@ function markdown(base: string) {
 export const collections = {
   projects: defineCollection({
     loader: markdown('./src/content/projects'),
-    schema: article.extend({ projectId: segment }),
+    schema: article.extend({
+      projectId: segment,
+      resumeSummary: text.optional(),
+    }),
   }),
   'case-studies': defineCollection({
     loader: markdown('./src/content/case-studies'),

@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial strategy
 
-Phase 10 · Bilingual engineering portfolio
+Phase 12 · Bilingual engineering portfolio
 
 The [selected design](decisions/0003-visual-direction.md) gives a recruiter
 a short path from the role to selected work and a résumé. An engineer can
@@ -13,10 +13,9 @@ which parts run in the browser and which run at build time.
 Astro generates directory URLs with trailing slashes. The local root redirects
 to `/en/`. Both `/en/` and `/tr/` offer the same sections.
 
-- **Home** leads with the citizen portal, links to payment uncertainty and
-  API compatibility, then shows personal projects and selected work
-  experience. The project and case indexes list the full
-  selection for the current language.
+- **Home** features three [professional projects](decisions/0011-selected-projects.md)
+  followed by a separate personal project link, case studies and experience.
+  The project index groups professional and personal work by stable ID.
 - **Work** uses `/{locale}/projects/{slug}/` and
   `/{locale}/case-studies/{slug}/`. Each detail links back to its own index
   and can suggest an entry from the other collection.
@@ -107,7 +106,7 @@ No browser action sends a payment, changes a booking or calls a database.
 
 [Metadata](../src/components/Metadata.astro) uses the same localized profile
 as the pages. It emits Open Graph and Twitter cards, plus Person data or
-an Article with the person as author on case details. The error page omits
+an Article with the person as author on project and case details. The error page omits
 social and structured data.
 
 Set `SITE_ORIGIN` to a bare HTTPS origin when reviewing absolute URLs.

@@ -24,7 +24,7 @@ const english = {
   experienceLabel: 'Professional experience',
   locationLabel: 'Location',
   years: '6+ years',
-  projects: 'Selected work',
+  projects: 'Selected projects',
   cases: 'Engineering case studies',
   print: 'Print',
   preview: 'View PDF',

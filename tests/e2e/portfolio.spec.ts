@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const study = '/en/case-studies/portfolio-release/'
 const translatedStudy = '/tr/case-studies/portfoy-yayini/'
 
-test('the home page leads to the translated project and back', async ({ page }) => {
+test('the home page leads through all projects to QuestPDF in both languages', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL('/en/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -11,6 +11,8 @@ test('the home page leads to the translated project and back', async ({ page }) 
   await expect(page.locator('astro-island')).toHaveCount(0)
   await page.getByRole('link', { name: 'View projects' }).click()
   await expect(page.locator('#work')).toBeInViewport()
+  await page.locator('#work a[href="/en/projects/"]').click()
+  await expect(page).toHaveURL('/en/projects/')
   await page.getByRole('link', { name: 'QuestPDF Service' }).click()
   await expect(page).toHaveURL('/en/projects/questpdf-service/')
   await page.getByRole('link', { name: 'TR', exact: true }).click()

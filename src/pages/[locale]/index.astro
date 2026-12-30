@@ -8,7 +8,7 @@ import { studyLabels } from '../../data/studies'
 import { profile } from '../../data/profile'
 import { navigation } from '../../data/navigation'
 import SiteLayout from '../../layouts/SiteLayout.astro'
-import { getArticles } from '../../lib/articles'
+import { getArticles, projectsFor } from '../../lib/articles'
 import { localePaths, pagePath } from '../../lib/routes'
 import type { Locale } from '../../lib/content'
 
@@ -21,7 +21,8 @@ const person = profile[locale]
 const copy = home[locale]
 const t = navigation[locale]
 const articles = (await getArticles()).filter(({ entry }) => entry.data.locale === locale)
-const projects = articles.filter(({ entry }) => entry.collection === 'projects').slice(0, 2)
+const { professional, personal } = projectsFor(articles, locale)
+const notebook = personal.find(({ entry }) => entry.data.projectId === 'inkstone')
 const [study, ...moreStudies] = articles
   .filter(({ entry }) => entry.collection === 'case-studies')
   .slice(0, 3)
@@ -29,6 +30,47 @@ const [study, ...moreStudies] = articles
 
 <SiteLayout section="home" {locale} title={person.role} description={person.summary}>
   <Hero {locale} />
+  {professional.length > 0 && (
+    <section
+      id="work"
+      data-shared-anchor
+      aria-labelledby="work-title"
+      class="scroll-mt-4 border-t border-rule py-7 sm:py-10"
+    >
+      <div class="section-line">
+        <h2 id="work-title">
+          <span aria-hidden="true">[01]</span>
+          {person.projects}
+        </h2>
+        <a href={pagePath(locale, 'projects')}>
+          {copy.more}
+          <Icon name="arrow-up-right" class="size-4" />
+        </a>
+      </div>
+      <ProjectGrid articles={professional} heading="h3" />
+      {notebook && (
+        <a
+          href={notebook.path}
+          class="group mt-7 flex items-center gap-4 border-t border-rule pt-5 sm:gap-8"
+        >
+          <div class="flex flex-1 flex-wrap items-baseline gap-x-6 gap-y-1">
+            <span class="font-mono text-xs tracking-wider text-technical uppercase">
+              {locale === 'en' ? 'Personal project' : 'Kişisel proje'}
+            </span>
+            <strong class="font-display text-lg tracking-tight group-hover:text-accent">
+              {notebook.entry.data.title}
+            </strong>
+            <span class="text-sm text-muted sm:text-base">
+              {locale === 'en'
+                ? 'Offline notes and sync recovery on Android'
+                : 'Android’de çevrimdışı notlar ve kesinti sonrası eşitleme'}
+            </span>
+          </div>
+          <Icon name="arrow-right" class="size-5 shrink-0 text-accent" />
+        </a>
+      )}
+    </section>
+  )}
   {study && (
     <section
       id="cases"
@@ -38,7 +80,7 @@ const [study, ...moreStudies] = articles
     >
       <div class="section-line">
         <h2 id="cases-title">
-          <span aria-hidden="true">[01]</span>
+          <span aria-hidden="true">[02]</span>
           {t['case-studies']}
         </h2>
         <a href={pagePath(locale, 'case-studies')}>
@@ -63,21 +105,6 @@ const [study, ...moreStudies] = articles
           </a>
         ))}
       </div>
-    </section>
-  )}
-  {projects.length > 0 && (
-    <section id="work" data-shared-anchor class="scroll-mt-4 pt-4 pb-5 sm:pt-6">
-      <div class="section-line">
-        <h2>
-          <span aria-hidden="true">[02]</span>
-          {person.projects}
-        </h2>
-        <a href={pagePath(locale, 'projects')}>
-          {copy.more}
-          <Icon name="arrow-up-right" class="size-4" />
-        </a>
-      </div>
-      <ProjectGrid articles={projects} heading="h3" />
     </section>
   )}
   <section class="mt-10 border-t border-rule pt-9 sm:mt-14">
@@ -125,6 +152,7 @@ const [study, ...moreStudies] = articles
 <style>
   .section-line {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;

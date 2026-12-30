@@ -3,7 +3,8 @@ projectId: inkstone
 locale: en
 slug: inkstone-wenlark
 status: published
-order: 1
+order: 4
+resumeSummary: Built an offline Android notebook and tested sync recovery after a lost reply.
 title: Inkstone & Wenlark
 category: Language learning
 summary: Inkstone brings Mandarin practice to the web. Wenlark lets learners keep studying and taking notes offline on Android.

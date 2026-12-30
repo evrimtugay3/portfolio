@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('featured work leads to a runnable example and keeps the section across locales', async ({
+test('a featured case leads to a runnable example and keeps the section across locales', async ({
   page,
 }) => {
   await page.goto('/en/')
@@ -8,7 +8,6 @@ test('featured work leads to a runnable example and keeps the section across loc
   await page.locator('.hero a[href="#cases"]').click()
   await expect(featured).toBeInViewport()
   await expect(featured.getByRole('heading', { level: 3 })).toHaveCount(3)
-  await expect(page.locator('#work h3')).toHaveCount(2)
   const payment = featured.getByRole('link', { name: 'Did the payment go through?', exact: true })
   await expect(payment).toHaveAttribute('href', '/en/case-studies/payment-timeouts/')
   await payment.click()
@@ -36,7 +35,6 @@ test('the résumé and release article link back to reviewed public work', async
     await page.goto(`/${locale}/resume/`)
     const home = `https://portfolio.evrimmutlu.io/${locale}/`
     await expect(page.locator(`article address a[href="${home}"]`)).toHaveCount(1)
-    await expect(page.locator(`article h4 a[href^="${home}projects/"]`)).toHaveCount(2)
     await page.goto(`/${locale}/skills/`)
     await page.locator('main a[href*="/case-studies/"]').click()
     await expect(page.locator('#simulation')).toBeVisible()

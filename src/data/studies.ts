@@ -260,7 +260,20 @@ export const shortcuts: Partial<Record<CaseId, Shortcut>> = {
   'api-permissions': { href: '#decision', en: 'Migration decision', tr: 'Geçiş kararı' },
   'report-generation': { href: '#decision', en: 'Explore the services', tr: 'Servisleri incele' },
 }
+const professionalReading = {
+  umurbey: 'job-ownership',
+  'minio-fileserver': 'file-intake',
+  'reportserver-v2': 'report-generation',
+} satisfies Record<string, CaseId>
+
+export type ProfessionalProject = keyof typeof professionalReading
+
+export function isProfessionalProject(id: string): id is ProfessionalProject {
+  return Object.hasOwn(professionalReading, id)
+}
+
 export const projectReading: Readonly<Partial<Record<string, CaseId>>> = {
+  ...professionalReading,
   inkstone: 'payment-timeouts',
   questpdf: 'report-generation',
   'campaign-archive': 'job-ownership',

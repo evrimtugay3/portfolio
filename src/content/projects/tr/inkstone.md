@@ -3,7 +3,8 @@ projectId: inkstone
 locale: tr
 slug: inkstone-wenlark
 status: published
-order: 1
+order: 4
+resumeSummary: Çevrimdışı Android not defterinde yanıt kaybından sonra eşitlemeyi sınadım.
 title: Inkstone & Wenlark
 category: Dil öğrenimi
 summary: Mandarin Çincesi öğrenenler Inkstone ile tarayıcıda alıştırma yapabilir. Wenlark ile Android’de çevrimdışı çalışıp not alabilirler.
